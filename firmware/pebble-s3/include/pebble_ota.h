@@ -1,5 +1,5 @@
-#ifndef AIRKVM_PEBBLE_OTA_H
-#define AIRKVM_PEBBLE_OTA_H
+#ifndef PEBBLE_OTA_H
+#define PEBBLE_OTA_H
 
 #include <stdbool.h>
 #include <stddef.h>

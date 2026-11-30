@@ -2,6 +2,6 @@
 services:
   kvm-bridge:
     environment:
-      AIRKVM_VLM_BASE_URL: ${AIRKVM_VLM_BASE_URL:-https://api.x.ai/v1}
-      AIRKVM_VLM_MODEL: ${AIRKVM_VLM_MODEL:-grok-4}
-      AIRKVM_VLM_API_KEY: ${XAI_API_KEY:-}
+      PEBBLE_VLM_BASE_URL: ${PEBBLE_VLM_BASE_URL:-https://api.x.ai/v1}
+      PEBBLE_VLM_MODEL: ${PEBBLE_VLM_MODEL:-grok-4}
+      PEBBLE_VLM_API_KEY: ${XAI_API_KEY:-}

@@ -1,6 +1,6 @@
 # Pebble architecture
 
-Pebble separates the **host software** (screen capture, input routing and automation) from the **A0 input-relay board**. A target's screen never passes through the PCB or UART. The [local demo](../README.md#run-the-local-demo) exercises the host API and WebUI with four virtual targets; it does not open a serial port or require a vision provider.
+Pebble separates the **host software** (screen capture, device registry, input routing and automation) from the **A0 input-relay board**. A target's screen never passes through the PCB or UART. The [local demo](../README.md#run-the-local-demo) starts with four virtual targets and supports adding remembered targets independently of connection capacity; it does not open a serial port or require a vision provider.
 
 ```mermaid
 flowchart LR
@@ -18,9 +18,23 @@ flowchart LR
 
 ## Host API and display path
 
+The following identities are distinct and must remain distinct across restarts and handoffs:
+
+| Identity | Lifetime and meaning |
+| --- | --- |
+| Device ID | Stable key in the host library, default capacity 256. Name, pinning, roaming and casting preferences persist with the registry. |
+| BLE bond slot | Radio-local bond/key record. The portable radio core can index 128/256 slots; a host registry entry contains no key material and does not establish a bond. |
+| Physical channel | One fitted CH582F power/serial branch, bounded by the one-to-four SKU and active connection budget. |
+| Connection assignment | Transient association of a channel with a connected device. Mock mode executes it; A0 cannot acknowledge this operation yet. |
+| Input focus | Selected target protected from automatic eviction. Changing it invalidates the WebUI frame and input-capture binding. |
+
+Roaming uses the same command lock as HID writes and operator ownership. It chooses the least recently visited waiting eligible device and only reclaims an idle, sufficiently settled, unpinned, unfocused connection. Manual selection is explicit and can reclaim an unpinned channel sooner. The whole HID press/release batch completes before a reassignment. Lowering the active budget preserves all remembered records and rejects removal of pinned connections. Physical bond keys are local to a radio identity; a future hardware adapter must prove the requested peer is bonded to that particular radio and acknowledge detach/reconnect before committing an assignment. Host records cannot be moved between radios as if they were interchangeable BLE keys.
+
+The [resident companion](companion.md) connects outbound to a per-device authenticated mailbox. Selection may request a fixed local capture process if `auto_cast` is enabled. Command IDs, acknowledgements, a heartbeat lease and a bounded local receipt journal prevent repeat delivery from repeatedly starting capture. Media uses a separate receiver path; a process-start acknowledgement is distinct from a fresh received frame.
+
 - [`apps/web/`](../apps/web/) uses the [bridge HTTP and WebSocket API](../packages/bridge/API.md) on the same origin. The bridge owns target mapping, active viewport selection, task ownership and action trace. The HTTP MCP endpoint shares this state; an independently launched stdio bridge does not. Run only one process per physical UART.
 - Real display capture requires a configured [external receiver](../packages/bridge/receivers/README.md) writing complete PNGs; a missing real capture is reported unavailable, not replaced with a mock image. Keep the host API and viewer local. An optional vision provider must be explicitly configured and can receive screenshots and instructions; see the [bridge privacy notes](../packages/bridge/README.md#operator-tasks-and-privacy).
-- Channel selection `1`–`4` is host state, not a BLE bond slot or a connectivity signal. The bridge accepts explicitly mapped legacy direct UARTs; `uart_submitted` proves only that a write completed, not that the target received or applied it. Unsupported power, disconnect, and recovery operations are not faked. The recovery UI exposes firmware reference information, not telemetry or flashing.
+- Channel selection is bounded by the fitted radio count and active budget. The bridge accepts explicitly mapped legacy direct UARTs; `uart_submitted` proves only that a write completed, not that the target received or applied it. Unsupported power, disconnect, and recovery operations are not faked. The recovery UI exposes firmware reference information, not telemetry or flashing.
 
 ## A0 board and firmware boundary
 

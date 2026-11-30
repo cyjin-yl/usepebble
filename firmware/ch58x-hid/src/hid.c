@@ -1,10 +1,10 @@
-#include "airkvm.h"
+#include "pebble_hid.h"
 
 /* HID 1.11 short items; same bytes in USB GET_DESCRIPTOR(Report) and the
  * BLE HID Service Report Map characteristic. No boot protocol or output reports. */
-const uint8_t ak_hid_report_map[] = {
+const uint8_t ph_hid_report_map[] = {
     /* Keyboard: 8 modifier bits, 8 reserved bits, 6 key usages. */
-    0x05, 0x01, 0x09, 0x06, 0xa1, 0x01, 0x85, AK_REPORT_KEYBOARD,
+    0x05, 0x01, 0x09, 0x06, 0xa1, 0x01, 0x85, PH_REPORT_KEYBOARD,
     0x05, 0x07, 0x19, 0xe0, 0x29, 0xe7, 0x15, 0x00, 0x25, 0x01,
     0x75, 0x01, 0x95, 0x08, 0x81, 0x02,
     0x75, 0x08, 0x95, 0x01, 0x81, 0x01,
@@ -12,7 +12,7 @@ const uint8_t ak_hid_report_map[] = {
     0x75, 0x08, 0x95, 0x06, 0x81, 0x00, 0xc0,
 
     /* Mouse: eight buttons, signed relative X/Y/wheel. */
-    0x05, 0x01, 0x09, 0x02, 0xa1, 0x01, 0x85, AK_REPORT_MOUSE,
+    0x05, 0x01, 0x09, 0x02, 0xa1, 0x01, 0x85, PH_REPORT_MOUSE,
     0x09, 0x01, 0xa1, 0x00,
     0x05, 0x09, 0x19, 0x01, 0x29, 0x08, 0x15, 0x00, 0x25, 0x01,
     0x75, 0x01, 0x95, 0x08, 0x81, 0x02,
@@ -21,7 +21,7 @@ const uint8_t ak_hid_report_map[] = {
     0xc0, 0xc0,
 
     /* Absolute digitizer: pen/stylus with Tip Switch and In Range. */
-    0x05, 0x0d, 0x09, 0x02, 0xa1, 0x01, 0x85, AK_REPORT_DIGITIZER,
+    0x05, 0x0d, 0x09, 0x02, 0xa1, 0x01, 0x85, PH_REPORT_DIGITIZER,
     0x09, 0x20, 0xa1, 0x00,
     0x09, 0x42, 0x09, 0x32, 0x15, 0x00, 0x25, 0x01,
     0x75, 0x01, 0x95, 0x02, 0x81, 0x02,
@@ -30,30 +30,30 @@ const uint8_t ak_hid_report_map[] = {
     0x15, 0x00, 0x26, 0xff, 0x7f, 0x75, 0x10, 0x95, 0x02, 0x81, 0x02,
     0xc0, 0xc0,
 };
-const size_t ak_hid_report_map_len = sizeof(ak_hid_report_map);
+const size_t ph_hid_report_map_len = sizeof(ph_hid_report_map);
 
 /* Full speed, bus-powered 100 mA, a single report-only HID interface.
  * Device/string descriptors (incl. actual VID/PID) are board-owned. */
-const uint8_t ak_usb_config_descriptor[] = {
+const uint8_t ph_usb_config_descriptor[] = {
     9, 0x02, 34, 0, 1, 1, 0, 0x80, 50,
     9, 0x04, 0, 0, 1, 0x03, 0, 0, 0,
     9, 0x21, 0x11, 0x01, 0, 1, 0x22,
-    sizeof(ak_hid_report_map) & 0xffu, sizeof(ak_hid_report_map) >> 8,
+    sizeof(ph_hid_report_map) & 0xffu, sizeof(ph_hid_report_map) >> 8,
     7, 0x05, 0x81, 0x03, 16, 0, 1,
 };
-const size_t ak_usb_config_descriptor_len = sizeof(ak_usb_config_descriptor);
+const size_t ph_usb_config_descriptor_len = sizeof(ph_usb_config_descriptor);
 
-const struct ak_ble_report_ref ak_ble_input_reports[3] = {
-    { AK_REPORT_KEYBOARD, 1, AK_KEYBOARD_LEN },
-    { AK_REPORT_MOUSE, 1, AK_MOUSE_LEN },
-    { AK_REPORT_DIGITIZER, 1, AK_DIGITIZER_LEN },
+const struct ph_ble_report_ref ph_ble_input_reports[3] = {
+    { PH_REPORT_KEYBOARD, 1, PH_KEYBOARD_LEN },
+    { PH_REPORT_MOUSE, 1, PH_MOUSE_LEN },
+    { PH_REPORT_DIGITIZER, 1, PH_DIGITIZER_LEN },
 };
 
-size_t ak_usb_input_packet(uint8_t *dst, size_t capacity, uint8_t id,
+size_t ph_usb_input_packet(uint8_t *dst, size_t capacity, uint8_t id,
                            const uint8_t *payload, size_t payload_len)
 {
-    if (id < AK_REPORT_KEYBOARD || id > AK_REPORT_DIGITIZER ||
-        payload_len != ak_ble_input_reports[id - 1u].length ||
+    if (id < PH_REPORT_KEYBOARD || id > PH_REPORT_DIGITIZER ||
+        payload_len != ph_ble_input_reports[id - 1u].length ||
         capacity < 1u + payload_len) {
         return 0;
     }

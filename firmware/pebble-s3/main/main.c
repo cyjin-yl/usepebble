@@ -31,6 +31,10 @@
 #error "Factory recovery Wi-Fi must not depend on application NVS"
 #endif
 
+#if CONFIG_PEBBLE_FITTED_CHANNELS < 1 || CONFIG_PEBBLE_FITTED_CHANNELS > 4
+#error "Pebble fitted radio count must match a 1-4 channel assembly variant"
+#endif
+
 static const char *TAG = "pebble";
 #define PIN(n) (UINT64_C(1) << (n))
 #define PB_USB_PRESENT_N GPIO_NUM_16
@@ -113,6 +117,7 @@ static bool ota_health_window(const esp_partition_t *running)
 
 static void status(void)
 {
+    printf("fitted_channels=%u radio_gateway=unavailable\n", (unsigned)CONFIG_PEBBLE_FITTED_CHANNELS);
     const esp_partition_t *running = esp_ota_get_running_partition();
     const esp_partition_t *boot = esp_ota_get_boot_partition();
     esp_ota_img_states_t state;

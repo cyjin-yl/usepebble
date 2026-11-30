@@ -1,0 +1,12 @@
+menu "Pebble product variant"
+
+config PEBBLE_FITTED_CHANNELS
+    int "Physically populated CH582F radio channels"
+    range 1 4
+    default 4
+    help
+        Set from the assembly variant: populate CH1 first, then CH2, CH3,
+        CH4. A runtime host setting must never raise this hardware ceiling.
+        The recovery application keeps all radio rails off regardless.
+
+endmenu

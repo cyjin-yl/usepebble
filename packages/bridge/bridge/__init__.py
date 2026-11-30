@@ -1,1 +1,1 @@
-"""AirKVM HTTP, serial, and MCP bridge."""
+"""Pebble HTTP, serial, and MCP bridge."""

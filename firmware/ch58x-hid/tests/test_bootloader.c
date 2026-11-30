@@ -21,8 +21,8 @@
 #define SEED UINT32_C(0x582f2026)
 #define TRIALS 1000u
 
-static const struct ak_bl_layout layout = {BASE, SIZE, ERASE, UNIT, APP, APP_SIZE, META};
-static struct ak_bl bl;
+static const struct ph_bl_layout layout = {BASE, SIZE, ERASE, UNIT, APP, APP_SIZE, META};
+static struct ph_bl bl;
 static jmp_buf power_loss;
 static uint32_t rng = SEED;
 
@@ -167,12 +167,12 @@ static bool flash_program(void *ctx, uint32_t addr, const uint8_t *src)
     return true;
 }
 
-static const struct ak_bl_flash flash = {flash_read, flash_erase, flash_program};
+static const struct ph_bl_flash flash = {flash_read, flash_erase, flash_program};
 
 static void boot(void)
 {
     memset(&bl, 0xaa, sizeof bl); /* no RAM or parser state survives */
-    CHECK(ak_bl_init(&bl, &layout, &flash, &hw));
+    CHECK(ph_bl_init(&bl, &layout, &flash, &hw));
 }
 
 static void start(const struct device *nv)
@@ -191,14 +191,14 @@ static void le32(uint8_t *out, uint32_t x)
 }
 
 struct wire {
-    uint8_t data[AK_BL_MAX_ENCODED + 2u];
+    uint8_t data[PH_BL_MAX_ENCODED + 2u];
     size_t len;
 };
 
 /* Reference sender for the bounded v1 wire format (all COBS runs < 254). */
 static struct wire frame(uint8_t op, uint32_t id, const uint8_t *payload, size_t n, bool corrupt)
 {
-    uint8_t raw[AK_BL_MAX_RAW] = {'A', 'K', 'B', 'L', 1u, op, (uint8_t)n, (uint8_t)(n >> 8)};
+    uint8_t raw[PH_BL_MAX_RAW] = {'A', 'K', 'B', 'L', 1u, op, (uint8_t)n, (uint8_t)(n >> 8)};
     CHECK(n <= sizeof raw - 16u);
     le32(raw + 8u, id);
     if (n) {
@@ -226,16 +226,16 @@ static struct wire intro(uint32_t id, uint32_t len, uint32_t crc, bool corrupt)
     uint8_t p[8];
     le32(p, len);
     le32(p + 4u, crc);
-    return frame(AK_BL_OP_BEGIN, id, p, sizeof p, corrupt);
+    return frame(PH_BL_OP_BEGIN, id, p, sizeof p, corrupt);
 }
 
 static struct wire data_frame(uint32_t id, uint32_t offset, const uint8_t *data, size_t len, bool corrupt)
 {
-    uint8_t p[4u + AK_BL_CHUNK_SIZE];
-    CHECK(len <= AK_BL_CHUNK_SIZE);
+    uint8_t p[4u + PH_BL_CHUNK_SIZE];
+    CHECK(len <= PH_BL_CHUNK_SIZE);
     le32(p, offset);
     memcpy(p + 4u, data, len);
-    return frame(AK_BL_OP_DATA, id, p, 4u + len, corrupt);
+    return frame(PH_BL_OP_DATA, id, p, 4u + len, corrupt);
 }
 
 static void send(struct wire f)
@@ -245,7 +245,7 @@ static void send(struct wire f)
             hw.cut_kind = 6u;
             longjmp(power_loss, 1);
         }
-        ak_bl_receive(&bl, f.data + i, 1u);
+        ph_bl_receive(&bl, f.data + i, 1u);
     }
 }
 
@@ -268,12 +268,12 @@ static void send_maybe(struct wire f, struct stats *s)
 static void pass(uint32_t id, const uint8_t *data, uint32_t len, struct stats *s)
 {
     send_maybe(intro(id, len, ref_crc(data, len), false), s);
-    for (uint32_t off = 0; off < len; off += AK_BL_CHUNK_SIZE) {
+    for (uint32_t off = 0; off < len; off += PH_BL_CHUNK_SIZE) {
         const uint32_t left = len - off;
-        const size_t n = left < AK_BL_CHUNK_SIZE ? left : AK_BL_CHUNK_SIZE;
+        const size_t n = left < PH_BL_CHUNK_SIZE ? left : PH_BL_CHUNK_SIZE;
         send_maybe(data_frame(id, off, data + off, n, false), s);
     }
-    send_maybe(frame(AK_BL_OP_FINISH, id, NULL, 0u, false), s);
+    send_maybe(frame(PH_BL_OP_FINISH, id, NULL, 0u, false), s);
 }
 
 static void guard_intact(void)
@@ -289,8 +289,8 @@ static void guard_intact(void)
 static bool candidate(uint32_t id, uint32_t len, uint32_t crc, const uint8_t *data)
 {
     uint32_t addr;
-    struct ak_bl_manifest m;
-    if (!ak_bl_candidate(&bl, &addr, &m)) {
+    struct ph_bl_manifest m;
+    if (!ph_bl_candidate(&bl, &addr, &m)) {
         return false;
     }
     CHECK(addr == APP);
@@ -323,7 +323,7 @@ static void setup(void)
     fill(old_image, sizeof old_image);
     old_crc = ref_crc(old_image, sizeof old_image);
     start(&empty);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     pass(OLD_ID, old_image, sizeof old_image, NULL);
     boot();
     CHECK(candidate(OLD_ID, sizeof old_image, old_crc, old_image));
@@ -336,24 +336,24 @@ static void test_protocol(void)
         0x00, 0x07, 'A', 'K', 'B', 'L', 0x01, 0x03, 0x01, 0x09,
         0x99, 0x77, 0x44, 0x33, 0x3a, 0xa5, 0xe2, 0xc0, 0x00,
     };
-    CHECK(ak_bl_crc32((const uint8_t *)"123456789", 9u) == UINT32_C(0xcbf43926));
-    CHECK(ak_bl_crc32(NULL, 0u) == 0u);
+    CHECK(ph_bl_crc32((const uint8_t *)"123456789", 9u) == UINT32_C(0xcbf43926));
+    CHECK(ph_bl_crc32(NULL, 0u) == 0u);
     const uint32_t len = 517u;
     fill(image, len);
     const uint32_t crc = ref_crc(image, len);
-    struct ak_bl_layout invalid = layout;
+    struct ph_bl_layout invalid = layout;
     unsigned n;
     start(&installed);
     invalid.metadata_base = APP;
-    CHECK(!ak_bl_init(&bl, &invalid, &flash, &hw));
+    CHECK(!ph_bl_init(&bl, &invalid, &flash, &hw));
     send(intro(NEW_ID, len, crc, false));
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY && hw.mutations == 0u);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY && hw.mutations == 0u);
     invalid = layout; invalid.flash_size = UINT32_MAX;
-    CHECK(!ak_bl_init(&bl, &invalid, &flash, &hw));
+    CHECK(!ph_bl_init(&bl, &invalid, &flash, &hw));
     invalid = layout; invalid.program_size = 3u;
-    CHECK(!ak_bl_init(&bl, &invalid, &flash, &hw));
+    CHECK(!ph_bl_init(&bl, &invalid, &flash, &hw));
     invalid = layout; invalid.metadata_base += 1u;
-    CHECK(!ak_bl_init(&bl, &invalid, &flash, &hw));
+    CHECK(!ph_bl_init(&bl, &invalid, &flash, &hw));
     boot();
 
     send(intro(0u, len, crc, false));
@@ -361,38 +361,38 @@ static void test_protocol(void)
     send(intro(NEW_ID, APP_SIZE + 1u, crc, false));
     send(intro(NEW_ID, len, crc, true));
     struct wire f = intro(NEW_ID, len, crc, false);
-    ak_bl_receive(&bl, f.data, 6u);
-    ak_bl_tick(&bl, AK_BL_FRAME_TIMEOUT_MS);
-    ak_bl_receive(&bl, f.data + 6u, f.len - 6u);
-    ak_bl_receive(&bl, f.data, 6u);
-    ak_bl_uart_reset(&bl);
-    ak_bl_receive(&bl, f.data + 6u, f.len - 6u);
-    uint8_t noise[AK_BL_MAX_ENCODED + 10u];
+    ph_bl_receive(&bl, f.data, 6u);
+    ph_bl_tick(&bl, PH_BL_FRAME_TIMEOUT_MS);
+    ph_bl_receive(&bl, f.data + 6u, f.len - 6u);
+    ph_bl_receive(&bl, f.data, 6u);
+    ph_bl_uart_reset(&bl);
+    ph_bl_receive(&bl, f.data + 6u, f.len - 6u);
+    uint8_t noise[PH_BL_MAX_ENCODED + 10u];
     memset(noise, 1, sizeof noise);
-    ak_bl_receive(&bl, noise, sizeof noise);
+    ph_bl_receive(&bl, noise, sizeof noise);
     CHECK(candidate(OLD_ID, sizeof old_image, old_crc, old_image) && hw.mutations == 0u);
 
     send(f);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECEIVING && !ak_bl_candidate(&bl, NULL, NULL));
+    CHECK(ph_bl_status(&bl) == PH_BL_RECEIVING && !ph_bl_candidate(&bl, NULL, NULL));
     CHECK(hw.mutations == 1u);
     send(data_frame(NEW_ID, 128u, image + 128u, 128u, false)); /* future */
     send(data_frame(OLD_ID, 0u, image, 128u, false)); /* wrong transfer */
     send(data_frame(NEW_ID, 1u, image, 128u, false)); /* misaligned */
     send(data_frame(NEW_ID, 0u, image, 127u, false)); /* short nonfinal */
-    send(frame(AK_BL_OP_FINISH, NEW_ID, NULL, 0u, false));
+    send(frame(PH_BL_OP_FINISH, NEW_ID, NULL, 0u, false));
     CHECK(hw.mutations == 1u);
     send(data_frame(NEW_ID, 0u, image, 128u, false));
     n = hw.mutations;
     send(data_frame(NEW_ID, 0u, image, 128u, false)); /* exact duplicate */
     send(intro(OLD_ID, sizeof old_image, old_crc, false)); /* conflicts */
     send(f);
-    CHECK(hw.mutations == n && ak_bl_status(&bl) == AK_BL_RECEIVING);
-    ak_bl_tick(&bl, AK_BL_TRANSFER_TIMEOUT_MS - 1u);
+    CHECK(hw.mutations == n && ph_bl_status(&bl) == PH_BL_RECEIVING);
+    ph_bl_tick(&bl, PH_BL_TRANSFER_TIMEOUT_MS - 1u);
     send(data_frame(NEW_ID, 0u, image, 128u, false));
-    ak_bl_tick(&bl, AK_BL_TRANSFER_TIMEOUT_MS - 1u);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECEIVING);
-    ak_bl_tick(&bl, UINT32_MAX);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    ph_bl_tick(&bl, PH_BL_TRANSFER_TIMEOUT_MS - 1u);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECEIVING);
+    ph_bl_tick(&bl, UINT32_MAX);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     send(data_frame(NEW_ID, 128u, image + 128u, 128u, false));
     CHECK(hw.mutations == n);
 
@@ -400,7 +400,7 @@ static void test_protocol(void)
     send(data_frame(NEW_ID, 0u, image, 128u, false));
     image[0] ^= 1u;
     send(data_frame(NEW_ID, 0u, image, 128u, false));
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     image[0] ^= 1u;
 
     send(f);
@@ -409,9 +409,9 @@ static void test_protocol(void)
         const size_t count = len - off < 128u ? len - off : 128u;
         send(data_frame(NEW_ID, off, image + off, count, false));
     }
-    const struct wire finish = frame(AK_BL_OP_FINISH, NEW_ID, NULL, 0u, false);
+    const struct wire finish = frame(PH_BL_OP_FINISH, NEW_ID, NULL, 0u, false);
     CHECK(sizeof golden_finish == finish.len && !memcmp(golden_finish, finish.data, finish.len));
-    ak_bl_receive(&bl, golden_finish, sizeof golden_finish);
+    ph_bl_receive(&bl, golden_finish, sizeof golden_finish);
     CHECK(candidate(NEW_ID, len, crc, image));
     n = hw.mutations;
     boot();
@@ -422,37 +422,37 @@ static void test_protocol(void)
     }
     hw.nv.bytes[APP - BASE + 31u] ^= 1u;
     boot();
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     pass(NEW_ID, image, len, NULL);
     CHECK(candidate(NEW_ID, len, crc, image));
     hw.nv.bytes[META - BASE + 21u] ^= 1u;
     boot();
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     guard_intact();
 
     start(&installed);
     hw.lie_at = META;
     send(f); /* failed blank check cannot allow an app write */
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY && hw.mutations == 1u);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY && hw.mutations == 1u);
     boot();
     CHECK(candidate(OLD_ID, sizeof old_image, old_crc, old_image));
     start(&installed);
     hw.lie_at = MARK;
     pass(NEW_ID, image, len, NULL);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     boot();
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     start(&installed);
     hw.read_fail_at = APP + 1u;
     boot();
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     start(&installed);
     send(intro(NEW_ID, 1u, 0u, false));
     send(data_frame(NEW_ID, 0u, image, 1u, false));
     send(finish);
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     boot();
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     puts("bootloader protocol/flash contracts: ok");
 }
 
@@ -486,7 +486,7 @@ static void test_torn_record_with_old_marker(void)
         CHECK(hw.nv.bytes[MARK - BASE + i] == 0u);
     }
     CHECK(!memcmp(hw.nv.bytes + (APP - BASE), old_image, sizeof old_image));
-    CHECK(ak_bl_status(&bl) == AK_BL_RECOVERY);
+    CHECK(ph_bl_status(&bl) == PH_BL_RECOVERY);
     guard_intact();
 }
 
@@ -497,8 +497,8 @@ struct outcomes {
 
 static void check_cut(struct outcomes *o, bool had_old, uint32_t len, uint32_t crc)
 {
-    switch (ak_bl_status(&bl)) {
-    case AK_BL_READY:
+    switch (ph_bl_status(&bl)) {
+    case PH_BL_READY:
         if (candidate(NEW_ID, len, crc, image)) {
             ++o->committed;
         } else {
@@ -506,8 +506,8 @@ static void check_cut(struct outcomes *o, bool had_old, uint32_t len, uint32_t c
             ++o->old;
         }
         break;
-    case AK_BL_RECOVERY:
-        CHECK(!ak_bl_candidate(&bl, NULL, NULL));
+    case PH_BL_RECOVERY:
+        CHECK(!ph_bl_candidate(&bl, NULL, NULL));
         ++o->recovery;
         break;
     default: CHECK(false); /* receiver RAM cannot survive a cold reset */
@@ -607,7 +607,7 @@ static int test_stream(const char *path)
     size_t n;
     start(&empty);
     while ((n = fread(buf, 1u, sizeof buf, f)) != 0u) {
-        ak_bl_receive(&bl, buf, n);
+        ph_bl_receive(&bl, buf, n);
     }
     const bool read_failed = ferror(f) != 0;
     if (fclose(f) || read_failed) {
@@ -616,8 +616,8 @@ static int test_stream(const char *path)
     }
     boot();
     uint32_t addr;
-    struct ak_bl_manifest m;
-    if (!ak_bl_candidate(&bl, &addr, &m)) {
+    struct ph_bl_manifest m;
+    if (!ph_bl_candidate(&bl, &addr, &m)) {
         fprintf(stderr, "%s: stream did not leave a committed image\n", path);
         return 1;
     }

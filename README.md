@@ -1,6 +1,6 @@
 # Pebble
 
-Pebble is an open-source, four-channel wireless input-relay prototype. The Linux host runs the viewer, screen receivers and HTTP/WebSocket/MCP bridge; the compact A0 board is designed to forward HID input through an ESP32-S3 and up to four independent CH582F Bluetooth endpoints. Video does not pass through the board. The local demo uses virtual targets and requires no board, receiver, or API key.
+Pebble is an open-source wireless input-relay prototype with a **remembered device library and one to four concurrent radio channels**. The host runs the viewer, screen receivers and HTTP/WebSocket/MCP bridge; the compact A0 board is designed to forward HID input through an ESP32-S3 and independently powered CH582F Bluetooth endpoints. Video travels directly from a target's screen sender to the host receiver. The local demo uses virtual targets and requires no board, receiver, or API key.
 
 ## Run the local demo
 
@@ -10,7 +10,7 @@ Requires Python 3.11+ and Node.js 22.12+. From the repository root, start the br
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e packages/bridge
-AIRKVM_MODE=mock python -m bridge --host 127.0.0.1 --port 8030
+PEBBLE_MODE=mock python -m bridge --host 127.0.0.1 --port 8030
 ```
 
 In a separate terminal, install and start the viewer:
@@ -26,6 +26,23 @@ For the standalone simulation, append `?demo=1` to the WebUI URL; it does not ne
 
 ![Pebble WebUI showing the selected demo channel, screen, controls and action trace](docs/assets/usepebble-web.png)
 
+## Devices, connections and casting
+
+The device library defaults to **256 remembered devices**, independently of the number of radio channels. It can be configured for 128 or another explicit capacity up to 4096. A one-channel product still keeps its whole device library. Reducing the active connection limit never deletes remembered devices; removing a record is an explicit operation.
+
+| Setting | Meaning |
+| --- | --- |
+| `PEBBLE_HARDWARE_CHANNELS=1..4` | Fitted radio count for the product SKU; firmware and assembly variants use the same one-to-four model. |
+| `PEBBLE_ACTIVE_LIMIT=1..4` | Concurrent connection budget, at most the fitted count; also adjustable in the WebUI. |
+| `PEBBLE_PAIRED_LIMIT=256` | Host registry capacity. A remembered record does not prove a radio has stored its BLE keys. |
+| `PEBBLE_REGISTRY_FILE=/path/devices.json` | Override the default durable state location; preferences and companion enrollment survive host restarts. Use `:memory:` for a disposable session. |
+
+The default state lives under the user's platform state directory, with separate mock and serial registries. The WebUI provides search, pagination, remembered-device management, pinning, per-device roaming eligibility and a live connection budget. Automatic roaming visits waiting eligible devices on idle channels, honoring idle and minimum-dwell intervals. It protects the selected input target and pinned connections, and shares the input command lock so a handoff cannot split a HID report sequence. All of this is executable in bridge mock mode. The serial A0 path reports the missing acknowledged link gateway explicitly; it cannot claim a successful BLE reconnect from a UART write.
+
+The [lightweight companion](docs/companion.md) is a Python resident client with no mandatory third-party dependencies. It polls its authenticated device mailbox and starts a locally configured screen sender only on demand. The optional WebRTC sender delivers frames into the existing receiver. Linux, macOS and Windows startup templates are included. Native mobile screen capture and operating-system permission dialogs remain platform-specific; the guide states what is implemented and what has been tested.
+
+See [the device and companion API](packages/bridge/API.md) and [firmware](firmware/ch58x-hid/) for the distinction between host records, radio bonds, connected peers and the focused input target.
+
 ## Architecture
 
 The host receives PNG frames from simulated displays or an external receiver. HID input travels separately: the bridge can use a configured legacy direct UART, but the A0 board does not yet ship an ESP-to-host input gateway. See [architecture and integration boundaries](docs/architecture.md) for the mock, serial, and A0 paths.
@@ -36,14 +53,15 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | --- | --- |
 | [`apps/web/`](apps/web/) | Browser viewer for the bridge and simulated targets |
 | [`packages/bridge/`](packages/bridge/) | Host display/input bridge, API, MCP, receiver and slot integration |
+| [`packages/companion/`](packages/companion/) | Small resident launcher, optional on-demand WebRTC sender and startup templates |
 | [`hardware/pcb/`](hardware/pcb/) | Pebble A0 KiCad 9.0.6 PCB, schematic, libraries, verification scripts and exports |
 | [`hardware/sim/`](hardware/sim/) | ngspice power/interface models and host firmware fault fixtures |
-| [`hardware/enclosure/`](hardware/enclosure/README.md) | Enclosure requirements and datums, not printable CAD |
+| [`hardware/enclosure/`](hardware/enclosure/README.md) | Parametric enclosure work, PCB datums and fit constraints |
 | [`firmware/pebble-s3/`](firmware/pebble-s3/) | Portable forwarding core, ESP-IDF factory recovery reference and host tests |
 | [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID and resident loader cores and host tests, not a flashable radio app |
 | [`docs/`](docs/) | [HID UART protocol](docs/hid-protocol.md) and [flashing/recovery guide](docs/firmware-flashing-anti-brick.md) |
 
-The A0 board is 56 × 47 mm with four layers, a single-cell power path, provision for an OLED, and bottom pogo contacts. This is the Pebble board, not the legacy AirKVM-4CH Carrier. The [layout and electrical notes](hardware/pcb/) explain the pre-fabrication checks. **Do not order or power a board based on the demo, simulations, or CAD previews.** The reports do not qualify assembly, battery charging, RF, USB, BLE pairing, physical recovery, or enclosure fit.
+The A0 board is 56 × 47 mm with four layers, a single-cell power path, provision for an OLED, and bottom pogo contacts. The [layout and electrical notes](hardware/pcb/) explain the routing constraints, one-to-four-radio assembly variants and pre-fabrication checks. **Do not order or power a board based on the demo, simulations, or CAD previews.** The reports do not qualify assembly, battery charging, RF, USB, BLE pairing, physical recovery, or enclosure fit.
 
 ![Pebble A0 KiCad bare-board preview, not an assembled device](hardware/pcb/exports/PCB-3D.png)
 
@@ -58,10 +76,11 @@ make -C firmware/ch58x-hid test
 make -C firmware/pebble-s3 test
 sh hardware/sim/run-hid-faults.sh
 sh hardware/sim/run-ch-packer.sh
+python scripts/check_branding.py
 ```
 
 See the [native KiCad verification instructions](hardware/pcb/#verification-and-exports) for ERC, DRC and schematic parity. The [simulation guide](hardware/sim/) explains how to rerun the ngspice and fault campaigns and what the results do not cover.
 
 ## License and credits
 
-[MIT](LICENSE), except separately identified third-party assets or libraries. Project co-authors: [@cyjin-yl](https://github.com/cyjin-yl) (idea and direction) and [@maxxagent](https://github.com/maxxagent) (implementation and integration). Thanks to the AirKVM community. See [credits and upstream provenance](CREDITS.md).
+[MIT](LICENSE), except separately identified third-party assets or libraries. Project co-authors: [@cyjin-yl](https://github.com/cyjin-yl) (idea and direction) and [@maxxagent](https://github.com/maxxagent) (implementation and integration). Thanks to the Pebble community. See [credits and upstream provenance](CREDITS.md).

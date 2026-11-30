@@ -14,7 +14,7 @@ static uint32_t crc_update(uint32_t crc, const uint8_t *data, size_t len)
     return crc;
 }
 
-uint32_t ak_bl_crc32(const uint8_t *data, size_t len)
+uint32_t ph_bl_crc32(const uint8_t *data, size_t len)
 {
     return ~crc_update(UINT32_MAX, data, len);
 }
@@ -57,17 +57,17 @@ static uint32_t record_span(uint32_t unit)
     return ((RECORD_ENCODED_LEN + unit - 1u) / unit) * unit;
 }
 
-static bool contained(const struct ak_bl_layout *l, uint32_t base, uint32_t len)
+static bool contained(const struct ph_bl_layout *l, uint32_t base, uint32_t len)
 {
     return len <= l->flash_size && base >= l->flash_base &&
            base - l->flash_base <= l->flash_size - len;
 }
 
-static bool layout_ok(const struct ak_bl_layout *l)
+static bool layout_ok(const struct ph_bl_layout *l)
 {
     if (!l || !l->erase_size || !l->program_size || !l->flash_size || !l->app_size ||
         l->flash_base > UINT32_MAX - (l->flash_size - 1u) ||
-        l->program_size > AK_BL_CHUNK_SIZE || AK_BL_CHUNK_SIZE % l->program_size ||
+        l->program_size > PH_BL_CHUNK_SIZE || PH_BL_CHUNK_SIZE % l->program_size ||
         l->erase_size % l->program_size ||
         l->erase_size < record_span(l->program_size) + l->program_size ||
         l->flash_base % l->erase_size || l->flash_size % l->erase_size ||
@@ -82,14 +82,14 @@ static bool layout_ok(const struct ak_bl_layout *l)
            l->app_base - l->metadata_base >= l->erase_size;
 }
 
-static bool manifest_ok(const struct ak_bl *bl, const struct ak_bl_manifest *m)
+static bool manifest_ok(const struct ph_bl *bl, const struct ph_bl_manifest *m)
 {
     return m->image_id && m->image_size && m->image_size <= bl->layout.app_size;
 }
 
-static bool image_ok(const struct ak_bl *bl, const struct ak_bl_manifest *m)
+static bool image_ok(const struct ph_bl *bl, const struct ph_bl_manifest *m)
 {
-    uint8_t buf[AK_BL_CHUNK_SIZE];
+    uint8_t buf[PH_BL_CHUNK_SIZE];
     uint32_t crc = UINT32_MAX;
     for (uint32_t offset = 0; offset < m->image_size;) {
         const uint32_t left = m->image_size - offset;
@@ -103,10 +103,10 @@ static bool image_ok(const struct ak_bl *bl, const struct ak_bl_manifest *m)
     return ~crc == m->image_crc32;
 }
 
-static bool read_manifest(const struct ak_bl *bl, struct ak_bl_manifest *m)
+static bool read_manifest(const struct ph_bl *bl, struct ph_bl_manifest *m)
 {
     uint8_t record[RECORD_ENCODED_LEN];
-    uint8_t mark[AK_BL_CHUNK_SIZE];
+    uint8_t mark[PH_BL_CHUNK_SIZE];
     const uint32_t base = bl->layout.metadata_base;
     const uint32_t unit = bl->layout.program_size;
     if (!bl->flash->read(bl->context, base + record_span(unit), mark, unit) ||
@@ -120,7 +120,7 @@ static bool read_manifest(const struct ak_bl *bl, struct ak_bl_manifest *m)
             return false;
         }
     }
-    if (ak_bl_crc32(record, 16u) != load32(record + 16u)) {
+    if (ph_bl_crc32(record, 16u) != load32(record + 16u)) {
         return false;
     }
     m->image_id = load32(record + 4u);
@@ -129,15 +129,15 @@ static bool read_manifest(const struct ak_bl *bl, struct ak_bl_manifest *m)
     return manifest_ok(bl, m);
 }
 
-bool ak_bl_init(struct ak_bl *bl, const struct ak_bl_layout *layout,
-                const struct ak_bl_flash *flash, void *context)
+bool ph_bl_init(struct ph_bl *bl, const struct ph_bl_layout *layout,
+                const struct ph_bl_flash *flash, void *context)
 {
-    bl->state = AK_BL_RECOVERY;
+    bl->state = PH_BL_RECOVERY;
     bl->flash = NULL;
     bl->context = context;
     bl->next = 0u;
     bl->transfer_ms = 0u;
-    ak_bl_uart_reset(bl);
+    ph_bl_uart_reset(bl);
     if (!flash || !flash->erase || !flash->program || !flash->read || !layout_ok(layout)) {
         return false;
     }
@@ -150,19 +150,19 @@ bool ak_bl_init(struct ak_bl *bl, const struct ak_bl_layout *layout,
     bl->layout.metadata_base = layout->metadata_base;
     bl->flash = flash;
     if (read_manifest(bl, &bl->manifest) && image_ok(bl, &bl->manifest)) {
-        bl->state = AK_BL_READY;
+        bl->state = PH_BL_READY;
     }
     return true;
 }
 
-enum ak_bl_state ak_bl_status(const struct ak_bl *bl)
+enum ph_bl_state ph_bl_status(const struct ph_bl *bl)
 {
     return bl->state;
 }
 
-bool ak_bl_candidate(const struct ak_bl *bl, uint32_t *base, struct ak_bl_manifest *m)
+bool ph_bl_candidate(const struct ph_bl *bl, uint32_t *base, struct ph_bl_manifest *m)
 {
-    if (bl->state != AK_BL_READY) {
+    if (bl->state != PH_BL_READY) {
         return false;
     }
     if (base) {
@@ -174,9 +174,9 @@ bool ak_bl_candidate(const struct ak_bl *bl, uint32_t *base, struct ak_bl_manife
     return true;
 }
 
-static bool erase_checked(const struct ak_bl *bl, uint32_t base)
+static bool erase_checked(const struct ph_bl *bl, uint32_t base)
 {
-    uint8_t buf[AK_BL_CHUNK_SIZE];
+    uint8_t buf[PH_BL_CHUNK_SIZE];
     if (!bl->flash->erase(bl->context, base)) {
         return false;
     }
@@ -191,18 +191,18 @@ static bool erase_checked(const struct ak_bl *bl, uint32_t base)
     return true;
 }
 
-static bool program_checked(const struct ak_bl *bl, uint32_t addr, const uint8_t *data)
+static bool program_checked(const struct ph_bl *bl, uint32_t addr, const uint8_t *data)
 {
-    uint8_t readback[AK_BL_CHUNK_SIZE];
+    uint8_t readback[PH_BL_CHUNK_SIZE];
     const size_t n = bl->layout.program_size;
     return bl->flash->program(bl->context, addr, data) &&
            bl->flash->read(bl->context, addr, readback, n) && equals(data, readback, n);
 }
 
-static bool commit(const struct ak_bl *bl)
+static bool commit(const struct ph_bl *bl)
 {
     uint8_t record[RECORD_ENCODED_LEN];
-    uint8_t buf[AK_BL_CHUNK_SIZE];
+    uint8_t buf[PH_BL_CHUNK_SIZE];
     const uint32_t base = bl->layout.metadata_base;
     const uint32_t unit = bl->layout.program_size;
     const uint32_t span = record_span(unit);
@@ -210,7 +210,7 @@ static bool commit(const struct ak_bl *bl)
     store32(record + 4u, bl->manifest.image_id);
     store32(record + 8u, bl->manifest.image_size);
     store32(record + 12u, bl->manifest.image_crc32);
-    store32(record + 16u, ak_bl_crc32(record, 16u));
+    store32(record + 16u, ph_bl_crc32(record, 16u));
     for (size_t i = 0; i < RECORD_LEN; ++i) {
         record[i + RECORD_LEN] = (uint8_t)~record[i];
     }
@@ -228,40 +228,40 @@ static bool commit(const struct ak_bl *bl)
     return program_checked(bl, base + span, buf);
 }
 
-static void abandon(struct ak_bl *bl)
+static void abandon(struct ph_bl *bl)
 {
-    bl->state = AK_BL_RECOVERY;
+    bl->state = PH_BL_RECOVERY;
     bl->next = 0u;
     bl->transfer_ms = 0u;
 }
 
-static void begin(struct ak_bl *bl, const struct ak_bl_manifest *m)
+static void begin(struct ph_bl *bl, const struct ph_bl_manifest *m)
 {
     if (!manifest_ok(bl, m)) {
         return;
     }
-    if (bl->state != AK_BL_RECOVERY && m->image_id == bl->manifest.image_id &&
+    if (bl->state != PH_BL_RECOVERY && m->image_id == bl->manifest.image_id &&
         m->image_size == bl->manifest.image_size && m->image_crc32 == bl->manifest.image_crc32) {
-        if (bl->state == AK_BL_RECEIVING) {
-            bl->transfer_ms = AK_BL_TRANSFER_TIMEOUT_MS;
+        if (bl->state == PH_BL_RECEIVING) {
+            bl->transfer_ms = PH_BL_TRANSFER_TIMEOUT_MS;
         }
         return;
     }
-    if (bl->state == AK_BL_RECEIVING) {
+    if (bl->state == PH_BL_RECEIVING) {
         return;
     }
     /* No application erase is allowed until the last boot candidate is gone. */
     abandon(bl);
     if (erase_checked(bl, bl->layout.metadata_base)) {
         bl->manifest = *m;
-        bl->transfer_ms = AK_BL_TRANSFER_TIMEOUT_MS;
-        bl->state = AK_BL_RECEIVING;
+        bl->transfer_ms = PH_BL_TRANSFER_TIMEOUT_MS;
+        bl->state = PH_BL_RECEIVING;
     }
 }
 
-static bool write_chunk(const struct ak_bl *bl, uint32_t offset, const uint8_t *d, size_t len)
+static bool write_chunk(const struct ph_bl *bl, uint32_t offset, const uint8_t *d, size_t len)
 {
-    uint8_t buf[AK_BL_CHUNK_SIZE];
+    uint8_t buf[PH_BL_CHUNK_SIZE];
     const uint32_t unit = bl->layout.program_size;
     while (len) {
         const uint32_t addr = bl->layout.app_base + offset;
@@ -282,17 +282,17 @@ static bool write_chunk(const struct ak_bl *bl, uint32_t offset, const uint8_t *
     return true;
 }
 
-static void chunk(struct ak_bl *bl, uint32_t offset, const uint8_t *d, size_t len)
+static void chunk(struct ph_bl *bl, uint32_t offset, const uint8_t *d, size_t len)
 {
-    if (offset >= bl->manifest.image_size || offset % AK_BL_CHUNK_SIZE || offset > bl->next) {
+    if (offset >= bl->manifest.image_size || offset % PH_BL_CHUNK_SIZE || offset > bl->next) {
         return;
     }
     const uint32_t left = bl->manifest.image_size - offset;
-    if (len != (left < AK_BL_CHUNK_SIZE ? left : AK_BL_CHUNK_SIZE)) {
+    if (len != (left < PH_BL_CHUNK_SIZE ? left : PH_BL_CHUNK_SIZE)) {
         return;
     }
     if (offset < bl->next) {
-        uint8_t buf[AK_BL_CHUNK_SIZE];
+        uint8_t buf[PH_BL_CHUNK_SIZE];
         if (!bl->flash->read(bl->context, bl->layout.app_base + offset, buf, len) ||
             !equals(d, buf, len)) {
             abandon(bl);
@@ -304,30 +304,30 @@ static void chunk(struct ak_bl *bl, uint32_t offset, const uint8_t *d, size_t le
         abandon(bl);
         return;
     }
-    bl->transfer_ms = AK_BL_TRANSFER_TIMEOUT_MS;
+    bl->transfer_ms = PH_BL_TRANSFER_TIMEOUT_MS;
 }
 
-static void dispatch(struct ak_bl *bl, const uint8_t *raw, size_t len)
+static void dispatch(struct ph_bl *bl, const uint8_t *raw, size_t len)
 {
-    if (len < AK_BL_HEADER_SIZE + 4u || !equals(raw, (const uint8_t *)"AKBL", 4u) ||
-        raw[4] != AK_BL_VERSION || load32(raw + len - 4u) != ak_bl_crc32(raw, len - 4u)) {
+    if (len < PH_BL_HEADER_SIZE + 4u || !equals(raw, (const uint8_t *)"AKBL", 4u) ||
+        raw[4] != PH_BL_VERSION || load32(raw + len - 4u) != ph_bl_crc32(raw, len - 4u)) {
         return;
     }
-    const size_t n = len - AK_BL_HEADER_SIZE - 4u;
+    const size_t n = len - PH_BL_HEADER_SIZE - 4u;
     if (n != (size_t)(raw[6] | ((uint16_t)raw[7] << 8))) {
         return;
     }
     const uint32_t id = load32(raw + 8u);
-    const uint8_t *d = raw + AK_BL_HEADER_SIZE;
-    if (raw[5] == AK_BL_OP_BEGIN && n == 8u) {
-        const struct ak_bl_manifest m = {id, load32(d), load32(d + 4u)};
+    const uint8_t *d = raw + PH_BL_HEADER_SIZE;
+    if (raw[5] == PH_BL_OP_BEGIN && n == 8u) {
+        const struct ph_bl_manifest m = {id, load32(d), load32(d + 4u)};
         begin(bl, &m);
-    } else if (bl->state == AK_BL_RECEIVING && id == bl->manifest.image_id) {
-        if (raw[5] == AK_BL_OP_DATA && n > 4u) {
+    } else if (bl->state == PH_BL_RECEIVING && id == bl->manifest.image_id) {
+        if (raw[5] == PH_BL_OP_DATA && n > 4u) {
             chunk(bl, load32(d), d + 4u, n - 4u);
-        } else if (raw[5] == AK_BL_OP_FINISH && !n && bl->next == bl->manifest.image_size) {
+        } else if (raw[5] == PH_BL_OP_FINISH && !n && bl->next == bl->manifest.image_size) {
             if (image_ok(bl, &bl->manifest) && commit(bl)) {
-                bl->state = AK_BL_READY;
+                bl->state = PH_BL_READY;
                 bl->transfer_ms = 0u;
             } else {
                 abandon(bl);
@@ -336,9 +336,9 @@ static void dispatch(struct ak_bl *bl, const uint8_t *raw, size_t len)
     }
 }
 
-static void decode(struct ak_bl *bl)
+static void decode(struct ph_bl *bl)
 {
-    uint8_t raw[AK_BL_MAX_RAW];
+    uint8_t raw[PH_BL_MAX_RAW];
     size_t r = 0u, w = 0u;
     while (r < bl->used) {
         const size_t code = bl->encoded[r++];
@@ -359,7 +359,7 @@ static void decode(struct ak_bl *bl)
     dispatch(bl, raw, w);
 }
 
-void ak_bl_receive(struct ak_bl *bl, const uint8_t *data, size_t len)
+void ph_bl_receive(struct ph_bl *bl, const uint8_t *data, size_t len)
 {
     if (!bl->flash) {
         return;
@@ -372,30 +372,30 @@ void ak_bl_receive(struct ak_bl *bl, const uint8_t *data, size_t len)
             }
             bl->used = 0u;
             bl->synchronized = true;
-            bl->frame_ms = AK_BL_FRAME_TIMEOUT_MS;
+            bl->frame_ms = PH_BL_FRAME_TIMEOUT_MS;
         } else if (bl->synchronized) {
             if (bl->used == sizeof bl->encoded) {
-                ak_bl_uart_reset(bl);
+                ph_bl_uart_reset(bl);
             } else {
                 bl->encoded[bl->used++] = b;
-                bl->frame_ms = AK_BL_FRAME_TIMEOUT_MS;
+                bl->frame_ms = PH_BL_FRAME_TIMEOUT_MS;
             }
         }
     }
 }
 
-void ak_bl_uart_reset(struct ak_bl *bl)
+void ph_bl_uart_reset(struct ph_bl *bl)
 {
     bl->used = 0u;
     bl->synchronized = false;
     bl->frame_ms = 0u;
 }
 
-void ak_bl_tick(struct ak_bl *bl, uint32_t elapsed_ms)
+void ph_bl_tick(struct ph_bl *bl, uint32_t elapsed_ms)
 {
     if (bl->frame_ms) {
         if (elapsed_ms >= bl->frame_ms) {
-            ak_bl_uart_reset(bl);
+            ph_bl_uart_reset(bl);
         } else {
             bl->frame_ms -= elapsed_ms;
         }

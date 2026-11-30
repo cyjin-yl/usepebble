@@ -8,8 +8,8 @@ services:
       kvm-bridge:
         condition: service_healthy
     ports:
-      - '127.0.0.1:${AIRKVM_AGENT_PORT:-8031}:8031'
+      - '127.0.0.1:${PEBBLE_AGENT_PORT:-8031}:8031'
     environment:
-      AIRKVM_BRIDGE_URL: http://kvm-bridge:8030
-      AIRKVM_MCP_URL: http://kvm-bridge:8030/mcp
-      AIRKVM_WEBHOOK_TOKEN: ${AIRKVM_WEBHOOK_TOKEN:-}
+      PEBBLE_BRIDGE_URL: http://kvm-bridge:8030
+      PEBBLE_MCP_URL: http://kvm-bridge:8030/mcp
+      PEBBLE_WEBHOOK_TOKEN: ${PEBBLE_WEBHOOK_TOKEN:-}

@@ -1,4 +1,4 @@
-"""Official MCP SDK tools for the AirKVM target service."""
+"""Official MCP SDK tools for the Pebble target service."""
 
 from asyncio import to_thread
 from typing import Any
@@ -13,7 +13,7 @@ from .targets import TargetService
 
 def create_mcp(service: TargetService, security: TransportSecuritySettings | None = None) -> FastMCP:
     mcp = FastMCP(
-        "AirKVM",
+        "Pebble",
         instructions="List targets, choose a target ID, capture its PNG, and send inputs to that target. "
         "Absolute HID coordinates are integers from 0 to 32767, not screen pixels.",
         host="127.0.0.1",
@@ -76,7 +76,7 @@ def create_mcp(service: TargetService, security: TransportSecuritySettings | Non
 
     @mcp.tool()
     async def select_slot(target_id: str, slot: Slot) -> dict[str, Any]:
-        """Request Bluetooth slot 0–3 on the target's UART without modifying the target configuration."""
+        """Request Bluetooth slot 0–255 on the target's UART without modifying the target configuration."""
         return await apply(target_id, "select_slot", slot=slot)
 
     return mcp

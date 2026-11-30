@@ -4,7 +4,7 @@ Pebble A0 keeps owner-built firmware possible and treats an interrupted update a
 
 ## A0 hardware audit
 
-Checked against the [native KiCad XML](../hardware/pcb/exports/AirKVM-Pebble.xml), [electrical review](../hardware/pcb/ELECTRICAL.md) and [schematic contract](../hardware/pcb/SCHEMATIC-CONTRACT.md). None of the service pads should be assumed accessible with a production enclosure closed.
+Checked against the [native KiCad XML](../hardware/pcb/exports/Pebble.xml), [electrical review](../hardware/pcb/ELECTRICAL.md) and [schematic contract](../hardware/pcb/SCHEMATIC-CONTRACT.md). None of the service pads should be assumed accessible with a production enclosure closed.
 
 | Resource | A0 connection | Recovery implications |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Recovery keeps radios off and does not import application scripts or application
 2. Join only the device's recovery AP and visit `http://192.168.4.1/`. Choose the **app** `.bin`, supply its independently checked SHA-256 and the USB-issued token, and stage it. Alternatively, from a trusted terminal on that AP:
 
    ```bash
-   APP=build/airkvm_pebble_factory.bin  # Or your compatible reference/owner app binary.
+   APP=build/pebble_factory.bin  # Or your compatible reference/owner app binary.
    SHA256=$(sha256sum "$APP" | cut -d' ' -f1) # For your own trusted build; otherwise use the trusted release digest.
    read -rsp 'USB-issued recovery token: ' TOKEN; printf '\n'
    printf 'X-Pebble-Token: %s\n' "$TOKEN" | curl --fail-with-body --max-time 125 \

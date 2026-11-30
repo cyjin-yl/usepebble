@@ -20,7 +20,7 @@ from bridge.targets import SerialConfig, TargetService
 def deterministic_provider(monkeypatch):
     monkeypatch.setattr(operator, "FRAME_PAUSE", 0)
     for key in ("BASE_URL", "API_KEY", "MODEL", "ALLOW_LIVE"):
-        monkeypatch.delenv(f"AIRKVM_VLM_{key}", raising=False)
+        monkeypatch.delenv(f"PEBBLE_VLM_{key}", raising=False)
 
 
 def new_client(service=None):
@@ -75,8 +75,8 @@ def test_terminal_task_extracts_unquoted_text():
 
 
 def test_vlm_opt_in_provider_sees_png_and_has_action_budget(monkeypatch):
-    monkeypatch.setenv("AIRKVM_VLM_BASE_URL", "http://127.0.0.1:8766/v1")
-    monkeypatch.setenv("AIRKVM_VLM_MODEL", "local-vision")
+    monkeypatch.setenv("PEBBLE_VLM_BASE_URL", "http://127.0.0.1:8766/v1")
+    monkeypatch.setenv("PEBBLE_VLM_MODEL", "local-vision")
     screenshots = []
 
     def provider(request):
@@ -99,8 +99,8 @@ def test_vlm_opt_in_provider_sees_png_and_has_action_budget(monkeypatch):
 
 
 def test_stop_prevents_subsequent_commands_and_releases_manual_guard(monkeypatch):
-    monkeypatch.setenv("AIRKVM_VLM_BASE_URL", "http://localhost:8766/v1")
-    monkeypatch.setenv("AIRKVM_VLM_MODEL", "local-vision")
+    monkeypatch.setenv("PEBBLE_VLM_BASE_URL", "http://localhost:8766/v1")
+    monkeypatch.setenv("PEBBLE_VLM_MODEL", "local-vision")
     called = Event()
 
     async def provider(_request):
@@ -125,16 +125,31 @@ def test_unconfigured_provider_and_non_mock_demo_are_explicit(monkeypatch):
         assert not client.get("/api/operator").json()["vlm"]["available"]
         assert client.post("/api/operator/runs", json={"mode": "vlm", "channel_id": 1, "task": "Open Notes"}).status_code == 503
         assert client.post("/api/operator/runs", json={"mode": "demo", "channel_id": "1"}).status_code == 422
-    monkeypatch.setenv("AIRKVM_VLM_BASE_URL", "https://example.com/v1")
-    monkeypatch.setenv("AIRKVM_VLM_MODEL", "vision")
+    monkeypatch.setenv("PEBBLE_VLM_BASE_URL", "https://example.com/v1")
+    monkeypatch.setenv("PEBBLE_VLM_MODEL", "vision")
     with new_client() as client:
         assert not client.get("/api/operator").json()["vlm"]["available"]  # Cloud requires a key.
-    monkeypatch.setenv("AIRKVM_VLM_API_KEY", "test-token")
+    monkeypatch.setenv("PEBBLE_VLM_API_KEY", "test-token")
     service = TargetService("serial", {"ios": SerialConfig(channel=1)})
     with new_client(service) as client:
         assert client.post("/api/operator/runs", json={"mode": "demo", "channel_id": 1}).status_code == 409
         assert not client.get("/api/operator").json()["vlm"]["available"]  # Live needs separate opt-in.
-    monkeypatch.setenv("AIRKVM_VLM_ALLOW_LIVE", "1")
+    monkeypatch.setenv("PEBBLE_VLM_ALLOW_LIVE", "1")
     with new_client(service) as client:
         assert client.get("/api/operator").json()["vlm"]["available"]
         assert client.post("/api/operator/runs", json={"mode": "vlm", "channel_id": 1, "task": "Open Notes"}).status_code == 503  # Missing HID.
+
+
+def test_registered_device_uses_its_simulated_platform_without_losing_identity():
+    from bridge.devices import DeviceRecord
+    service = TargetService()
+    service.register_device(DeviceRecord(id="study-laptop", name="Study laptop", kind="desktop"))
+    allocated = service.connect_device("study-laptop", select=True)
+    with new_client(service) as client:
+        response = client.post("/api/operator/runs", json={"mode": "demo", "channel_id": allocated["channel"]},
+                               headers={"X-Pebble-Target": "study-laptop"})
+        assert response.status_code == 202, response.text
+        finished = wait_run(client)
+        assert finished["run"]["status"] == "completed", finished
+        assert finished["run"]["target"] == "study-laptop"
+        assert all(row["target"] == "study-laptop" for row in finished["events"])

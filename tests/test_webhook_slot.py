@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from airkvm_webhook.app import Settings, create_app
+from pebble_webhook.app import Settings, create_app
 
 
 AUTH = {"Authorization": "Bearer local-token"}

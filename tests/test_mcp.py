@@ -50,7 +50,7 @@ def server_url():
 
 async def check_tools(session):
     initial = await session.initialize()
-    assert initial.serverInfo.name == "AirKVM"
+    assert initial.serverInfo.name == "Pebble"
     tools = (await session.list_tools()).tools
     assert {tool.name for tool in tools} == TOOLS
     listed = await session.call_tool("list_targets")
@@ -97,7 +97,7 @@ async def test_stdio_mcp():
     params = StdioServerParameters(
         command=sys.executable, args=["-m", "bridge", "--stdio"],
         cwd=Path(__file__).resolve().parents[1] / "packages" / "bridge",
-        env={"AIRKVM_MODE": "mock"},
+        env={"PEBBLE_MODE": "mock"},
     )
     with anyio.fail_after(8):
         async with stdio_client(params) as (read, write):

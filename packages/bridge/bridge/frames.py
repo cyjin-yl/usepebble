@@ -207,7 +207,7 @@ class MockScreen:
                     label(x + 0.12, y + 0.045, glyph, 19, "#172139", "mm")
                     label(x + 0.12, y + 0.093, title, 15, anchor="ma")
                 box((0.07, 0.71, 0.93, 0.84), "#1b273c", 18)
-                label(0.11, 0.744, "AIRKVM MOBILE LAB", 15, accent)
+                label(0.11, 0.744, "PEBBLE MOBILE LAB", 15, accent)
                 label(0.11, 0.781, "Tap an app to explore the demo.", 15, muted)
             else:
                 label(0.07, 0.193, "Your workspace", 19, accent)
@@ -219,11 +219,11 @@ class MockScreen:
             box((0.33, 0.954, 0.67, 0.961), muted, 4)
         elif target == "linux":
             box((0, 0, 1, 0.081), "#1c2740")
-            label(0.04, 0.026, "Activities   /   AirKVM Workstation", 19)
+            label(0.04, 0.026, "Activities   /   Pebble Workstation", 19)
             label(0.96, 0.026, "SIMULATED DESKTOP", 14, accent, "ra")
             box((0.11, 0.18, 0.86, 0.84), "#1d2943", 20)
             box((0.13, 0.195, 0.84, 0.285), "#283653", 12)
-            label(0.153, 0.224, "Terminal   /   AirKVM lab", 20)
+            label(0.153, 0.224, "Terminal   /   Pebble lab", 20)
             box((0.13, 0.316, 0.84, 0.80), "#111c31", 10, accent if self.focused else None)
             label(0.158, 0.37, "Simulated shell · type help for commands", 17, muted)
             lines = [*self.history, _PROMPT + self.text + ("_" if self.focused else "")]
@@ -232,9 +232,9 @@ class MockScreen:
         else:
             box((0, 0, 1, 0.18), "#1e2a43")
             box((0.021, 0.024, 0.30, 0.095), "#293952", 12)
-            label(0.049, 0.045, self.view + "  /  AirKVM Browser", 17)
+            label(0.049, 0.045, self.view + "  /  Pebble Browser", 17)
             box((0.049, 0.113, 0.95, 0.167), "#101b2f", 12)
-            label(0.065, 0.124, " ".join(self.text.split())[-80:] or "airkvm.local/demo", 17, muted)
+            label(0.065, 0.124, " ".join(self.text.split())[-80:] or "pebble.local/demo", 17, muted)
             label(0.5, 0.246, "Browsing workspace" if self.view == self.home else "Explore the workspace", 42, anchor="ma")
             label(0.5, 0.343, "A local browser simulator. No live websites are opened.", 19, muted, "ma")
             if self.view == self.home:
@@ -260,7 +260,7 @@ class MockScreen:
         return buf.getvalue()
 
 
-_PROMPT = "operator@airkvm:~$ "
+_PROMPT = "operator@pebble:~$ "
 
 _MOBILE_ICONS = {
     "ios": (("Notes", "N"), ("Photos", "P"), ("Files", "F"), ("Settings", "S"), ("Clock", "C"), ("Music", "M")),

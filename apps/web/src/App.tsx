@@ -1,5 +1,5 @@
 import { createControlLabelRef } from '@proto.ui/core'
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bluetooth, CircuitBoard, Cpu, Info, Keyboard, Monitor, MousePointer2, Play, Smartphone, Square, Unplug } from 'lucide-react'
 import {
   ShadcnButton as Button, ShadcnSwitch as Switch,
@@ -8,13 +8,15 @@ import {
   ShadcnDialogRoot, ShadcnDialogTrigger, ShadcnDialogContent, ShadcnDialogTitle, ShadcnDialogDescription, ShadcnDialogMask,
   ShadcnLabelRoot, ShadcnInputRoot, ShadcnTextareaRoot, ShadcnTooltipRoot, ShadcnTooltipTrigger, ShadcnTooltipContent,
 } from '../proto-ui/components/react'
-import { connectionLabel, demoChannels, demoOperator, request, targetName, timeLabel, type Channel, type Channels, type Hid, type Operator, type Trace } from './model'
+import { connectionLabel, demoChannels, demoDevices, demoOperator, request, targetName, timeLabel, type Channel, type Channels, type Devices, type Hid, type Method, type Operator, type Trace } from './model'
+import { DeviceManager } from './Devices'
 
 type Mode = 'checking' | 'bridge' | 'demo' | 'lost'
 const rhea = { styleProfile: 'rhea' } as const
 const explicitDemo = new URLSearchParams(location.search).get('demo') === '1'
 const defaultTrace: Operator = { run: null, events: [], vlm: { available: false } }
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Bridge request failed.'
+const targetHeader = (channel: Channel): Record<string, string> => channel.target_id ? { 'X-Pebble-Target': channel.target_id } : {}
 
 function Appearance() {
   const [value, setValue] = useState(() => localStorage.getItem('pebble-appearance') ?? 'system')
@@ -59,22 +61,22 @@ function Recovery({ demo, available }: { demo: boolean; available: boolean }) {
   </ShadcnDialogRoot>
 }
 
-function useFrame(id: number | undefined, enabled: boolean) {
-  const [frame, setFrame] = useState<{ id: number; url: string }>()
+function useFrame(id: number | undefined, target: string | null | undefined, enabled: boolean) {
+  const [frame, setFrame] = useState<{ id: number; target: string | null | undefined; url: string }>()
   useEffect(() => {
-    if (!enabled || id === undefined) return
+    if (!enabled || id === undefined || !target) return
     let socket: WebSocket | undefined
     let retry: ReturnType<typeof setTimeout> | undefined
     let objectURL: string | undefined
     let closed = false
     function connect() {
-      socket = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws/channels/${id}`)
+      socket = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws/frames/${encodeURIComponent(target!)}`)
       socket.binaryType = 'blob'
       socket.onmessage = ({ data }) => {
         if (closed || !(data instanceof Blob)) return
         const previous = objectURL
         objectURL = URL.createObjectURL(new Blob([data], { type: 'image/png' }))
-        setFrame({ id: id!, url: objectURL })
+        setFrame({ id: id!, target, url: objectURL })
         if (previous) URL.revokeObjectURL(previous)
       }
       socket.onclose = () => {
@@ -90,8 +92,8 @@ function useFrame(id: number | undefined, enabled: boolean) {
       if (retry) clearTimeout(retry)
       if (objectURL) URL.revokeObjectURL(objectURL)
     }
-  }, [id, enabled])
-  return enabled && frame?.id === id ? frame?.url : undefined
+  }, [id, target, enabled])
+  return enabled && frame && frame.id === id && frame.target === target ? frame.url : undefined
 }
 
 function SampleDesktop({ channel }: { channel: Channel }) {
@@ -125,6 +127,7 @@ function TraceTable({ events }: { events: Trace[] }) {
 export function App() {
   const [mode, setMode] = useState<Mode>(explicitDemo ? 'demo' : 'checking')
   const [data, setData] = useState<Channels>(() => explicitDemo ? demoChannels() : { mode: 'serial', active_channel: null, channels: [] })
+  const [devices, setDevices] = useState<Devices | null>(() => explicitDemo ? demoDevices() : null)
   const [operator, setOperator] = useState(() => explicitDemo ? demoOperator() : defaultTrace)
   const [message, setMessage] = useState('')
   const [pending, setPending] = useState(false)
@@ -136,34 +139,34 @@ export function App() {
   const usable = demo || mode === 'bridge'
   const active = data.channels.find(channel => channel.id === data.active_channel)
   const running = operator.run?.status === 'running'
-  const frame = useFrame(active?.id, mode === 'bridge' && !!active?.capabilities.frame)
-  const [capture, setCapture] = useState(false)
+  const frame = useFrame(active?.id, active?.target_id, mode === 'bridge' && !!active?.capabilities.frame)
+  const [capture, setCapture] = useState<string | null>(null)
   const [text, setText] = useState('')
   const [task, setTask] = useState('')
   const stream = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (capture !== null) stream.current?.focus()
+  }, [capture])
 
   useEffect(() => {
     if (explicitDemo) return
     let timer: ReturnType<typeof setTimeout> | undefined
-    let seenBridge = false
     const controller = new AbortController()
     async function poll() {
       const started = revision.current
       try {
         if (!busy.current) {
-          const [channels, state] = await Promise.all([request<Channels>('/api/channels', undefined, controller.signal), request<Operator>('/api/operator', undefined, controller.signal)])
+          const [channels, state, registry] = await Promise.all([request<Channels>('/api/channels', undefined, controller.signal), request<Operator>('/api/operator', undefined, controller.signal), request<Devices>('/api/devices', undefined, controller.signal)])
           if (controller.signal.aborted) return
           if (!busy.current && started === revision.current) {
-            seenBridge = true
-            setData(channels); setOperator(state); setMode('bridge')
+            setData(channels); setOperator(state); setDevices(registry); setMode('bridge')
           }
         }
       } catch {
         if (controller.signal.aborted || busy.current || started !== revision.current) return
-        if (seenBridge) { setMode('lost'); setCapture(false) }
-        else { setData(demoChannels()); setOperator(demoOperator()); setMode('demo'); return }
+        setMode('lost'); setCapture(null)
       } finally {
-        if (!controller.signal.aborted && seenBridge) timer = setTimeout(poll, 1250)
+        if (!controller.signal.aborted) timer = setTimeout(poll, 1250)
       }
     }
     void poll()
@@ -176,18 +179,25 @@ export function App() {
   function updateChannel(id: number, patch: Partial<Channel>) {
     setData(state => ({ ...state, channels: state.channels.map(channel => channel.id === id ? { ...channel, ...patch } : channel) }))
   }
-  async function mutate(action: () => Promise<void>) {
-    if (busy.current || !usable) return
+  async function mutate(action: () => Promise<void>): Promise<boolean> {
+    if (busy.current || !usable) return false
     busy.current = true; revision.current++; setPending(true); setMessage('')
-    try { await action() } catch (error) { setMessage(errorText(error)) }
+    try { await action(); return true } catch (error) { setMessage(errorText(error)); return false }
     finally { busy.current = false; setPending(false) }
+  }
+  function manageDevice(path: string, body?: object, method?: Method) {
+    return mutate(async () => {
+      await request(path, body, undefined, method)
+      const [registry, channels, state] = await Promise.all([request<Devices>('/api/devices'), request<Channels>('/api/channels'), request<Operator>('/api/operator')])
+      setDevices(registry); setData(channels); setOperator(state); setCapture(null)
+    })
   }
   function changeChannel(channel: Channel) {
     if (!channel.capabilities.switch || running || channel.id === active?.id) return
     void mutate(async () => {
       if (demo) append(channel.id, 'route', `Selected ${targetName(channel)}`)
-      else await request(`/api/channels/${channel.id}/switch`, {})
-      setData(state => ({ ...state, active_channel: channel.id })); setCapture(false)
+      else await request(`/api/channels/${channel.id}/switch`, {}, undefined, undefined, targetHeader(channel))
+      setData(state => ({ ...state, active_channel: channel.id })); setCapture(null)
     })
   }
   function relay(action: 'power' | 'pair' | 'disconnect', enabled?: boolean) {
@@ -201,7 +211,7 @@ export function App() {
         append(id, action, label, 'Pebble')
         setMessage(label)
       } else {
-        const result = await request<{ effect: string }>(`/api/channels/${id}/${action}`, action === 'power' ? { enabled } : {})
+        const result = await request<{ effect: string }>(`/api/channels/${id}/${action}`, action === 'power' ? { enabled } : {}, undefined, undefined, targetHeader(active))
         const state = await request<Channels>('/api/channels')
         setData(state); setMessage(result.effect === 'uart_submitted' ? 'UART write completed. Device response is not available.' : 'Request accepted by bridge.')
       }
@@ -215,7 +225,7 @@ export function App() {
       if (demo) {
         const label = action.action === 'press_key' ? `Pressed ${action.key}` : action.action === 'type_text' ? `Typed ${action.text.length} characters` : action.action === 'tap_absolute' ? 'Tapped the viewport' : 'Moved the pointer'
         append(id, 'hid', label)
-      } else await request(`/api/channels/${id}/actions`, action)
+      } else await request(`/api/channels/${id}/actions`, action, undefined, undefined, targetHeader(active))
       onSuccess?.()
     })
   }
@@ -226,7 +236,7 @@ export function App() {
       if (demo) {
         append(id, 'task', `Completed sample task: ${task.trim()}`, 'Agent')
         setOperator(state => ({ ...state, run: { id: crypto.randomUUID(), title: task.trim(), status: 'completed', detail: 'Simulation only. No input sent to hardware.' } }))
-      } else setOperator(await request('/api/operator/runs', { mode: simulated ? 'demo' : 'vlm', channel_id: id, task: task.trim() }))
+      } else setOperator(await request('/api/operator/runs', { mode: simulated ? 'demo' : 'vlm', channel_id: id, task: task.trim() }, undefined, undefined, targetHeader(active)))
     })
   }
   function tap(event: MouseEvent<HTMLDivElement>) {
@@ -238,12 +248,16 @@ export function App() {
   }
   function handleKey(event: KeyboardEvent<HTMLDivElement>) {
     if (!captureActive) return
-    if (event.key === 'Escape') { setCapture(false); event.currentTarget.blur(); return }
+    if (event.key === 'Escape') { setCapture(null); event.currentTarget.blur(); return }
     const key = renderKey(event)
     if (key) { event.preventDefault(); input({ action: 'press_key', key }) }
   }
   const session = mode === 'checking' ? 'Checking bridge' : mode === 'lost' ? 'Bridge disconnected' : simulated ? 'Demo mode' : 'Bridge connected'
-  const captureActive = capture && hidEnabled && (!!frame || (demo && active?.capabilities.frame))
+  const frameAvailable = !!frame || (demo && !!active?.capabilities.frame)
+  const captureActive = capture === `${active?.id}:${active?.target_id}` && hidEnabled && frameAvailable
+  useEffect(() => {
+    setCapture(null)
+  }, [active?.id, active?.target_id, mode, hidEnabled, frameAvailable])
 
   return <div className="utility">
     <header className="titlebar">
@@ -262,17 +276,18 @@ export function App() {
             </button>
           })}
         </nav>
-        <div className="sidebar-foot"><span><CircuitBoard size={16} aria-hidden="true" /> Pebble A0</span><small>4-channel BLE HID relay</small></div>
+        <div className="sidebar-foot"><span><CircuitBoard size={16} aria-hidden="true" /> Pebble A0</span><small>{devices ? `${devices.capacity.hardware_channels}-channel BLE HID relay` : 'BLE HID relay'}</small><small>{devices ? `Up to ${devices.capacity.paired_limit} remembered devices` : 'Device capacity unavailable'}</small></div>
       </aside>
       <main>
         <div className="work-heading"><div><h1>{active ? targetName(active) : 'Pebble console'}</h1><p>{active ? <><code>{active.label}</code><span className="meta-divider" />BLE HID<span className="meta-divider" />{connectionLabel(active)}</> : 'Choose a channel to begin.'}</p></div>
           <div className="session"><span aria-hidden="true" className={mode === 'bridge' && !simulated ? 'live-dot' : 'demo-dot'} />{session}</div>
         </div>
+        {mode === 'lost' && <p className="connection-notice" role="status">The bridge is unavailable. Start the local bridge to reconnect, or <a href="?demo=1">open the standalone demo</a>.</p>}
         <div className="panes">
           <section className="screen" aria-labelledby="screen-title">
-            <div className="section-heading"><h2 id="screen-title">Screen</h2><Button {...rhea} size="sm" variant={captureActive ? 'secondary' : 'outline'} disabled={!hidEnabled || (!frame && !(demo && active?.capabilities.frame))}
-              onClick={() => { if (captureActive) setCapture(false); else { setCapture(true); stream.current?.focus() } }}><MousePointer2 size={14} aria-hidden="true" />{captureActive ? 'Release input' : 'Capture input'}</Button></div>
-            <div ref={stream} tabIndex={-1} className={`stream${captureActive ? ' capturing' : ''}`} aria-label="Target screen viewport" onClick={tap} onKeyDown={handleKey} onBlur={() => setCapture(false)}>
+            <div className="section-heading"><h2 id="screen-title">Screen</h2><button className="toolbar-button capture-toggle" type="button" aria-pressed={captureActive} disabled={!hidEnabled || (!frame && !(demo && active?.capabilities.frame))}
+              onClick={() => setCapture(captureActive ? null : `${active?.id}:${active?.target_id}`)}><MousePointer2 size={14} aria-hidden="true" />{captureActive ? 'Release input' : 'Capture input'}</button></div>
+            <div ref={stream} tabIndex={-1} className={`stream${captureActive ? ' capturing' : ''}`} aria-label="Target screen viewport" onClick={tap} onKeyDown={handleKey} onBlur={() => setCapture(null)}>
               {demo && active?.capabilities.frame ? <SampleDesktop channel={active} /> : frame ? <img src={frame} alt={`Screen from ${active?.label ?? 'active channel'}`} draggable={false} /> : <div className="no-frame"><Monitor size={25} strokeWidth={1.4} aria-hidden="true" /><strong>No screen frame</strong><span>{active?.reasons.frame ?? 'Waiting for a screen receiver.'}</span></div>}
             </div>
             <div className="stream-footer"><span>{demo && active?.capabilities.frame ? 'Sample frame' : frame ? 'Receiver frame' : 'No signal'}{captureActive ? ' · Esc to release' : ''}</span><code>{active?.width && active.height ? `${active.width} × ${active.height}` : '—'}</code></div>
@@ -301,9 +316,10 @@ export function App() {
                 {operator.run && <p className="control-note" role="status">{operator.run.status}: {operator.run.detail}</p>}
               </ShadcnTabsContent>
             </ShadcnTabsRoot>
-            {message && <p className="control-note" role="status">{message}</p>}
           </section>
         </div>
+        {message && <p className="action-message" role="status">{message}</p>}
+        <DeviceManager data={devices} disabled={!usable || pending || !!running} preview={demo} onAction={manageDevice} />
         <TraceTable events={operator.events} />
       </main>
     </div>

@@ -1,4 +1,4 @@
-"""Run AirKVM as a web server or an MCP stdio subprocess."""
+"""Run Pebble as a web server or an MCP stdio subprocess."""
 
 import argparse
 

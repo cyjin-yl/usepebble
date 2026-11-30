@@ -1,4 +1,4 @@
-"""Encode AirKVM UART packets and USB HID reports."""
+"""Encode Pebble UART packets and USB HID reports."""
 
 from binascii import crc_hqx
 from dataclasses import dataclass

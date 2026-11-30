@@ -1,5 +1,5 @@
-#ifndef AIRKVM_PEBBLE_RECOVERY_H
-#define AIRKVM_PEBBLE_RECOVERY_H
+#ifndef PEBBLE_RECOVERY_H
+#define PEBBLE_RECOVERY_H
 
 #include <stdbool.h>
 #include <stdint.h>

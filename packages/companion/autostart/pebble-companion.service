@@ -1,0 +1,16 @@
+[Unit]
+Description=Pebble casting companion
+After=graphical-session.target network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/pebble/venv/bin/python -m pebble_companion --config %h/.config/pebble/companion.json
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=15
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

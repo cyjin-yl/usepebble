@@ -63,9 +63,9 @@ def env(name: str) -> str:
 
 
 def configured_provider(service: TargetService) -> tuple[str, str, str]:
-    base = env("AIRKVM_VLM_BASE_URL").rstrip("/")
-    model = env("AIRKVM_VLM_MODEL")
-    key = env("AIRKVM_VLM_API_KEY")
+    base = env("PEBBLE_VLM_BASE_URL").rstrip("/")
+    model = env("PEBBLE_VLM_MODEL")
+    key = env("PEBBLE_VLM_API_KEY")
     try:
         url = urlsplit(base)
         local = url.hostname in {"localhost", "127.0.0.1", "::1"}
@@ -78,7 +78,7 @@ def configured_provider(service: TargetService) -> tuple[str, str, str]:
         local = False
     if not valid or not model or (not local and not key):
         return "", "", ""
-    if service.mode == "serial" and env("AIRKVM_VLM_ALLOW_LIVE") != "1":
+    if service.mode == "serial" and env("PEBBLE_VLM_ALLOW_LIVE") != "1":
         return "", "", ""
     return base, model, key
 
@@ -96,10 +96,11 @@ class Operator:
         self._finalizing = False
 
     def event(self, source: str, kind: str, message: str, channel: int, **extra):
-        self.sequence += 1
-        row = self.service.list_channels()["channels"][channel - 1]
-        self.events.append({"id": self.sequence, "at": now(), "source": source, "kind": kind,
-                            "message": message, "target": row["target_id"], "channel_id": channel, **extra})
+        with self.service._command_lock:
+            self.sequence += 1
+            row = self.service.list_channels()["channels"][channel - 1]
+            self.events.append({"id": self.sequence, "at": now(), "source": source, "kind": kind,
+                                "message": message, "target": row["target_id"], "channel_id": channel, **extra})
 
     def state(self) -> dict:
         return {"run": dict(self.current) if self.current is not None else None,
@@ -107,16 +108,26 @@ class Operator:
                 "vlm": {"available": bool(self.vlm_model), "model": self.vlm_model},
                 "limits": {"steps": MAX_STEPS, "seconds": RUN_BUDGET}}
 
-    def start(self, command: StartRun):
+    def start(self, command: StartRun, *, expected_target_id: str | None = None):
+        # Bind the request's viewed identity and claim the channel atomically.
+        if not self.service._command_lock.acquire(blocking=False):
+            raise BridgeError(409, "Wait for the current input command to finish")
+        try:
+            self._start_locked(command, expected_target_id=expected_target_id)
+        finally:
+            self.service._command_lock.release()
+
+    def _start_locked(self, command: StartRun, *, expected_target_id: str | None):
         if self.worker is not None and not self.worker.done():
             raise BridgeError(409, "An operator run is already active")
         channel = command.channel_id
+        self.service.check_channel_target(channel, expected_target_id)
         target = self.service.channel_target(channel)
         task = command.task.strip()
         if command.mode == "demo":
             if self.service.mode != "mock":
                 raise BridgeError(409, "The demo planner only operates on simulated displays")
-            task = task or dict(DEFAULT_TASKS)[target]
+            task = task or dict(DEFAULT_TASKS)[self.service.demo_template(target)]
         elif not self.vlm_model:
             raise BridgeError(503, "Configure a trusted VLM provider and model first; live VLM is opt-in")
         elif not task:
@@ -185,8 +196,9 @@ class Operator:
         before = await self._frame(channel)
         self.current.update(detail="Planning against simulated screen")
         try:
-            scene = await asyncio.to_thread(observe, target, before)
-            explanation, actions = plan(target, task, scene)
+            template = self.service.demo_template(target)
+            scene = await asyncio.to_thread(observe, template, before)
+            explanation, actions = plan(template, task, scene)
         except (ValueError, OSError, UnidentifiedImageError, Image.DecompressionBombError) as error:
             raise BridgeError(422, str(error)) from error
         self.event("demo", "capture", f"Captured screenshot · {scene}", channel,

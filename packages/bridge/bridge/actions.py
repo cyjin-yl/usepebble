@@ -8,7 +8,7 @@ Coordinate = Annotated[int, Field(strict=True, ge=0, le=32767)]
 Delta = Annotated[int, Field(strict=True, ge=-32767, le=32767)]
 Text = Annotated[str, Field(strict=True, min_length=1, max_length=1024)]
 KeyName = Annotated[str, Field(strict=True, min_length=1, max_length=80)]
-Slot = Annotated[int, Field(strict=True, ge=0, le=3)]
+Slot = Annotated[int, Field(strict=True, ge=0, le=255)]
 
 
 class Input(BaseModel):

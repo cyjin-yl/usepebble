@@ -23,11 +23,11 @@ class Settings:
     @classmethod
     def from_env(cls):
         return cls(
-            bridge_url=os.getenv("AIRKVM_BRIDGE_URL", cls.bridge_url),
-            mcp_url=os.getenv("AIRKVM_MCP_URL", cls.mcp_url),
-            token=os.getenv("AIRKVM_WEBHOOK_TOKEN", ""),
-            callback_url=os.getenv("AIRKVM_WEBHOOK_CALLBACK_URL", ""),
-            callback_token=os.getenv("AIRKVM_WEBHOOK_CALLBACK_TOKEN", ""),
+            bridge_url=os.getenv("PEBBLE_BRIDGE_URL", cls.bridge_url),
+            mcp_url=os.getenv("PEBBLE_MCP_URL", cls.mcp_url),
+            token=os.getenv("PEBBLE_WEBHOOK_TOKEN", ""),
+            callback_url=os.getenv("PEBBLE_WEBHOOK_CALLBACK_URL", ""),
+            callback_token=os.getenv("PEBBLE_WEBHOOK_CALLBACK_TOKEN", ""),
         )
 
 
@@ -72,7 +72,7 @@ def create_app(settings: Settings | None = None, transport: httpx.AsyncBaseTrans
             app.state.client = client
             yield
 
-    app = FastAPI(title="AirKVM Webhook Slot", lifespan=lifespan)
+    app = FastAPI(title="Pebble Webhook Slot", lifespan=lifespan)
 
     def authorized(authorization: str | None) -> bool:
         return not config.token or compare_digest(
@@ -110,11 +110,11 @@ def create_app(settings: Settings | None = None, transport: httpx.AsyncBaseTrans
 
     @app.get("/", response_class=PlainTextResponse)
     async def index():
-        return "AirKVM replaceable Webhook Slot\nOpen /docs for contracts or GET /contract for endpoint discovery.\n"
+        return "Pebble replaceable Webhook Slot\nOpen /docs for contracts or GET /contract for endpoint discovery.\n"
 
     @app.get("/healthz")
     async def health():
-        return {"ok": True, "slot": "airkvm-webhook"}
+        return {"ok": True, "slot": "pebble-webhook"}
 
     @app.get("/contract")
     async def contract(authorization: Annotated[str | None, Header()] = None):

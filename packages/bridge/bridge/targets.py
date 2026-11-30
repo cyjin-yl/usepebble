@@ -3,11 +3,12 @@
 import json
 import logging
 import os
+import sys
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from threading import Lock
-from typing import Annotated
+from threading import Lock, RLock
+from typing import Annotated, Literal
 
 import serial
 from pydantic import Field
@@ -15,14 +16,10 @@ from pydantic import Field
 from . import hid
 from .actions import Action, HIDAction, Input, Slot, StartPairing
 from .frames import FileFrame, FrameUnavailable, MockScreen
+from .errors import BridgeError
+from .devices import DeviceRecord, DeviceRegistry, DeviceUpdate, ProductUpdate, RoamingPolicy
 
 log = logging.getLogger(__name__)
-
-
-class BridgeError(Exception):
-    def __init__(self, status: int, message: str):
-        super().__init__(message)
-        self.status = status
 
 
 @dataclass(frozen=True)
@@ -44,11 +41,13 @@ TARGETS = (
 
 ChannelID = Annotated[int, Field(strict=True, ge=1, le=4)]
 NO_POWER = "Pebble A0 has no shipped host gateway for its radio load switches."
-NO_DISCONNECT = "CH58x HID v1 has no disconnect command; no host gateway provides one."
+NO_DISCONNECT = "Pebble A0 has no host gateway acknowledging BLE disconnection."
 NO_PAIR = "Pairing is UART-wide and requires an explicitly configured dedicated direct CH58x UART."
 
 
 class SerialConfig(Input):
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    kind: Literal["mobile", "desktop", "browser"] | None = None
     serial_port: str | None = Field(default=None, min_length=1)
     baudrate: int = Field(default=115200, gt=0)
     slot: Slot | None = None
@@ -132,35 +131,49 @@ class Target:
 
 
 class TargetService:
-    def __init__(self, mode: str = "mock", config: Mapping[str, SerialConfig] | None = None, config_dir: Path = Path(".")):
+    def __init__(self, mode: str = "mock", config: Mapping[str, SerialConfig] | None = None, config_dir: Path = Path("."), *, hardware_channels: int = 4, active_limit: int | None = None, paired_limit: int = 256, registry_path: Path | None = None):
         if mode not in {"mock", "serial"}:
-            raise ValueError("AIRKVM_MODE must be auto, mock, or serial")
+            raise ValueError("PEBBLE_MODE must be auto, mock, or serial")
         self.mode = mode
         self._targets: dict[str, Target] = {}
         self._channels: dict[str, SerialChannel] = {}
-        self._channel_targets: dict[int, str] = {}
         self._active_lock = Lock()
-        self._command_lock = Lock()
+        self._command_lock = RLock()
         self._operator: object | None = None
-        self._active = TARGETS[0].id
-        channel_slots: dict[str, list[int | None]] = {}
+        self.companions = None
         config = config or {}
-        unknown = set(config) - {info.id for info in TARGETS}
-        if unknown:
-            raise ValueError(f"Unknown configured targets: {', '.join(sorted(unknown))}")
-        for channel_id, info in enumerate(TARGETS, 1):
-            if mode == "mock":
-                self._channel_targets[channel_id] = info.id
-                self._targets[info.id] = Target(info, MockScreen(info.id, (info.width, info.height)))
-                continue
+        initial = [DeviceRecord(**asdict(info)) for info in TARGETS]
+        self.devices = DeviceRegistry(initial, mode=mode, hardware_channels=hardware_channels,
+            active_limit=active_limit, paired_limit=paired_limit, path=registry_path,
+            lock=self._command_lock, transition=self._device_transition)
+        # An explicit local target configuration is also a registry enrollment;
+        # arbitrary stable IDs no longer have to pretend to be ios/android/etc.
+        for device_id, settings in config.items():
+            if device_id not in self.devices.records:
+                self.devices.register(DeviceRecord(id=device_id, name=settings.name or device_id,
+                    kind=settings.kind or "desktop", width=settings.width or 1024, height=settings.height or 640))
+            old = self.devices.record(device_id)
+            values = {key: getattr(settings, key) for key in ("name", "kind", "width", "height") if getattr(settings, key) is not None}
+            self.devices.records[device_id] = DeviceRecord.model_validate(old.model_dump() | values)
+        if config:
+            self.devices._save()
+        self._channel_targets = self.devices.assignments
+        channel_slots: dict[str, list[int | None]] = {}
+        for info_record in self.devices.records.values():
+            info = TargetInfo(info_record.id, info_record.name, info_record.kind, info_record.width, info_record.height)
             settings = config.get(info.id, SerialConfig())
+            if mode == "mock":
+                template = info.id if info.id in {"ios", "android", "linux", "web"} else "android" if info.kind == "mobile" else "web" if info.kind == "browser" else "linux"
+                self._targets[info.id] = Target(info, MockScreen(template, (info.width, info.height)))
+                continue
             if settings.channel is not None:
+                if settings.channel > self.devices.active_limit:
+                    raise ValueError(f"CH{settings.channel} exceeds the installed/enabled SKU")
                 if settings.channel in self._channel_targets:
                     raise ValueError(f"CH{settings.channel} can map to only one target")
                 self._channel_targets[settings.channel] = info.id
             if settings.direct_ch58x and (settings.channel is None or not settings.serial_port):
                 raise ValueError(f"{info.id}: direct_ch58x requires an explicit channel and serial_port")
-            info = replace(info, width=settings.width or info.width, height=settings.height or info.height)
             frame = FileFrame(config_dir / settings.frame_png, (info.width, info.height)) if settings.frame_png else None
             channel = None
             if settings.slot is not None and not settings.serial_port:
@@ -180,17 +193,139 @@ class TargetService:
         for target in self._targets.values():
             if target.direct_ch58x and len(channel_slots[target.serial_channel().port]) != 1:
                 raise ValueError(f"{target.info.id}: direct_ch58x requires an unshared UART")
+        self._active = TARGETS[0].id if TARGETS[0].id in self._targets else next(iter(self._targets), None)
+        if mode == "mock":
+            for record in self.devices.records.values():
+                if record.auto_connect and len(self._channel_targets) < self.devices.active_limit:
+                    self.devices._change(len(self._channel_targets) + 1, record.id)
+            self.devices.active_device = self._active if self._active in self._channel_targets.values() else None
+            self._active = self.devices.active_device
+
+    def _ensure_record_target(self, record: DeviceRecord):
+        info = TargetInfo(record.id, record.name, record.kind, record.width, record.height)
+        if record.id in self._targets:
+            target = self._targets[record.id]
+            if (target.info.width, target.info.height) != (info.width, info.height):
+                if isinstance(target.frame_source, MockScreen):
+                    target.frame_source = MockScreen(target.frame_source.target, (info.width, info.height))
+                elif isinstance(target.frame_source, FileFrame):
+                    target.frame_source = FileFrame(target.frame_source.path, (info.width, info.height))
+            target.info = info
+        else:
+            template = "android" if record.kind == "mobile" else "web" if record.kind == "browser" else "linux"
+            screen = MockScreen(template, (record.width, record.height)) if self.mode == "mock" else None
+            self._targets[record.id] = Target(info, screen)
+
+    def _device_transition(self, channel: int, previous: str | None, following: str | None):
+        if self.mode != "mock":
+            raise BridgeError(501, "No acknowledged BLE connection adapter is installed")
+        # Mock reports are complete press/release sequences. The shared command
+        # lock prevents a transition in the middle of a report batch.
+        if previous is not None and getattr(self, "companions", None) is not None:
+            self.companions.queue(previous, "stop_cast", automatic=True)
+        if following is not None and getattr(self, "companions", None) is not None:
+            if self.devices.record(following).auto_cast:
+                self.companions.queue(following, "start_cast", automatic=True)
+
+    def list_devices(self) -> dict:
+        result = self.devices.snapshot()
+        if self.companions is not None:
+            for device in result["devices"]:
+                device["companion"] = self.companions.describe(device["id"])
+        result["capabilities"]["companion"] = True
+        return result
+
+    def register_device(self, record: DeviceRecord) -> dict:
+        with self._command_lock:
+            result = self.devices.register(record)
+            self._ensure_record_target(record)
+            return {"ok": True, "device": result, "effect": "registry_saved"}
+
+    def update_device(self, device_id: str, update: DeviceUpdate) -> dict:
+        with self._command_lock:
+            result = self.devices.update(device_id, update)
+            self._ensure_record_target(self.devices.record(device_id))
+            return {"ok": True, "device": result, "effect": "registry_saved"}
+
+    def forget_device(self, device_id: str) -> dict:
+        with self._command_lock:
+            self._check_operator(None)
+            self.devices.record(device_id)
+            if device_id in self.devices.assignments.values():
+                raise BridgeError(409, "Disconnect the device before forgetting it")
+            if self.companions is not None:
+                self.companions.revoke(device_id)
+            self.devices.forget(device_id)
+            self._targets.pop(device_id, None)
+            return {"ok": True, "device_id": device_id, "effect": "registry_saved"}
+
+    def connect_device(self, device_id: str, select: bool = False) -> dict:
+        with self._command_lock:
+            self._check_operator(None)
+            result = self.devices.connect(device_id, select=select)
+            with self._active_lock:
+                self._active = self.devices.active_device
+            if select:
+                self._select(self._target(device_id))
+            return result
+
+    def disconnect_device(self, device_id: str) -> dict:
+        with self._command_lock:
+            self._check_operator(None)
+            result = self.devices.disconnect(device_id)
+            with self._active_lock:
+                self._active = self.devices.active_device
+            return result
+
+    def configure_product(self, update: ProductUpdate) -> dict:
+        with self._command_lock:
+            self._check_operator(None)
+            result = self.devices.configure(update)
+            if self.mode == "mock":
+                with self._active_lock:
+                    self._active = self.devices.active_device
+            return result
+
+    def roam_tick(self) -> dict:
+        # Do not let a scheduled roam delay or interrupt an input batch.
+        if not self._command_lock.acquire(blocking=False):
+            return {"ok": True, "changed": False, "reason": "input_busy"}
+        try:
+            if self._operator is not None:
+                return {"ok": True, "changed": False, "reason": "operator_active"}
+            return self.devices.tick()
+        finally:
+            self._command_lock.release()
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "TargetService":
         env = os.environ if env is None else env
-        mode = env.get("AIRKVM_MODE", "auto").strip().lower()
+        mode = env.get("PEBBLE_MODE", "auto").strip().lower()
         if mode == "auto":
-            hardware_env = ("AIRKVM_TARGETS_FILE", "AIRKVM_SERIAL_PORT", "AIRKVM_FRAME_PNG")
+            hardware_env = ("PEBBLE_TARGETS_FILE", "PEBBLE_SERIAL_PORT", "PEBBLE_FRAME_PNG")
             mode = "serial" if any(env.get(key) for key in hardware_env) else "mock"
+        filename_registry = env.get("PEBBLE_REGISTRY_FILE")
+        if filename_registry == ":memory:":
+            registry_path = None
+        elif filename_registry:
+            registry_path = Path(filename_registry).expanduser()
+        else:
+            if sys.platform == "win32":
+                state_dir = Path(env.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+            elif sys.platform == "darwin":
+                state_dir = Path.home() / "Library" / "Application Support"
+            else:
+                state_dir = Path(env.get("XDG_STATE_HOME", str(Path.home() / ".local" / "state")))
+            registry_path = state_dir / "pebble" / f"devices-{mode}.json"
+        options = {
+            "hardware_channels": int(env.get("PEBBLE_HARDWARE_CHANNELS", "4")),
+            "active_limit": int(env["PEBBLE_ACTIVE_LIMIT"]) if env.get("PEBBLE_ACTIVE_LIMIT") else None,
+            "paired_limit": int(env.get("PEBBLE_PAIRED_LIMIT", "256")),
+            "registry_path": registry_path,
+        }
         if mode != "serial":
-            return cls(mode)
-        filename = env.get("AIRKVM_TARGETS_FILE")
+            return cls(mode, **options)
+        filename = env.get("PEBBLE_TARGETS_FILE")
         config_dir = Path(".")
         raw_config = {}
         if filename:
@@ -198,17 +333,17 @@ class TargetService:
             config_dir = path.absolute().parent
             raw_config = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(raw_config, dict) or any(not isinstance(value, dict) for value in raw_config.values()):
-                raise ValueError("AIRKVM_TARGETS_FILE must map target IDs to configuration objects")
+                raise ValueError("PEBBLE_TARGETS_FILE must map target IDs to configuration objects")
         defaults = {}
-        if port := env.get("AIRKVM_SERIAL_PORT"):
+        if port := env.get("PEBBLE_SERIAL_PORT"):
             defaults["serial_port"] = port
-        if baudrate := env.get("AIRKVM_SERIAL_BAUD"):
+        if baudrate := env.get("PEBBLE_SERIAL_BAUD"):
             defaults["baudrate"] = int(baudrate)
-        if frame_png := env.get("AIRKVM_FRAME_PNG"):
+        if frame_png := env.get("PEBBLE_FRAME_PNG"):
             defaults["frame_png"] = str(Path(frame_png).absolute())
         if defaults:
             raw_config["ios"] = defaults | raw_config.get("ios", {})
-        return cls(mode, {key: SerialConfig.model_validate(value) for key, value in raw_config.items()}, config_dir)
+        return cls(mode, {key: SerialConfig.model_validate(value) for key, value in raw_config.items()}, config_dir, **options)
 
     def _target(self, target_id: str) -> Target:
         if target_id not in self._targets:
@@ -216,8 +351,9 @@ class TargetService:
         return self._targets[target_id]
 
     def list_targets(self) -> dict:
-        with self._active_lock:
-            return {"targets": [asdict(target.info) for target in self._targets.values()], "active_target": self._active}
+        with self._command_lock:
+            with self._active_lock:
+                return {"targets": [asdict(target.info) for target in self._targets.values()], "active_target": self._active}
 
     def claim_operator(self, operator: object):
         if not self._command_lock.acquire(blocking=False):
@@ -246,22 +382,45 @@ class TargetService:
                 effect = "uart_submitted"
         with self._active_lock:
             self._active = target.info.id
+        self.devices.active_device = target.info.id
+        self.devices.touch(target.info.id)
+        if self.companions is not None and self.devices.record(target.info.id).auto_cast:
+            self.companions.queue(target.info.id, "start_cast", automatic=True)
         return effect
 
     def switch(self, target_id: str) -> dict:
         with self._command_lock:
             self._check_operator(None)
+            if self.mode == "mock":
+                self.devices.connect(target_id, select=True)
             self._select(self._target(target_id), legacy=True)
         return {"ok": True, "active_target": target_id}
 
     def channel_for_target(self, target_id: str) -> int | None:
-        return next((number for number, name in self._channel_targets.items() if name == target_id), None)
+        with self._command_lock:
+            return next((number for number, name in self._channel_targets.items() if name == target_id), None)
 
     def _channel(self, number: int) -> Target | None:
-        if number not in range(1, 5):
-            raise BridgeError(404, "Unknown channel; expected CH1 through CH4")
+        if number not in range(1, self.devices.hardware_channels + 1):
+            raise BridgeError(404, "Unknown channel for this installed SKU")
+        if number > self.devices.active_limit:
+            return None
         name = self._channel_targets.get(number)
         return self._target(name) if name is not None else None
+
+    def check_channel_target(self, number: int, expected_target_id: str | None):
+        """Caller holds the command lock through this check and the operation."""
+        if expected_target_id is not None:
+            target = self._channel(number)
+            actual = target.info.id if target is not None else None
+            if actual != expected_target_id:
+                raise BridgeError(409, "Channel assignment changed; refresh the target before sending input")
+
+    def demo_template(self, target_id: str) -> str:
+        frame = self._target(target_id).frame_source
+        if not isinstance(frame, MockScreen):
+            raise BridgeError(409, "The demo planner requires a simulated screen")
+        return frame.target
 
     def channel_target(self, number: int) -> str:
         target = self._channel(number)
@@ -270,41 +429,45 @@ class TargetService:
         return target.info.id
 
     def list_channels(self) -> dict:
-        def describe(number: int) -> dict:
-            target = self._channel(number)
-            info = target.info if target is not None else None
-            reasons = {"power": NO_POWER, "disconnect": NO_DISCONNECT}
-            if target is None:
-                for control in ("switch", "frame", "hid", "pair"):
-                    reasons[control] = "No target is configured for this physical channel."
-            else:
-                if target.frame_source is None:
-                    reasons["frame"] = "No display capture path is configured."
-                if self.mode == "serial" and target.channel is None:
-                    reasons["hid"] = "No HID v1 UART is configured."
-                if not target.direct_ch58x:
-                    reasons["pair"] = NO_PAIR
-            return {
-                "id": number, "label": f"CH{number}", "target_id": info.id if info else None,
-                "width": info.width if info else None, "height": info.height if info else None,
-                "power_enabled": None, "connected": None,
-                "capabilities": {key: key not in reasons for key in ("switch", "frame", "hid", "power", "pair", "disconnect")},
-                "reasons": reasons,
-            }
+        with self._command_lock:
+            def describe(number: int) -> dict:
+                target = self._channel(number)
+                info = target.info if target is not None else None
+                reasons = {"power": NO_POWER, "disconnect": NO_DISCONNECT}
+                if target is None:
+                    for control in ("switch", "frame", "hid", "pair"):
+                        reasons[control] = "No target is configured for this physical channel."
+                else:
+                    if target.frame_source is None:
+                        reasons["frame"] = "No display capture path is configured."
+                    if self.mode == "serial" and target.channel is None:
+                        reasons["hid"] = "No HID v1 UART is configured."
+                    if not target.direct_ch58x:
+                        reasons["pair"] = NO_PAIR
+                return {
+                    "id": number, "label": f"CH{number}", "target_id": info.id if info else None,
+                    "target_name": info.name if info else None, "enabled": number <= self.devices.active_limit,
+                    "width": info.width if info else None, "height": info.height if info else None,
+                    "power_enabled": None, "connected": None,
+                    "capabilities": {key: key not in reasons for key in ("switch", "frame", "hid", "power", "pair", "disconnect")},
+                    "reasons": reasons,
+                }
 
-        with self._active_lock:
-            active = self.channel_for_target(self._active)
-        return {"mode": self.mode, "active_channel": active, "channels": [describe(n) for n in range(1, 5)]}
+            with self._active_lock:
+                active = self.channel_for_target(self._active)
+            return {"mode": self.mode, "active_channel": active, "channels": [describe(n) for n in range(1, self.devices.hardware_channels + 1)]}
 
-    def switch_channel(self, number: int, operator: object | None = None) -> dict:
+    def switch_channel(self, number: int, operator: object | None = None, *, expected_target_id: str | None = None) -> dict:
         with self._command_lock:
             self._check_operator(operator)
+            self.check_channel_target(number, expected_target_id)
             effect = self._select(self._target(self.channel_target(number)))
         return {"ok": True, "active_channel": number, "effect": effect}
 
-    def pair_channel(self, number: int) -> dict:
+    def pair_channel(self, number: int, *, expected_target_id: str | None = None) -> dict:
         with self._command_lock:
             self._check_operator(None)
+            self.check_channel_target(number, expected_target_id)
             target = self._channel(number)
             if target is None or not target.direct_ch58x:
                 raise BridgeError(501, NO_PAIR)
@@ -319,16 +482,20 @@ class TargetService:
         return self.frame(self.channel_target(number))
 
     def active_frame(self) -> bytes:
-        with self._active_lock:
-            channel = self.channel_for_target(self._active)
-        if channel is None:
-            raise BridgeError(503, "No active channel is configured")
-        return self.channel_frame(channel)
+        with self._command_lock:
+            with self._active_lock:
+                channel = self.channel_for_target(self._active)
+            if channel is None:
+                raise BridgeError(503, "No active channel is configured")
+            return self.channel_frame(channel)
 
-    def channel_action(self, number: int, action: HIDAction, operator: object | None = None) -> dict:
+    def channel_action(self, number: int, action: HIDAction, operator: object | None = None, *, expected_target_id: str | None = None) -> dict:
         with self._command_lock:
             self._check_operator(operator)
-            result = self._apply(self._target(self.channel_target(number)), action)
+            self.check_channel_target(number, expected_target_id)
+            device_id = self.channel_target(number)
+            result = self._apply(self._target(device_id), action)
+            self.devices.touch(device_id)
         result.pop("target_id")
         return result | {"channel_id": number, "effect": "simulated" if self.mode == "mock" else "uart_submitted"}
 
@@ -344,7 +511,13 @@ class TargetService:
     def action(self, target_id: str, action: Action) -> dict:
         with self._command_lock:
             self._check_operator(None)
-            return self._apply(self._target(target_id), action)
+            if self.mode == "mock" and self.devices.channel_for(target_id) is None:
+                self.devices.connect(target_id)
+                with self._active_lock:
+                    self._active = self.devices.active_device
+            result = self._apply(self._target(target_id), action)
+            self.devices.touch(target_id)
+            return result
 
     def _apply(self, target: Target, action: Action) -> dict:
         body = action.model_dump()
