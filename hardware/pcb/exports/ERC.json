@@ -1,34 +1,34 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-30T07:53:34+0000",
-    "kicad_version": "9.0.6",
+    "date": "2026-11-30T09:36:53+0000",
+    "kicad_version": "9.0.2",
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf",
+            "uuid_path": "/f441a08e-3cc7-548c-a1db-e7f6247683b3",
             "violations": []
         },
         {
             "path": "/Channel 1/",
-            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/cf76340b-624c-51f3-88b6-1789975087e5",
+            "uuid_path": "/f441a08e-3cc7-548c-a1db-e7f6247683b3/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b",
             "violations": []
         },
         {
             "path": "/Channel 2/",
-            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/49fb1c3e-8fb8-5f0c-9796-d3e965400657",
+            "uuid_path": "/f441a08e-3cc7-548c-a1db-e7f6247683b3/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4",
             "violations": []
         },
         {
             "path": "/Channel 3/",
-            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/55783ef4-e7ad-54a6-9c80-9ed5b28f0a55",
+            "uuid_path": "/f441a08e-3cc7-548c-a1db-e7f6247683b3/ef7475da-894a-5012-a6a5-680a6a6c2e15",
             "violations": []
         },
         {
             "path": "/Channel 4/",
-            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/fa40a96f-c54c-5180-a78f-69ec92610566",
+            "uuid_path": "/f441a08e-3cc7-548c-a1db-e7f6247683b3/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b",
             "violations": []
         }
     ],
-    "source": "AirKVM-Pebble.kicad_sch"
+    "source": "Pebble.kicad_sch"
 }

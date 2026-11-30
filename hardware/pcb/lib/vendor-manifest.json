@@ -1,0 +1,128 @@
+[
+  {
+    "file": "Capacitor_SMD__C_0402_1005Metric.kicad_mod",
+    "upstream_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "c8d714618261b90c3d1b7132d2fba1760b20337898fbe7ea0ab0221c5c4e8383"
+  },
+  {
+    "file": "Inductor_SMD__L_Coilcraft_XxL4020.kicad_mod",
+    "upstream_footprint": "Inductor_SMD:L_Coilcraft_XxL4020",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "57022af6ba3937e930a4ff866a7ed25f4970a4e3d3d58db4772e97ecaae4228e"
+  },
+  {
+    "file": "Resistor_SMD__R_0402_1005Metric.kicad_mod",
+    "upstream_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "1e9bf8c86d86e6e466263778988832ffd97d1b5a977ee21f3483e16904d9ec07"
+  },
+  {
+    "file": "Package_TO_SOT_SMD__SOT-23-5.kicad_mod",
+    "upstream_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "003c6899cf477ec14f11ba16b5c84f1e52544efba5247a122e8a838d5b6ac54e"
+  },
+  {
+    "file": "Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+    "upstream_footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "fcaa9811d69a6b3d25cb7dfcc01251a77b4fd9290bd076e3d6e13a6f0438630f"
+  },
+  {
+    "file": "Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm.kicad_mod",
+    "upstream_footprint": "Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "616aaea2b3d580f722e7f2f4b9b35b9a515d293c7230ba9db02d1db8360679a9"
+  },
+  {
+    "file": "Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod",
+    "upstream_footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "694299f476e78bfdcfc6b9d1df4f1767ad883ec82b823f0c0cf23614ef2a9f74"
+  },
+  {
+    "file": "Package_TO_SOT_SMD__SOT-23-6.kicad_mod",
+    "upstream_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "c1a2facc00bd8854f212f53ba68050d02ddedabf1639e8e46806d462ea8bb153"
+  },
+  {
+    "file": "MountingHole__MountingHole_2.7mm_M2.5.kicad_mod",
+    "upstream_footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "3484a80ad88723f07c057357460d113427ffff3de4e0b2648bce4eb74de2baaa"
+  },
+  {
+    "file": "Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.kicad_mod",
+    "upstream_footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "166e3b4ec58cbddbfa793cfb3d752158a202f7f5c20cfb498348249f340a817c"
+  },
+  {
+    "file": "Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod",
+    "upstream_footprint": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "2624cf350b921e2b370d7db02bef848ca72a4c68431cd56b1e234eed8df24a5f"
+  },
+  {
+    "file": "Diode_SMD__D_SOD-123F.kicad_mod",
+    "upstream_footprint": "Diode_SMD:D_SOD-123F",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "ee9c9fec327e95fb8d56c9593f59401d23a67f437a782ba64e6bee23e0067465"
+  },
+  {
+    "file": "Capacitor_SMD__C_0805_2012Metric.kicad_mod",
+    "upstream_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "503bf52c428bc9cbadd7e4c7756af9b7f8d55842bfc6b58f9af246bf487248b9"
+  },
+  {
+    "file": "Fuse__Fuse_0805_2012Metric.kicad_mod",
+    "upstream_footprint": "Fuse:Fuse_0805_2012Metric",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "a370f69ce797b2b71f146e60192ae0441d8d4a4e2b8d39f76cd24e91772ab110"
+  },
+  {
+    "file": "Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod",
+    "upstream_footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "fdf62fb79ba333688dce17b06e4afd268fd548372ae83366531b85ac31040219"
+  },
+  {
+    "file": "Package_TO_SOT_SMD__SOT-23.kicad_mod",
+    "upstream_footprint": "Package_TO_SOT_SMD:SOT-23",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "aa2d0315fcd9e31f731c3914a53676e4ec18217f73d75d7059bc3552c72cbe40"
+  },
+  {
+    "file": "Package_TO_SOT_SMD__SOT-323_SC-70.kicad_mod",
+    "upstream_footprint": "Package_TO_SOT_SMD:SOT-323_SC-70",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "18d5355c984447ab2710ed5e0aefbf894bc1ab14176d05e1bc61ba3e7ac85dd4"
+  },
+  {
+    "file": "Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.kicad_mod",
+    "upstream_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "4099dbd73652520a346d105688d61bcc67dda73e4bdf5837e9883ee83de95816"
+  },
+  {
+    "file": "TestPoint__TestPoint_Pad_D1.5mm.kicad_mod",
+    "upstream_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "118731678f1c50985af8d2f3d39519341aa9ef5b7836e4d76e08621334bb3171"
+  },
+  {
+    "file": "Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92.kicad_mod",
+    "upstream_footprint": "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "647cddb4bb6d4b4ef4e3543011c994c0df04a032604c4231f6b463ac344ee010"
+  },
+  {
+    "file": "Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+    "upstream_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    "source": "maxxagent/usepebble@51382ca:hardware/pcb board-embedded footprint",
+    "sha256": "b7be5ce7c4685091033e3069aed988c8d5366f2d640d9910d1b3187986fcbc8d"
+  }
+]

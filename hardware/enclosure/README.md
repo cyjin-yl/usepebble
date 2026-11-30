@@ -1,6 +1,17 @@
-# Pebble A0 enclosure design brief
+# Pebble A0 service fit tray
 
-**Requirements only.** There is no checked solid CAD, printable shell, dock model, or validated fit drawing. Use the [routed PCB](../pcb/AirKVM-Pebble.kicad_pcb) and the actual populated board plus selected accessories as sources of truth. The [bare-board renders](../pcb/exports/) do not establish an assembled height or a printable case envelope.
+[`pebble.scad`](pebble.scad) implements an open service tray with locating posts, an open USB notch, switch/contact access and a floor opening under the module antenna region. Its dimensions come from [`dimensions.json`](dimensions.json) through [`generate.py`](generate.py), which checks the PCB datums, outline, thickness and hole geometry. Native OpenSCAD rendering has been checked. No populated-board fit sample has been measured; this is a prototype tray, without a battery compartment, lid, magnets, OLED window or mating dock.
+
+The generated envelope is **60.8 × 51.8 × 9.07 mm**, with the PCB underside at `z=6.95 mm`. The XY allowance is 0.60 mm per side: 0.15 mm PCB-outline tolerance + 0.20 mm print tolerance + 0.25 mm assembly clearance. Walls and floor are 1.8 mm. The vertical stack reserves 4.0 mm for bottom components, 0.5 mm component-height tolerance, 0.5 mm clearance and 0.15 mm print tolerance. Hole-diameter and position tolerances are explicit assumptions in the contract; verify them against fabrication and print results.
+
+From the repository root:
+
+```sh
+python hardware/enclosure/generate.py
+openscad -o /tmp/pebble-fit-tray.stl hardware/enclosure/pebble.scad
+```
+
+Use the [routed PCB](../pcb/Pebble.kicad_pcb) and the actual populated assembly as sources of truth. Successful solid rendering establishes geometry, not component fit, plug clearance, thermal behavior or RF qualification.
 
 ## Shell and dock concept
 
@@ -27,4 +38,4 @@ PCB drawing coordinates below are in millimetres, viewed from the top with the o
 - Select a protected single-cell pack and compatible 10 kΩ NTC/harness before sizing a battery compartment. Allow supplier-specified clearance and tolerance; no pinch points, compression, screw penetrations or sharp edges against the cell. Isolate terminals, secure the harness away from the USB opening and switch, and make removal/service possible without levering against the cell. Verify charging temperature with the shell closed before relying on any thermal clearance.
 - Plan a removable service cover or a documented safe disassembly path that exposes ESP GPIO0/EN and the four CH ISP footprints. Do not assume these contacts are reachable in a closed enclosure. Prove factory and ROM access using the [recovery guide](../../docs/firmware-flashing-anti-brick.md); A0 cannot invoke CH ROM ISP through the ESP.
 
-Release a shell only after a tolerance stack for the selected parts, a printed fit sample for both board faces, USB plug and button cycle checks, safe battery installation/removal, pogo alignment and continuity checks, and thermal, RF and service checks on a populated board. Material, wall thickness, final envelope, retention method, hardware sizes, window tint and dock magnet force remain to be designed and measured. Do not infer an ingress rating, production approval, or certified battery/radio behavior from this brief.
+Release a shell only after a tolerance stack for the selected parts, a printed fit sample for both board faces, USB plug and button cycle checks, safe battery installation/removal, pogo alignment and continuity checks, and thermal, RF and service checks on a populated board. The open tray has explicit prototype wall and envelope dimensions; final shell material, retention, accessory envelopes, window tint and dock magnet force remain to be designed and measured. Do not infer an ingress rating, production approval, or certified battery/radio behavior from this brief.

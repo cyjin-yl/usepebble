@@ -1,9 +1,9 @@
-"""Electrical source table and placement for AirKVM Pebble rev A0 (millimetres)."""
+"""Electrical source table and placement for Pebble rev A0 (millimetres)."""
 from dataclasses import dataclass, field
 from uuid import uuid5, NAMESPACE_URL
 
 def uid(name):
-    return str(uuid5(NAMESPACE_URL,'AirKVM-Pebble/A0/'+name))
+    return str(uuid5(NAMESPACE_URL,'Pebble/A0/'+name))
 
 @dataclass
 class Symbol:
@@ -37,18 +37,18 @@ def part(sheet, key, ref, value, nets, sch, pcb=(), mpn='', dnp=False):
 
 def passives(sheet, ref, key, value, a, b, sch, pcb, mpn='', dnp=False):
     part(sheet,key,ref,value,{1:a,2:b},sch,pcb,mpn,dnp)
-sym('R','Resistor_SMD:R_0402_1005Metric',[(1,'~')],[(2,'~')], 'r')
-sym('C','Capacitor_SMD:C_0402_1005Metric',[(1,'~')],[(2,'~')], 'c')
-sym('C0805','Capacitor_SMD:C_0805_2012Metric',[(1,'~')],[(2,'~')], 'c')
-sym('Fuse','Fuse:Fuse_0805_2012Metric',[(1,'~')],[(2,'~')], 'r')
-sym('Schottky','Diode_SMD:D_SOD-123F',[(2,'A')],[(1,'K')], 'd')
-sym('Crystal','Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm',[(1,'XI'),(2,'Case')],[(3,'XO'),(4,'Case')], 'xtal')
-sym('UFL','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',[(1,'RF'),(2,'SHIELD')])
-sym('TP','TestPoint:TestPoint_Pad_D1.5mm',[(1,'~')],style='tp')
-sym('Mount','MountingHole:MountingHole_2.7mm_M2.5',[],style='mh')
+sym('R','PebbleVendor:Resistor_SMD__R_0402_1005Metric',[(1,'~')],[(2,'~')], 'r')
+sym('C','PebbleVendor:Capacitor_SMD__C_0402_1005Metric',[(1,'~')],[(2,'~')], 'c')
+sym('C0805','PebbleVendor:Capacitor_SMD__C_0805_2012Metric',[(1,'~')],[(2,'~')], 'c')
+sym('Fuse','PebbleVendor:Fuse__Fuse_0805_2012Metric',[(1,'~')],[(2,'~')], 'r')
+sym('Schottky','PebbleVendor:Diode_SMD__D_SOD-123F',[(2,'A')],[(1,'K')], 'd')
+sym('Crystal','PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm',[(1,'XI'),(2,'Case')],[(3,'XO'),(4,'Case')], 'xtal')
+sym('UFL','PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical',[(1,'RF'),(2,'SHIELD')])
+sym('TP','PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm',[(1,'~')],style='tp')
+sym('Mount','PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5',[],style='mh')
 sym('Flag','',[(1,'~','power_out')],style='flag')
-sym('AP2112K','Package_TO_SOT_SMD:SOT-23-5',[(1,'VIN','power_in'),(3,'EN','input'),(2,'GND','power_in')],[(5,'VOUT','power_out'),(4,'NC','no_connect')])
-sym('USB_C','Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
+sym('AP2112K','PebbleVendor:Package_TO_SOT_SMD__SOT-23-5',[(1,'VIN','power_in'),(3,'EN','input'),(2,'GND','power_in')],[(5,'VOUT','power_out'),(4,'NC','no_connect')])
+sym('USB_C','PebbleVendor:Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',
     [(i,k) for i,k in [('A1','GND'),('A12','GND'),('B1','GND'),('B12','GND'),('S1','SHIELD'),('A8','SBU1'),('B8','SBU2')]],
     [(i,k) for i,k in [('A4','VBUS'),('A9','VBUS'),('B4','VBUS'),('B9','VBUS'),('A5','CC1'),('B5','CC2'),('A6','D+'),('B6','D+'),('A7','D-'),('B7','D-')]])
 CH582 = ['PA11/X32KO','PA10/X32KI','VDCID','VSW','VDD33/VIO33','PA8/RXD1','PA9/TXD1','PB15/TCK','PB14/TIO','PB13/USB2+','PB12/USB2-','PB11/USB+','PB10/USB-','PB7/TXD0','PB4/RXD0','PB23/RST#','PB22/BOOT#','X32MO','X32MI','VINTA','ANT','VDCIA','PA4/RXD3','PA5/TXD3','PA15','PA14','PA13','PA12','EP GND']
@@ -58,7 +58,7 @@ def mcu_pin(i):
     return (i,CH582[i-1],t)
 
 m_left=[5,3,4,22,20,29,19,18,1,2,6,7,14,15]
-sym('CH582F','Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm',[mcu_pin(i) for i in m_left],[mcu_pin(i) for i in range(1,30) if i not in m_left])
+sym('CH582F','PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm',[mcu_pin(i) for i in m_left],[mcu_pin(i) for i in range(1,30) if i not in m_left])
 
 # Sources, external interface constraints and assembly bring-up: ../ELECTRICAL.md.
 G, V = 'GND', '3V3'
@@ -68,21 +68,21 @@ S3_IO = {**{i+4:f'GPIO{i}' for i in range(22)},26:'GPIO26',27:'GPIO47',28:'GPIO3
 sym('ESP32_S3_MINI_1','Pebble:ESP32-S3-MINI-1',
     [(3,'3V3','power_in'),(45,'CHIP_PU','input')]+[(n,name,'bidirectional') for n,name in S3_IO.items()],
     [(n,'GND','power_in') for n in sorted(S3_GND)])
-sym('BQ24074','Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm',
+sym('BQ24074','PebbleVendor:Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm',
     [(13,'IN','power_in'),(4,'CE#','input'),(6,'EN1','input'),(5,'EN2','input'),(1,'TS'),(12,'ILIM'),(14,'TMR'),(8,'VSS','power_in'),(17,'EP','power_in')],
     [(10,'OUT','power_out'),(11,'OUT'),(2,'BAT'),(3,'BAT'),(16,'ISET'),(15,'ITERM'),(7,'PGOOD#','open_collector'),(9,'CHG#','open_collector')])
 sym('TPS63070','Pebble:TI_RNM0015A',
     [(12,'VIN','power_in'),(13,'VIN','power_in'),(14,'EN','input'),(1,'PS/SYNC','input'),(15,'VSEL','input'),(3,'VAUX'),(4,'GND','power_in'),(10,'PGND','power_in')],
     [(11,'L1'),(9,'L2'),(7,'VOUT','power_out'),(8,'VOUT'),(5,'FB','input'),(6,'FB2'),(2,'PG','open_collector')])
-sym('L','Inductor_SMD:L_Coilcraft_XxL4020',[(1,'~')],[(2,'~')],'r')
-sym('C0603','Capacitor_SMD:C_0603_1608Metric',[(1,'~')],[(2,'~')],'c')
-sym('TPD2E2U06','Package_TO_SOT_SMD:SOT-323_SC-70',[(1,'IO1'),(2,'IO2'),(3,'GND')])
-sym('TPS22918','Package_TO_SOT_SMD:SOT-23-6',[(1,'VIN','power_in'),(3,'ON','input'),(2,'GND','power_in')],[(6,'VOUT','power_out'),(5,'QOD'),(4,'CT')])
-sym('LVC1G125','Package_TO_SOT_SMD:SOT-23-5',[(2,'A','input'),(1,'OE#','input'),(3,'GND','power_in')],[(5,'VCC','power_in'),(4,'Y','tri_state')])
-sym('QN','Package_TO_SOT_SMD:SOT-23',[(1,'G')],[(3,'D'),(2,'S')])
-sym('Pair','Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92',[(1,'~')],[(2,'~')],'sw')
-sym('BAT_CONN','Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',[(1,'BAT+'),(2,'10k NTC'),(3,'GND')])
-sym('OLED','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',[(1,'GND'),(2,'3V3'),(3,'SCL'),(4,'SDA')])
+sym('L','PebbleVendor:Inductor_SMD__L_Coilcraft_XxL4020',[(1,'~')],[(2,'~')],'r')
+sym('C0603','PebbleVendor:Capacitor_SMD__C_0603_1608Metric',[(1,'~')],[(2,'~')],'c')
+sym('TPD2E2U06','PebbleVendor:Package_TO_SOT_SMD__SOT-323_SC-70',[(1,'IO1'),(2,'IO2'),(3,'GND')])
+sym('TPS22918','PebbleVendor:Package_TO_SOT_SMD__SOT-23-6',[(1,'VIN','power_in'),(3,'ON','input'),(2,'GND','power_in')],[(6,'VOUT','power_out'),(5,'QOD'),(4,'CT')])
+sym('LVC1G125','PebbleVendor:Package_TO_SOT_SMD__SOT-23-5',[(2,'A','input'),(1,'OE#','input'),(3,'GND','power_in')],[(5,'VCC','power_in'),(4,'Y','tri_state')])
+sym('QN','PebbleVendor:Package_TO_SOT_SMD__SOT-23',[(1,'G')],[(3,'D'),(2,'S')])
+sym('Pair','PebbleVendor:Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92',[(1,'~')],[(2,'~')],'sw')
+sym('BAT_CONN','PebbleVendor:Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',[(1,'BAT+'),(2,'10k NTC'),(3,'GND')])
+sym('OLED','PebbleVendor:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical',[(1,'GND'),(2,'3V3'),(3,'SCL'),(4,'SDA')])
 sym('Dock','Pebble:Pogo_1x05_P2.54_D1.65',[(i,n) for i,n in enumerate(['GND','5V INPUT','SDA','SCL','GPIO'],1)])
 sym('ISP','Pebble:ISP_2x04_P1.27_D0.85',[(i,n) for i,n in enumerate(['GND','3V3 REF','RESET#','BOOT#','TCK','TIO','ISP D+','ISP D-'],1)])
 

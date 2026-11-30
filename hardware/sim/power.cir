@@ -52,7 +52,7 @@ RLEAK main 0 200k
 * Power-gated 2.10ms linear 0–100% reference; power is drawn from main.
 * Ron=52mohm + 15mohm fixture/PCB allowance. QOD strapped to VOUT, 25ohm at 3.3V.
 * Cx01+Cx11+Cx12 = 1.2uF nominal directly on channel rail; use 0.85uF effective.
-.subckt pebble_radio main channel en draw
+.subckt pebble_radio main channel en draw params: CAP_SCALE=1
 BACT on 0 V={v(en)*clamp((v(main)-0.95)/0.10,0,1)}
 CCT slew 0 1u
 BCT 0 slew I={v(on)*min((1-v(slew))*0.10,1u/2.10m)-(1-v(on))*v(slew)*0.020}
@@ -61,7 +61,7 @@ BPASS main channel I={v(on)*(max((min(v(main),3.296*v(slew))-v(channel))/0.067,0
 BQOD channel 0 I={(1-v(en))*v(channel)*clamp((v(main)-0.90)/0.20,0,1)/25}
 RCHLEAK channel 0 100k
 RCH channel chcap 0.025
-CCH chcap 0 0.85u
+CCH chcap 0 {0.85u*CAP_SCALE}
 * Radio plus buffer + RESET# pull-up lumped together; below normal operation
 * use voltage foldback only for numerical/load-envelope purposes, not a reset model.
 BLOAD channel 0 I={v(draw)*clamp((v(channel)-1.90)/0.80,0,1)}

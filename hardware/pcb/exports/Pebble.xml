@@ -1,0 +1,3894 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/1097ac3057da/usepebble/hardware/pcb/Pebble.kicad_sch</source>
+    <date>2026-11-30T09:36:56+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Pebble</title>
+        <company>Pebble</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Pebble.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - not fabrication released"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/">
+      <title_block>
+        <title>Pebble / Channel-1</title>
+        <company>Pebble</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Channel-1.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - not fabrication released"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/">
+      <title_block>
+        <title>Pebble / Channel-2</title>
+        <company>Pebble</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Channel-2.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - not fabrication released"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/">
+      <title_block>
+        <title>Pebble / Channel-3</title>
+        <company>Pebble</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Channel-3.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - not fabrication released"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/">
+      <title_block>
+        <title>Pebble / Channel-4</title>
+        <company>Pebble</company>
+        <rev>A0</rev>
+        <date/>
+        <source>Channel-4.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - not fabrication released"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fff73b32-693c-530b-8d34-2c1d4162c119</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1292986e-c82b-54eb-85a5-b122f69e95d1</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>10uF 10V X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f831532c-75b1-5fbf-ad0e-7cb456955f26</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e7aa328-d75c-5f20-85f1-b5d0f8e3fdee</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>1uF 16V X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0603" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a533880-cde3-5c29-85d6-13c8972f5890</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>10uF 10V X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f15cc4fe-6d6d-595b-b43d-c5725a2950d8</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>10uF 10V X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29499962-d288-554c-a111-c4e0a57b2624</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>313eae9b-0fad-5400-8bb1-38732354a7e3</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fce00470-0b13-5777-ab4b-b1067111d7e5</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>10uF 16V X5R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Taiyo Yuden EMK107BBJ106MA-T</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0603" description="Pebble symbol"/>
+      <property name="MPN" value="Taiyo Yuden EMK107BBJ106MA-T"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bc8d70e-6f8e-53b3-a2a3-6908de44d054</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>10uF 25V X7S</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Murata GRM21BC71E106ME11L</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value="Murata GRM21BC71E106ME11L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2cf14733-88b0-55ad-94ad-e047369ff9c3</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>10uF 16V X5R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Taiyo Yuden EMK107BBJ106MA-T</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0603" description="Pebble symbol"/>
+      <property name="MPN" value="Taiyo Yuden EMK107BBJ106MA-T"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a324b0c-5e76-58ca-a507-be7faedadfad</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>22uF 16V X6S</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Murata GRM21BC81C226ME44L</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value="Murata GRM21BC81C226ME44L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a532fc9-b94b-5aa2-964f-505ddf8d5292</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>22uF 16V X6S</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Murata GRM21BC81C226ME44L</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value="Murata GRM21BC81C226ME44L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80dd5dc4-42c4-532a-aa85-250d7f419740</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>22uF 16V X6S</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Murata GRM21BC81C226ME44L</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C0805" description="Pebble symbol"/>
+      <property name="MPN" value="Murata GRM21BC81C226ME44L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ffd0209-3a9b-57c7-89dc-155753dbe6d8</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SS14FL</value>
+      <footprint>PebbleVendor:Diode_SMD__D_SOD-123F</footprint>
+      <fields>
+        <field name="MPN">onsemi SS14FL</field>
+        <field name="Footprint">PebbleVendor:Diode_SMD__D_SOD-123F</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Schottky" description="Pebble symbol"/>
+      <property name="MPN" value="onsemi SS14FL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b25c6b7-3358-5c42-891f-21e606ccf642</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SS14FL</value>
+      <footprint>PebbleVendor:Diode_SMD__D_SOD-123F</footprint>
+      <fields>
+        <field name="MPN">onsemi SS14FL</field>
+        <field name="Footprint">PebbleVendor:Diode_SMD__D_SOD-123F</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Schottky" description="Pebble symbol"/>
+      <property name="MPN" value="onsemi SS14FL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b5c54e45-fcbe-5e0f-9461-911649ba9374</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>0.5A PTC</value>
+      <footprint>PebbleVendor:Fuse__Fuse_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Bourns MF-PSMF050X-2</field>
+        <field name="Footprint">PebbleVendor:Fuse__Fuse_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Fuse" description="Pebble symbol"/>
+      <property name="MPN" value="Bourns MF-PSMF050X-2"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9736f1cd-f6af-5c0e-8fec-40a667da11c8</tstamps>
+    </comp>
+    <comp ref="F2">
+      <value>0.5A PTC</value>
+      <footprint>PebbleVendor:Fuse__Fuse_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Bourns MF-PSMF050X-2</field>
+        <field name="Footprint">PebbleVendor:Fuse__Fuse_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Fuse" description="Pebble symbol"/>
+      <property name="MPN" value="Bourns MF-PSMF050X-2"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2baec30a-a16a-59c5-aaf2-5d3b5eb1a44a</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M2.5 LOCATOR / 2.7mm NPTH</value>
+      <footprint>PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Mount" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77069ba4-bc11-5be4-8036-69cfbd6b4f71</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M2.5 LOCATOR / 2.7mm NPTH</value>
+      <footprint>PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Mount" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fde7feb4-7330-5ab9-9a7a-ea3e347e4ebe</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>USB4105-GF-A</value>
+      <footprint>PebbleVendor:Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <fields>
+        <field name="MPN">GCT USB4105-GF-A</field>
+        <field name="Footprint">PebbleVendor:Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="USB_C" description="Pebble symbol"/>
+      <property name="MPN" value="GCT USB4105-GF-A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b01194c-1015-5c48-bdda-bf85c8a39e66</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>PROTECTED LiPo + NTC</value>
+      <footprint>PebbleVendor:Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">JST B3B-PH-K-S(LF)(SN)</field>
+        <field name="Footprint">PebbleVendor:Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="BAT_CONN" description="Pebble symbol"/>
+      <property name="MPN" value="JST B3B-PH-K-S(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e6e6d4f-3559-512f-884f-931bdafdb260</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>MC042GW OLED 72x40</value>
+      <footprint>PebbleVendor:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">Ronboe MC042GW, direct solder 4×2.54 mm</field>
+        <field name="Footprint">PebbleVendor:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="OLED" description="Pebble symbol"/>
+      <property name="MPN" value="Ronboe MC042GW, direct solder 4×2.54 mm"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfadbf2a-e006-51db-9388-462afe49ef3c</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>BOTTOM DOCK POGO</value>
+      <footprint>Pebble:Pogo_1x05_P2.54_D1.65</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Pebble:Pogo_1x05_P2.54_D1.65</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Dock" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2b55e48-562c-5606-8eaf-c2776e691066</tstamps>
+    </comp>
+    <comp ref="L1">
+      <value>1.5uH 4.6A Isat</value>
+      <footprint>PebbleVendor:Inductor_SMD__L_Coilcraft_XxL4020</footprint>
+      <fields>
+        <field name="MPN">Coilcraft XFL4020-152MEC</field>
+        <field name="Footprint">PebbleVendor:Inductor_SMD__L_Coilcraft_XxL4020</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="L" description="Pebble symbol"/>
+      <property name="MPN" value="Coilcraft XFL4020-152MEC"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35fe98f2-9f45-5435-be45-63561f7a4ca1</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>2N7002</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23</footprint>
+      <fields>
+        <field name="MPN">Nexperia 2N7002,215</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="QN" description="Pebble symbol"/>
+      <property name="MPN" value="Nexperia 2N7002,215"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76e6a77a-aeb9-59a2-aec4-f476ba9352cc</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>5.1k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16be4e93-5cf0-5729-99fe-d7a936116601</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f70d8f8-8892-52b3-ad37-2d8c510b0b2a</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>22R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23368cd7-2f9b-59ca-80b2-1b6a4d1a38d8</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>22R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8c28581-a1b4-53b2-916d-b0f9022dd44a</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f255070a-94a2-5cf3-85c0-6f6c739bef29</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e0ea348-a58d-5bf6-8b52-ee94350b210a</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>1M</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9595f2d9-16bb-5903-99d0-a5ac915708bb</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>4.7k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b395832-6fdc-52b5-83ba-bc1dddd12771</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>4.7k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83221961-71a1-5310-bcb1-6a3e04c9135d</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc862010-409e-50a5-ad10-fbd524c8cb67</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfabad79-3c85-58d4-848b-55e8fcb7440f</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90a741aa-1e56-50c7-8699-801c1937f7d5</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>2.7k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a91b888-62a8-5476-8293-8954b14c2688</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>4.42k 1% (~200mA)</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d3cf9fa-3eca-5956-a8b0-a96237e353ba</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef7e4beb-b991-5724-bd11-518043cf6f6f</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3fd4e08c-bb71-5ff2-97a4-7631ef5cf496</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>10k NTC sim (DNP)</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ebd0ab6-54d6-510f-8067-719632300a90</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>330k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>10a83425-1f51-5bbb-87f4-a0e26083c1ad</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>220k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8a20ca4-bb36-5c9f-a200-ce5ecbbbf83d</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>312k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24b86345-6c38-5374-902d-fbe2f25331c7</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>100k 1%</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62986cac-0491-5d84-bfb6-7381fc184aa1</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>PAIR / DISCONNECT</value>
+      <footprint>PebbleVendor:Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92</footprint>
+      <fields>
+        <field name="MPN">C&amp;K PTS645SM43SMTR92 LFS</field>
+        <field name="Footprint">PebbleVendor:Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Pair" description="Pebble symbol"/>
+      <property name="MPN" value="C&amp;K PTS645SM43SMTR92 LFS"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d952692-49e4-567d-91dc-150bc932b453</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>ESP_BOOT_N</value>
+      <footprint>PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d68295c7-23e6-5004-afd3-e73adccded66</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>ESP_EN</value>
+      <footprint>PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1268b65-98d7-55c2-81ac-96504132ed21</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>GND</value>
+      <footprint>PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7bdc1357-3152-5886-82bb-04594043ddcd</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>ESP_UART0_TX</value>
+      <footprint>PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a920a4df-2abc-5722-ab2f-4275ed4eb188</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>ESP_UART0_RX</value>
+      <footprint>PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dad44d4-04be-5fd4-979e-e7586d42e70d</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-S3-MINI-1-N8</value>
+      <footprint>Pebble:ESP32-S3-MINI-1</footprint>
+      <fields>
+        <field name="MPN">Espressif ESP32-S3-MINI-1-N8</field>
+        <field name="Footprint">Pebble:ESP32-S3-MINI-1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="ESP32_S3_MINI_1" description="Pebble symbol"/>
+      <property name="MPN" value="Espressif ESP32-S3-MINI-1-N8"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b97493a3-9dc4-560d-b077-61b3d8ae1b5b</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>TPD2E2U06</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-323_SC-70</footprint>
+      <fields>
+        <field name="MPN">TI TPD2E2U06DCKR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPD2E2U06" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPD2E2U06DCKR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>936aa651-7aa4-5b2c-a54e-4fce7a7ae1b6</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>BQ24074</value>
+      <footprint>PebbleVendor:Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm</footprint>
+      <fields>
+        <field name="MPN">TI BQ24074RGTR</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="BQ24074" description="Pebble symbol"/>
+      <property name="MPN" value="TI BQ24074RGTR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ade9f281-452d-5be3-9cd4-91d1da82fd1a</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>TPS63070</value>
+      <footprint>Pebble:TI_RNM0015A</footprint>
+      <fields>
+        <field name="MPN">TI TPS63070RNMR</field>
+        <field name="Footprint">Pebble:TI_RNM0015A</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPS63070" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPS63070RNMR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pebble.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea61b288-49ed-5ca1-bdbe-b7f184867bc5</tstamps>
+    </comp>
+    <comp ref="C101">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>2a477eae-8ac6-5070-8d52-0118668592c1</tstamps>
+    </comp>
+    <comp ref="C102">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>a1a8b1a6-55be-536a-9959-95296611c989</tstamps>
+    </comp>
+    <comp ref="C103">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>f17f3d1a-f50f-56b8-8dbc-d43fb5efb8aa</tstamps>
+    </comp>
+    <comp ref="C104">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>8c63f3ac-37eb-54ff-bc0a-b9235387361a</tstamps>
+    </comp>
+    <comp ref="C105">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>9714d66b-ffe6-5915-adf3-f58d043d67a5</tstamps>
+    </comp>
+    <comp ref="C106">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>158a0af5-22c7-5dee-be82-a89c4abc6d2f</tstamps>
+    </comp>
+    <comp ref="C107">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>081c616a-fbbd-548e-b533-bf5efa0dc562</tstamps>
+    </comp>
+    <comp ref="C108">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>3714a490-5c95-506c-8a3b-11d0d81149e8</tstamps>
+    </comp>
+    <comp ref="C109">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>f2ddabf8-df45-53a6-97a8-c1b8a3f7e686</tstamps>
+    </comp>
+    <comp ref="C110">
+      <value>1nF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>e83fce90-01b0-5ca7-b497-5b0e153fdbd1</tstamps>
+    </comp>
+    <comp ref="C111">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>de6e9207-4063-56e6-ae4f-1f9848acb43b</tstamps>
+    </comp>
+    <comp ref="C112">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>d6f0fedb-c343-53a1-8652-6c2c226608ee</tstamps>
+    </comp>
+    <comp ref="J100">
+      <value>CH582F ISP / DEBUG</value>
+      <footprint>Pebble:ISP_2x04_P1.27_D0.85</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Pebble:ISP_2x04_P1.27_D0.85</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="ISP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>bda13501-4958-5f3c-a84d-1fe79e92788d</tstamps>
+    </comp>
+    <comp ref="J101">
+      <value>U.FL-R-SMT-1</value>
+      <footprint>PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</footprint>
+      <fields>
+        <field name="MPN">Hirose U.FL-R-SMT-1(10)</field>
+        <field name="Footprint">PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="UFL" description="Pebble symbol"/>
+      <property name="MPN" value="Hirose U.FL-R-SMT-1(10)"/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>6cbefac7-4c16-55fc-bd5c-7d86a867f402</tstamps>
+    </comp>
+    <comp ref="R101">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>06ec1cf2-8a47-5a1f-8bf9-280eb16a520b</tstamps>
+    </comp>
+    <comp ref="R102">
+      <value>47k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>15b65751-2095-58fb-a667-2cc6d18ecb78</tstamps>
+    </comp>
+    <comp ref="R103">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>78b30af2-8e03-5f3f-bd81-56122f0ae53a</tstamps>
+    </comp>
+    <comp ref="R104">
+      <value>0R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>5b36dcbe-53d2-5dc4-8ec4-25c154d4d23e</tstamps>
+    </comp>
+    <comp ref="U100">
+      <value>CH582F</value>
+      <footprint>PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</footprint>
+      <fields>
+        <field name="MPN">WCH CH582F</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="CH582F" description="Pebble symbol"/>
+      <property name="MPN" value="WCH CH582F"/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>6795a108-0730-583f-bbdf-1ed6c3fbe0a6</tstamps>
+    </comp>
+    <comp ref="U101">
+      <value>TPS22918</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</footprint>
+      <fields>
+        <field name="MPN">TI TPS22918DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPS22918" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPS22918DBVR"/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>15057205-1dc8-5209-81b4-bc5797655758</tstamps>
+    </comp>
+    <comp ref="U102">
+      <value>SN74LVC1G125</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TI SN74LVC1G125DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="LVC1G125" description="Pebble symbol"/>
+      <property name="MPN" value="TI SN74LVC1G125DBVR"/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>1a43ca7c-a98f-5481-8235-85c718be4a42</tstamps>
+    </comp>
+    <comp ref="Y100">
+      <value>32MHz CL=9pF</value>
+      <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
+      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="Sheetname" value="Channel 1"/>
+      <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
+      <tstamps>d7cb51ed-94b2-5f78-b6a1-a107e6934351</tstamps>
+    </comp>
+    <comp ref="C201">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>7c98b129-7006-50d3-8cb2-9ede37ca3d1b</tstamps>
+    </comp>
+    <comp ref="C202">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>f9d00e57-8d09-517f-9cd9-e5aa9b41fc41</tstamps>
+    </comp>
+    <comp ref="C203">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>42661408-fe65-5f96-8309-7b9847686898</tstamps>
+    </comp>
+    <comp ref="C204">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>4e0004c7-c158-5333-9caf-f7cf05e3db94</tstamps>
+    </comp>
+    <comp ref="C205">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>5192caad-4fd7-5b2f-8087-6c4e76b93ef5</tstamps>
+    </comp>
+    <comp ref="C206">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>f8a2a5fa-c6c5-5dcc-ae9c-7f06475b5b9b</tstamps>
+    </comp>
+    <comp ref="C207">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>644a9000-f7af-5693-8e1c-09d28b1bb10d</tstamps>
+    </comp>
+    <comp ref="C208">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>a9cc7574-ad8c-5667-8487-338d57e26538</tstamps>
+    </comp>
+    <comp ref="C209">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>fdaca93b-bc8c-5b12-993a-514ee991d1df</tstamps>
+    </comp>
+    <comp ref="C210">
+      <value>1nF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>ab5b54f7-af34-5ee4-8deb-8b4c4744addb</tstamps>
+    </comp>
+    <comp ref="C211">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>91e33df1-ed20-5421-a683-2dfbac2282f2</tstamps>
+    </comp>
+    <comp ref="C212">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>d6fa1637-2168-51fb-b71c-9fa7d049eac3</tstamps>
+    </comp>
+    <comp ref="J200">
+      <value>CH582F ISP / DEBUG</value>
+      <footprint>Pebble:ISP_2x04_P1.27_D0.85</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Pebble:ISP_2x04_P1.27_D0.85</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="ISP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>bc9769c6-74d9-5025-b52e-664918071f3b</tstamps>
+    </comp>
+    <comp ref="J201">
+      <value>U.FL-R-SMT-1</value>
+      <footprint>PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</footprint>
+      <fields>
+        <field name="MPN">Hirose U.FL-R-SMT-1(10)</field>
+        <field name="Footprint">PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="UFL" description="Pebble symbol"/>
+      <property name="MPN" value="Hirose U.FL-R-SMT-1(10)"/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>f1e6df90-f79b-53c5-a431-ece51431f543</tstamps>
+    </comp>
+    <comp ref="R201">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>d917a9f5-c83b-54f3-8d1a-bfb05264fe61</tstamps>
+    </comp>
+    <comp ref="R202">
+      <value>47k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>15049e9a-b8f9-5239-83d4-ca951f06a173</tstamps>
+    </comp>
+    <comp ref="R203">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>657c41e8-53a7-5cf6-b282-46f70126d144</tstamps>
+    </comp>
+    <comp ref="R204">
+      <value>0R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>c2229bd3-8a2e-55ae-90bb-a0fb4d6b9725</tstamps>
+    </comp>
+    <comp ref="U200">
+      <value>CH582F</value>
+      <footprint>PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</footprint>
+      <fields>
+        <field name="MPN">WCH CH582F</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="CH582F" description="Pebble symbol"/>
+      <property name="MPN" value="WCH CH582F"/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>d036efcd-4107-5527-8ca8-73e892dca3ca</tstamps>
+    </comp>
+    <comp ref="U201">
+      <value>TPS22918</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</footprint>
+      <fields>
+        <field name="MPN">TI TPS22918DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPS22918" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPS22918DBVR"/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>47c012dc-21cf-5b75-a854-2e338ba59ffb</tstamps>
+    </comp>
+    <comp ref="U202">
+      <value>SN74LVC1G125</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TI SN74LVC1G125DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="LVC1G125" description="Pebble symbol"/>
+      <property name="MPN" value="TI SN74LVC1G125DBVR"/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>a005a07a-f898-5337-91ed-2f975a0ed28a</tstamps>
+    </comp>
+    <comp ref="Y200">
+      <value>32MHz CL=9pF</value>
+      <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
+      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="Sheetname" value="Channel 2"/>
+      <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
+      <tstamps>490d7e05-d9f1-5bd3-b013-7443b6ba9268</tstamps>
+    </comp>
+    <comp ref="C301">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>5bc1d87d-07b5-55ce-90cb-d512d463a778</tstamps>
+    </comp>
+    <comp ref="C302">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>c388139c-2c54-5843-bc09-136b9aedff0c</tstamps>
+    </comp>
+    <comp ref="C303">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>892977b1-b78a-5800-a769-1d4ef4a2f7f8</tstamps>
+    </comp>
+    <comp ref="C304">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>f5943000-cf3c-535d-9939-e1e0dda033f3</tstamps>
+    </comp>
+    <comp ref="C305">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>76d28980-b1db-5a76-a2bf-a7c573812b9b</tstamps>
+    </comp>
+    <comp ref="C306">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>ad618fdd-f6e7-55d1-b989-41c8d26cee5f</tstamps>
+    </comp>
+    <comp ref="C307">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>487a694f-8aaa-5c81-92ab-4956d7cf750a</tstamps>
+    </comp>
+    <comp ref="C308">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>b8ab9712-a14c-525a-9cad-a1ae5faccdb7</tstamps>
+    </comp>
+    <comp ref="C309">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>a760f1c4-bd8f-575b-8eee-717e213091d7</tstamps>
+    </comp>
+    <comp ref="C310">
+      <value>1nF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>41797477-0628-5750-b539-a637d2a8c3ef</tstamps>
+    </comp>
+    <comp ref="C311">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>7f17acb4-e34b-53ca-99e1-dbaef32b2210</tstamps>
+    </comp>
+    <comp ref="C312">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>9bee5a3e-164a-54e4-a99d-264b481a693d</tstamps>
+    </comp>
+    <comp ref="J300">
+      <value>CH582F ISP / DEBUG</value>
+      <footprint>Pebble:ISP_2x04_P1.27_D0.85</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Pebble:ISP_2x04_P1.27_D0.85</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="ISP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>1b776a3d-4836-568d-a82e-c8b34fd117e4</tstamps>
+    </comp>
+    <comp ref="J301">
+      <value>U.FL-R-SMT-1</value>
+      <footprint>PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</footprint>
+      <fields>
+        <field name="MPN">Hirose U.FL-R-SMT-1(10)</field>
+        <field name="Footprint">PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="UFL" description="Pebble symbol"/>
+      <property name="MPN" value="Hirose U.FL-R-SMT-1(10)"/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>311a1fae-a468-522a-bb43-8d9b89b95e86</tstamps>
+    </comp>
+    <comp ref="R301">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>d302b43a-a6f1-57d1-8b84-94942bdec8c4</tstamps>
+    </comp>
+    <comp ref="R302">
+      <value>47k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>8920c5f7-7935-5858-999d-f419329a069c</tstamps>
+    </comp>
+    <comp ref="R303">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>b57b8ce2-860c-59f2-946b-7c93eb2846b8</tstamps>
+    </comp>
+    <comp ref="R304">
+      <value>0R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>68b85da5-0d9a-5143-ba19-7f6815957895</tstamps>
+    </comp>
+    <comp ref="U300">
+      <value>CH582F</value>
+      <footprint>PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</footprint>
+      <fields>
+        <field name="MPN">WCH CH582F</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="CH582F" description="Pebble symbol"/>
+      <property name="MPN" value="WCH CH582F"/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>ea293538-21ba-565a-a195-d9a77b51c731</tstamps>
+    </comp>
+    <comp ref="U301">
+      <value>TPS22918</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</footprint>
+      <fields>
+        <field name="MPN">TI TPS22918DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPS22918" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPS22918DBVR"/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>2998770c-7688-5044-bb1a-a277ca29cdc9</tstamps>
+    </comp>
+    <comp ref="U302">
+      <value>SN74LVC1G125</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TI SN74LVC1G125DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="LVC1G125" description="Pebble symbol"/>
+      <property name="MPN" value="TI SN74LVC1G125DBVR"/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>31e8481e-5ce5-5015-9181-0e1ac4d4e2f1</tstamps>
+    </comp>
+    <comp ref="Y300">
+      <value>32MHz CL=9pF</value>
+      <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
+      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="Sheetname" value="Channel 3"/>
+      <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
+      <tstamps>2daaea3a-75f7-5a1d-9cbb-716f37e5e511</tstamps>
+    </comp>
+    <comp ref="C401">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>41442bb5-dc6a-527e-ade2-4b972ad85e97</tstamps>
+    </comp>
+    <comp ref="C402">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>a89b0e5b-79bd-5219-98cc-5c97e9c268f0</tstamps>
+    </comp>
+    <comp ref="C403">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>bd61012d-2c48-5f0f-98a8-9c5df32e9332</tstamps>
+    </comp>
+    <comp ref="C404">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>17e7b127-5217-51e6-8e1c-c8640f726839</tstamps>
+    </comp>
+    <comp ref="C405">
+      <value>12pF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>17cfa43f-50ba-56b6-bd48-84f0df2632a0</tstamps>
+    </comp>
+    <comp ref="C406">
+      <value>100nF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>8d7733b6-14ba-5d97-8d31-237ec754211c</tstamps>
+    </comp>
+    <comp ref="C407">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>caba1312-a221-524c-bede-f6958ab17832</tstamps>
+    </comp>
+    <comp ref="C408">
+      <value>DNP tune</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>ccac9db5-f570-5e22-8987-9209dac59a98</tstamps>
+    </comp>
+    <comp ref="C409">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>e64468b9-39a0-533f-b21f-60fc61b5a3b9</tstamps>
+    </comp>
+    <comp ref="C410">
+      <value>1nF C0G</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>d9aa859e-a34c-503c-ba84-054e6b4e6b94</tstamps>
+    </comp>
+    <comp ref="C411">
+      <value>100nF</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>15d949c0-69ff-5154-8bc9-0ae9e3999563</tstamps>
+    </comp>
+    <comp ref="C412">
+      <value>1uF X7R</value>
+      <footprint>PebbleVendor:Capacitor_SMD__C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="C" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>97d9ab3a-5f4a-5815-a937-c84033824758</tstamps>
+    </comp>
+    <comp ref="J400">
+      <value>CH582F ISP / DEBUG</value>
+      <footprint>Pebble:ISP_2x04_P1.27_D0.85</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Pebble:ISP_2x04_P1.27_D0.85</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="ISP" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>8192e345-eef3-5b40-ab3c-3163b52e0cdb</tstamps>
+    </comp>
+    <comp ref="J401">
+      <value>U.FL-R-SMT-1</value>
+      <footprint>PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</footprint>
+      <fields>
+        <field name="MPN">Hirose U.FL-R-SMT-1(10)</field>
+        <field name="Footprint">PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="UFL" description="Pebble symbol"/>
+      <property name="MPN" value="Hirose U.FL-R-SMT-1(10)"/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>6476a6e3-d18f-5eed-a289-6ca2491f237c</tstamps>
+    </comp>
+    <comp ref="R401">
+      <value>100k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>8762cde4-b1dd-5765-a2c2-04cfd015bbc5</tstamps>
+    </comp>
+    <comp ref="R402">
+      <value>47k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>f185f874-5a5e-5a29-9adf-3b6a40d059f2</tstamps>
+    </comp>
+    <comp ref="R403">
+      <value>10k</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>a992e67a-bb8c-5a73-9ff7-05ce2e573a2b</tstamps>
+    </comp>
+    <comp ref="R404">
+      <value>0R</value>
+      <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="R" description="Pebble symbol"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>c0188b95-b06c-5fd3-a27b-06d8c6568e21</tstamps>
+    </comp>
+    <comp ref="U400">
+      <value>CH582F</value>
+      <footprint>PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</footprint>
+      <fields>
+        <field name="MPN">WCH CH582F</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="CH582F" description="Pebble symbol"/>
+      <property name="MPN" value="WCH CH582F"/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>cd882f79-9747-52f4-88cc-bbfef0a682fe</tstamps>
+    </comp>
+    <comp ref="U401">
+      <value>TPS22918</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</footprint>
+      <fields>
+        <field name="MPN">TI TPS22918DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="TPS22918" description="Pebble symbol"/>
+      <property name="MPN" value="TI TPS22918DBVR"/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>5da9d30a-ef52-5351-a905-f1b3eebc421b</tstamps>
+    </comp>
+    <comp ref="U402">
+      <value>SN74LVC1G125</value>
+      <footprint>PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TI SN74LVC1G125DBVR</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="LVC1G125" description="Pebble symbol"/>
+      <property name="MPN" value="TI SN74LVC1G125DBVR"/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>ddbcd0ed-8885-55c6-8532-b5a90719c166</tstamps>
+    </comp>
+    <comp ref="Y400">
+      <value>32MHz CL=9pF</value>
+      <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
+      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="Sheetname" value="Channel 4"/>
+      <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
+      <tstamps>033d011b-72c6-5a70-aea9-e704660bad99</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Pebble" part="BAT_CONN">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">BAT_CONN</field>
+        <field name="Footprint">PebbleVendor:Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT+" type="passive"/>
+        <pin num="2" name="10k_NTC" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="BQ24074">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BQ24074</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="TS" type="passive"/>
+        <pin num="2" name="BAT" type="passive"/>
+        <pin num="3" name="BAT" type="passive"/>
+        <pin num="4" name="CE#" type="input"/>
+        <pin num="5" name="EN2" type="input"/>
+        <pin num="6" name="EN1" type="input"/>
+        <pin num="7" name="PGOOD#" type="open_collector"/>
+        <pin num="8" name="VSS" type="power_in"/>
+        <pin num="9" name="CHG#" type="open_collector"/>
+        <pin num="10" name="OUT" type="power_out"/>
+        <pin num="11" name="OUT" type="passive"/>
+        <pin num="12" name="ILIM" type="passive"/>
+        <pin num="13" name="IN" type="power_in"/>
+        <pin num="14" name="TMR" type="passive"/>
+        <pin num="15" name="ITERM" type="passive"/>
+        <pin num="16" name="ISET" type="passive"/>
+        <pin num="17" name="EP" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="C">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="C0603">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C0603</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="C0805">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C0805</field>
+        <field name="Footprint">PebbleVendor:Capacitor_SMD__C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="CH582F">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CH582F</field>
+        <field name="Footprint">PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PA11/X32KO" type="bidirectional"/>
+        <pin num="2" name="PA10/X32KI" type="bidirectional"/>
+        <pin num="3" name="VDCID" type="passive"/>
+        <pin num="4" name="VSW" type="passive"/>
+        <pin num="5" name="VDD33/VIO33" type="power_in"/>
+        <pin num="6" name="PA8/RXD1" type="input"/>
+        <pin num="7" name="PA9/TXD1" type="output"/>
+        <pin num="8" name="PB15/TCK" type="bidirectional"/>
+        <pin num="9" name="PB14/TIO" type="bidirectional"/>
+        <pin num="10" name="PB13/USB2+" type="bidirectional"/>
+        <pin num="11" name="PB12/USB2-" type="bidirectional"/>
+        <pin num="12" name="PB11/USB+" type="bidirectional"/>
+        <pin num="13" name="PB10/USB-" type="bidirectional"/>
+        <pin num="14" name="PB7/TXD0" type="bidirectional"/>
+        <pin num="15" name="PB4/RXD0" type="bidirectional"/>
+        <pin num="16" name="PB23/RST#" type="input"/>
+        <pin num="17" name="PB22/BOOT#" type="bidirectional"/>
+        <pin num="18" name="X32MO" type="output"/>
+        <pin num="19" name="X32MI" type="input"/>
+        <pin num="20" name="VINTA" type="passive"/>
+        <pin num="21" name="ANT" type="passive"/>
+        <pin num="22" name="VDCIA" type="passive"/>
+        <pin num="23" name="PA4/RXD3" type="bidirectional"/>
+        <pin num="24" name="PA5/TXD3" type="bidirectional"/>
+        <pin num="25" name="PA15" type="bidirectional"/>
+        <pin num="26" name="PA14" type="bidirectional"/>
+        <pin num="27" name="PA13" type="bidirectional"/>
+        <pin num="28" name="PA12" type="bidirectional"/>
+        <pin num="29" name="EP_GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Crystal">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal</field>
+        <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="XI" type="passive"/>
+        <pin num="2" name="Case" type="passive"/>
+        <pin num="3" name="XO" type="passive"/>
+        <pin num="4" name="Case" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Dock">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock</field>
+        <field name="Footprint">Pebble:Pogo_1x05_P2.54_D1.65</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="5V_INPUT" type="passive"/>
+        <pin num="3" name="SDA" type="passive"/>
+        <pin num="4" name="SCL" type="passive"/>
+        <pin num="5" name="GPIO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="ESP32_S3_MINI_1">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_S3_MINI_1</field>
+        <field name="Footprint">Pebble:ESP32-S3-MINI-1</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="3V3" type="power_in"/>
+        <pin num="4" name="GPIO0" type="bidirectional"/>
+        <pin num="5" name="GPIO1" type="bidirectional"/>
+        <pin num="6" name="GPIO2" type="bidirectional"/>
+        <pin num="7" name="GPIO3" type="bidirectional"/>
+        <pin num="8" name="GPIO4" type="bidirectional"/>
+        <pin num="9" name="GPIO5" type="bidirectional"/>
+        <pin num="10" name="GPIO6" type="bidirectional"/>
+        <pin num="11" name="GPIO7" type="bidirectional"/>
+        <pin num="12" name="GPIO8" type="bidirectional"/>
+        <pin num="13" name="GPIO9" type="bidirectional"/>
+        <pin num="14" name="GPIO10" type="bidirectional"/>
+        <pin num="15" name="GPIO11" type="bidirectional"/>
+        <pin num="16" name="GPIO12" type="bidirectional"/>
+        <pin num="17" name="GPIO13" type="bidirectional"/>
+        <pin num="18" name="GPIO14" type="bidirectional"/>
+        <pin num="19" name="GPIO15" type="bidirectional"/>
+        <pin num="20" name="GPIO16" type="bidirectional"/>
+        <pin num="21" name="GPIO17" type="bidirectional"/>
+        <pin num="22" name="GPIO18" type="bidirectional"/>
+        <pin num="23" name="GPIO19" type="bidirectional"/>
+        <pin num="24" name="GPIO20" type="bidirectional"/>
+        <pin num="25" name="GPIO21" type="bidirectional"/>
+        <pin num="26" name="GPIO26" type="bidirectional"/>
+        <pin num="27" name="GPIO47" type="bidirectional"/>
+        <pin num="28" name="GPIO33" type="bidirectional"/>
+        <pin num="29" name="GPIO34" type="bidirectional"/>
+        <pin num="30" name="GPIO48" type="bidirectional"/>
+        <pin num="31" name="GPIO35" type="bidirectional"/>
+        <pin num="32" name="GPIO36" type="bidirectional"/>
+        <pin num="33" name="GPIO37" type="bidirectional"/>
+        <pin num="34" name="GPIO38" type="bidirectional"/>
+        <pin num="35" name="GPIO39" type="bidirectional"/>
+        <pin num="36" name="GPIO40" type="bidirectional"/>
+        <pin num="37" name="GPIO41" type="bidirectional"/>
+        <pin num="38" name="GPIO42" type="bidirectional"/>
+        <pin num="39" name="GPIO43/U0TXD" type="bidirectional"/>
+        <pin num="40" name="GPIO44/U0RXD" type="bidirectional"/>
+        <pin num="41" name="GPIO45" type="bidirectional"/>
+        <pin num="42" name="GND" type="power_in"/>
+        <pin num="43" name="GND" type="power_in"/>
+        <pin num="44" name="GPIO46" type="bidirectional"/>
+        <pin num="45" name="CHIP_PU" type="input"/>
+        <pin num="46" name="GND" type="power_in"/>
+        <pin num="47" name="GND" type="power_in"/>
+        <pin num="48" name="GND" type="power_in"/>
+        <pin num="49" name="GND" type="power_in"/>
+        <pin num="50" name="GND" type="power_in"/>
+        <pin num="51" name="GND" type="power_in"/>
+        <pin num="52" name="GND" type="power_in"/>
+        <pin num="53" name="GND" type="power_in"/>
+        <pin num="54" name="GND" type="power_in"/>
+        <pin num="55" name="GND" type="power_in"/>
+        <pin num="56" name="GND" type="power_in"/>
+        <pin num="57" name="GND" type="power_in"/>
+        <pin num="58" name="GND" type="power_in"/>
+        <pin num="59" name="GND" type="power_in"/>
+        <pin num="60" name="GND" type="power_in"/>
+        <pin num="61" name="GND" type="power_in"/>
+        <pin num="62" name="GND" type="power_in"/>
+        <pin num="63" name="GND" type="power_in"/>
+        <pin num="64" name="GND" type="power_in"/>
+        <pin num="65" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Fuse">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Footprint">PebbleVendor:Fuse__Fuse_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="ISP">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">ISP</field>
+        <field name="Footprint">Pebble:ISP_2x04_P1.27_D0.85</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3_REF" type="passive"/>
+        <pin num="3" name="RESET#" type="passive"/>
+        <pin num="4" name="BOOT#" type="passive"/>
+        <pin num="5" name="TCK" type="passive"/>
+        <pin num="6" name="TIO" type="passive"/>
+        <pin num="7" name="ISP_D+" type="passive"/>
+        <pin num="8" name="ISP_D-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="L">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint">PebbleVendor:Inductor_SMD__L_Coilcraft_XxL4020</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="LVC1G125">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LVC1G125</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="OE#" type="input"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="Y" type="tri_state"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Mount">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Mount</field>
+        <field name="Footprint">PebbleVendor:MountingHole__MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+    </libpart>
+    <libpart lib="Pebble" part="OLED">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">OLED</field>
+        <field name="Footprint">PebbleVendor:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Pair">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">Pair</field>
+        <field name="Footprint">PebbleVendor:Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="QN">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">QN</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="R">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="Schottky">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Schottky</field>
+        <field name="Footprint">PebbleVendor:Diode_SMD__D_SOD-123F</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="TP">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint">PebbleVendor:TestPoint__TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="TPD2E2U06">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPD2E2U06</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="TPS22918">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS22918</field>
+        <field name="Footprint">PebbleVendor:Package_TO_SOT_SMD__SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="ON" type="input"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="QOD" type="passive"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="TPS63070">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS63070</field>
+        <field name="Footprint">Pebble:TI_RNM0015A</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PS/SYNC" type="input"/>
+        <pin num="2" name="PG" type="open_collector"/>
+        <pin num="3" name="VAUX" type="passive"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="FB2" type="passive"/>
+        <pin num="7" name="VOUT" type="power_out"/>
+        <pin num="8" name="VOUT" type="passive"/>
+        <pin num="9" name="L2" type="passive"/>
+        <pin num="10" name="PGND" type="power_in"/>
+        <pin num="11" name="L1" type="passive"/>
+        <pin num="12" name="VIN" type="power_in"/>
+        <pin num="13" name="VIN" type="power_in"/>
+        <pin num="14" name="EN" type="input"/>
+        <pin num="15" name="VSEL" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="UFL">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">UFL</field>
+        <field name="Footprint">PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RF" type="passive"/>
+        <pin num="2" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Pebble" part="USB_C">
+      <description>Pebble symbol</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB_C</field>
+        <field name="Footprint">PebbleVendor:Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pebble symbol</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="D+" type="passive"/>
+        <pin num="A7" name="D-" type="passive"/>
+        <pin num="A8" name="SBU1" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="D+" type="passive"/>
+        <pin num="B7" name="D-" type="passive"/>
+        <pin num="B8" name="SBU2" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="S1" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Pebble">
+      <uri>/workspace/scratch/1097ac3057da/usepebble/hardware/pcb/lib/Pebble.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/BAT_NTC" class="Default">
+      <node ref="J2" pin="2" pinfunction="10k_NTC" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="TS" pintype="passive"/>
+    </net>
+    <net code="2" name="/BUCK_FB" class="Default">
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="FB" pintype="input"/>
+    </net>
+    <net code="3" name="/BUCK_L1" class="Default">
+      <node ref="L1" pin="1" pintype="passive"/>
+      <node ref="U4" pin="11" pinfunction="L1" pintype="passive"/>
+    </net>
+    <net code="4" name="/BUCK_L2" class="Default">
+      <node ref="L1" pin="2" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="L2" pintype="passive"/>
+    </net>
+    <net code="5" name="/BUCK_VAUX" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="VAUX" pintype="passive"/>
+    </net>
+    <net code="6" name="/CHARGER_IN" class="PowerMain">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="IN" pintype="power_in"/>
+    </net>
+    <net code="7" name="/CHG_500_EN" class="Default">
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="GPIO15" pintype="bidirectional"/>
+      <node ref="U3" pin="6" pinfunction="EN1" pintype="input"/>
+    </net>
+    <net code="8" name="/CHG_ILIM" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="ILIM" pintype="passive"/>
+    </net>
+    <net code="9" name="/CHG_ISET" class="Default">
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U3" pin="16" pinfunction="ISET" pintype="passive"/>
+    </net>
+    <net code="10" name="/CHG_MODE_EN2" class="Default">
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="GPIO17" pintype="bidirectional"/>
+      <node ref="U3" pin="5" pinfunction="EN2" pintype="input"/>
+    </net>
+    <net code="11" name="/CONN_DM" class="USB">
+      <node ref="J1" pin="A7" pinfunction="D-" pintype="passive"/>
+      <node ref="J1" pin="B7" pinfunction="D-" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="IO2" pintype="passive"/>
+    </net>
+    <net code="12" name="/CONN_DP" class="USB">
+      <node ref="J1" pin="A6" pinfunction="D+" pintype="passive"/>
+      <node ref="J1" pin="B6" pinfunction="D+" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="IO1" pintype="passive"/>
+    </net>
+    <net code="13" name="/Channel 1/C1_BOOT" class="Default">
+      <node ref="J100" pin="4" pinfunction="BOOT#" pintype="passive"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="U100" pin="17" pinfunction="PB22/BOOT#" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="/Channel 1/C1_RF_IN" class="Default">
+      <node ref="C107" pin="1" pintype="passive"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+      <node ref="U100" pin="21" pinfunction="ANT" pintype="passive"/>
+    </net>
+    <net code="15" name="/Channel 1/C1_RF_OUT" class="Default">
+      <node ref="C108" pin="1" pintype="passive"/>
+      <node ref="J101" pin="1" pinfunction="RF" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+    </net>
+    <net code="16" name="/Channel 1/C1_RST" class="Default">
+      <node ref="J100" pin="3" pinfunction="RESET#" pintype="passive"/>
+      <node ref="U100" pin="16" pinfunction="PB23/RST#" pintype="input"/>
+    </net>
+    <net code="17" name="/Channel 1/C1_RXD1" class="Default">
+      <node ref="U100" pin="6" pinfunction="PA8/RXD1" pintype="input"/>
+      <node ref="U102" pin="4" pinfunction="Y" pintype="tri_state"/>
+    </net>
+    <net code="18" name="/Channel 1/C1_SW_CT" class="Default">
+      <node ref="C110" pin="1" pintype="passive"/>
+      <node ref="U101" pin="4" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="19" name="/Channel 1/C1_TCK" class="Default">
+      <node ref="J100" pin="5" pinfunction="TCK" pintype="passive"/>
+      <node ref="U100" pin="8" pinfunction="PB15/TCK" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/Channel 1/C1_TIO" class="Default">
+      <node ref="J100" pin="6" pinfunction="TIO" pintype="passive"/>
+      <node ref="U100" pin="9" pinfunction="PB14/TIO" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/Channel 1/C1_USB_DM" class="Default">
+      <node ref="J100" pin="8" pinfunction="ISP_D-" pintype="passive"/>
+      <node ref="U100" pin="13" pinfunction="PB10/USB-" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/Channel 1/C1_USB_DP" class="Default">
+      <node ref="J100" pin="7" pinfunction="ISP_D+" pintype="passive"/>
+      <node ref="U100" pin="12" pinfunction="PB11/USB+" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/Channel 1/C1_VDCI" class="Default">
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="C106" pin="1" pintype="passive"/>
+      <node ref="U100" pin="22" pinfunction="VDCIA" pintype="passive"/>
+      <node ref="U100" pin="3" pinfunction="VDCID" pintype="passive"/>
+      <node ref="U100" pin="4" pinfunction="VSW" pintype="passive"/>
+    </net>
+    <net code="24" name="/Channel 1/C1_VINTA" class="Default">
+      <node ref="C103" pin="1" pintype="passive"/>
+      <node ref="U100" pin="20" pinfunction="VINTA" pintype="passive"/>
+    </net>
+    <net code="25" name="/Channel 1/C1_XMI" class="Default">
+      <node ref="C104" pin="1" pintype="passive"/>
+      <node ref="U100" pin="19" pinfunction="X32MI" pintype="input"/>
+      <node ref="Y100" pin="1" pinfunction="XI" pintype="passive"/>
+    </net>
+    <net code="26" name="/Channel 1/C1_XMO" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="U100" pin="18" pinfunction="X32MO" pintype="output"/>
+      <node ref="Y100" pin="3" pinfunction="XO" pintype="passive"/>
+    </net>
+    <net code="27" name="/Channel 1/CH1_3V3" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="C111" pin="1" pintype="passive"/>
+      <node ref="C112" pin="1" pintype="passive"/>
+      <node ref="J100" pin="2" pinfunction="3V3_REF" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="U100" pin="5" pinfunction="VDD33/VIO33" pintype="power_in"/>
+      <node ref="U101" pin="5" pinfunction="QOD" pintype="passive"/>
+      <node ref="U101" pin="6" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U102" pin="5" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="28" name="/Channel 2/C2_BOOT" class="Default">
+      <node ref="J200" pin="4" pinfunction="BOOT#" pintype="passive"/>
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="U200" pin="17" pinfunction="PB22/BOOT#" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="/Channel 2/C2_RF_IN" class="Default">
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="U200" pin="21" pinfunction="ANT" pintype="passive"/>
+    </net>
+    <net code="30" name="/Channel 2/C2_RF_OUT" class="Default">
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="J201" pin="1" pinfunction="RF" pintype="passive"/>
+      <node ref="R204" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="/Channel 2/C2_RST" class="Default">
+      <node ref="J200" pin="3" pinfunction="RESET#" pintype="passive"/>
+      <node ref="U200" pin="16" pinfunction="PB23/RST#" pintype="input"/>
+    </net>
+    <net code="32" name="/Channel 2/C2_RXD1" class="Default">
+      <node ref="U200" pin="6" pinfunction="PA8/RXD1" pintype="input"/>
+      <node ref="U202" pin="4" pinfunction="Y" pintype="tri_state"/>
+    </net>
+    <net code="33" name="/Channel 2/C2_SW_CT" class="Default">
+      <node ref="C210" pin="1" pintype="passive"/>
+      <node ref="U201" pin="4" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="34" name="/Channel 2/C2_TCK" class="Default">
+      <node ref="J200" pin="5" pinfunction="TCK" pintype="passive"/>
+      <node ref="U200" pin="8" pinfunction="PB15/TCK" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="/Channel 2/C2_TIO" class="Default">
+      <node ref="J200" pin="6" pinfunction="TIO" pintype="passive"/>
+      <node ref="U200" pin="9" pinfunction="PB14/TIO" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/Channel 2/C2_USB_DM" class="Default">
+      <node ref="J200" pin="8" pinfunction="ISP_D-" pintype="passive"/>
+      <node ref="U200" pin="13" pinfunction="PB10/USB-" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="/Channel 2/C2_USB_DP" class="Default">
+      <node ref="J200" pin="7" pinfunction="ISP_D+" pintype="passive"/>
+      <node ref="U200" pin="12" pinfunction="PB11/USB+" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="/Channel 2/C2_VDCI" class="Default">
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="U200" pin="22" pinfunction="VDCIA" pintype="passive"/>
+      <node ref="U200" pin="3" pinfunction="VDCID" pintype="passive"/>
+      <node ref="U200" pin="4" pinfunction="VSW" pintype="passive"/>
+    </net>
+    <net code="39" name="/Channel 2/C2_VINTA" class="Default">
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="U200" pin="20" pinfunction="VINTA" pintype="passive"/>
+    </net>
+    <net code="40" name="/Channel 2/C2_XMI" class="Default">
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="U200" pin="19" pinfunction="X32MI" pintype="input"/>
+      <node ref="Y200" pin="1" pinfunction="XI" pintype="passive"/>
+    </net>
+    <net code="41" name="/Channel 2/C2_XMO" class="Default">
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="U200" pin="18" pinfunction="X32MO" pintype="output"/>
+      <node ref="Y200" pin="3" pinfunction="XO" pintype="passive"/>
+    </net>
+    <net code="42" name="/Channel 2/CH2_3V3" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="C211" pin="1" pintype="passive"/>
+      <node ref="C212" pin="1" pintype="passive"/>
+      <node ref="J200" pin="2" pinfunction="3V3_REF" pintype="passive"/>
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="U200" pin="5" pinfunction="VDD33/VIO33" pintype="power_in"/>
+      <node ref="U201" pin="5" pinfunction="QOD" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U202" pin="5" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="43" name="/Channel 3/C3_BOOT" class="Default">
+      <node ref="J300" pin="4" pinfunction="BOOT#" pintype="passive"/>
+      <node ref="R303" pin="2" pintype="passive"/>
+      <node ref="U300" pin="17" pinfunction="PB22/BOOT#" pintype="bidirectional"/>
+    </net>
+    <net code="44" name="/Channel 3/C3_RF_IN" class="Default">
+      <node ref="C307" pin="1" pintype="passive"/>
+      <node ref="R304" pin="1" pintype="passive"/>
+      <node ref="U300" pin="21" pinfunction="ANT" pintype="passive"/>
+    </net>
+    <net code="45" name="/Channel 3/C3_RF_OUT" class="Default">
+      <node ref="C308" pin="1" pintype="passive"/>
+      <node ref="J301" pin="1" pinfunction="RF" pintype="passive"/>
+      <node ref="R304" pin="2" pintype="passive"/>
+    </net>
+    <net code="46" name="/Channel 3/C3_RST" class="Default">
+      <node ref="J300" pin="3" pinfunction="RESET#" pintype="passive"/>
+      <node ref="U300" pin="16" pinfunction="PB23/RST#" pintype="input"/>
+    </net>
+    <net code="47" name="/Channel 3/C3_RXD1" class="Default">
+      <node ref="U300" pin="6" pinfunction="PA8/RXD1" pintype="input"/>
+      <node ref="U302" pin="4" pinfunction="Y" pintype="tri_state"/>
+    </net>
+    <net code="48" name="/Channel 3/C3_SW_CT" class="Default">
+      <node ref="C310" pin="1" pintype="passive"/>
+      <node ref="U301" pin="4" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="49" name="/Channel 3/C3_TCK" class="Default">
+      <node ref="J300" pin="5" pinfunction="TCK" pintype="passive"/>
+      <node ref="U300" pin="8" pinfunction="PB15/TCK" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="/Channel 3/C3_TIO" class="Default">
+      <node ref="J300" pin="6" pinfunction="TIO" pintype="passive"/>
+      <node ref="U300" pin="9" pinfunction="PB14/TIO" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="/Channel 3/C3_USB_DM" class="Default">
+      <node ref="J300" pin="8" pinfunction="ISP_D-" pintype="passive"/>
+      <node ref="U300" pin="13" pinfunction="PB10/USB-" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="/Channel 3/C3_USB_DP" class="Default">
+      <node ref="J300" pin="7" pinfunction="ISP_D+" pintype="passive"/>
+      <node ref="U300" pin="12" pinfunction="PB11/USB+" pintype="bidirectional"/>
+    </net>
+    <net code="53" name="/Channel 3/C3_VDCI" class="Default">
+      <node ref="C302" pin="1" pintype="passive"/>
+      <node ref="C306" pin="1" pintype="passive"/>
+      <node ref="U300" pin="22" pinfunction="VDCIA" pintype="passive"/>
+      <node ref="U300" pin="3" pinfunction="VDCID" pintype="passive"/>
+      <node ref="U300" pin="4" pinfunction="VSW" pintype="passive"/>
+    </net>
+    <net code="54" name="/Channel 3/C3_VINTA" class="Default">
+      <node ref="C303" pin="1" pintype="passive"/>
+      <node ref="U300" pin="20" pinfunction="VINTA" pintype="passive"/>
+    </net>
+    <net code="55" name="/Channel 3/C3_XMI" class="Default">
+      <node ref="C304" pin="1" pintype="passive"/>
+      <node ref="U300" pin="19" pinfunction="X32MI" pintype="input"/>
+      <node ref="Y300" pin="1" pinfunction="XI" pintype="passive"/>
+    </net>
+    <net code="56" name="/Channel 3/C3_XMO" class="Default">
+      <node ref="C305" pin="1" pintype="passive"/>
+      <node ref="U300" pin="18" pinfunction="X32MO" pintype="output"/>
+      <node ref="Y300" pin="3" pinfunction="XO" pintype="passive"/>
+    </net>
+    <net code="57" name="/Channel 3/CH3_3V3" class="Default">
+      <node ref="C301" pin="1" pintype="passive"/>
+      <node ref="C311" pin="1" pintype="passive"/>
+      <node ref="C312" pin="1" pintype="passive"/>
+      <node ref="J300" pin="2" pinfunction="3V3_REF" pintype="passive"/>
+      <node ref="R303" pin="1" pintype="passive"/>
+      <node ref="U300" pin="5" pinfunction="VDD33/VIO33" pintype="power_in"/>
+      <node ref="U301" pin="5" pinfunction="QOD" pintype="passive"/>
+      <node ref="U301" pin="6" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U302" pin="5" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="58" name="/Channel 4/C4_BOOT" class="Default">
+      <node ref="J400" pin="4" pinfunction="BOOT#" pintype="passive"/>
+      <node ref="R403" pin="2" pintype="passive"/>
+      <node ref="U400" pin="17" pinfunction="PB22/BOOT#" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="/Channel 4/C4_RF_IN" class="Default">
+      <node ref="C407" pin="1" pintype="passive"/>
+      <node ref="R404" pin="1" pintype="passive"/>
+      <node ref="U400" pin="21" pinfunction="ANT" pintype="passive"/>
+    </net>
+    <net code="60" name="/Channel 4/C4_RF_OUT" class="Default">
+      <node ref="C408" pin="1" pintype="passive"/>
+      <node ref="J401" pin="1" pinfunction="RF" pintype="passive"/>
+      <node ref="R404" pin="2" pintype="passive"/>
+    </net>
+    <net code="61" name="/Channel 4/C4_RST" class="Default">
+      <node ref="J400" pin="3" pinfunction="RESET#" pintype="passive"/>
+      <node ref="U400" pin="16" pinfunction="PB23/RST#" pintype="input"/>
+    </net>
+    <net code="62" name="/Channel 4/C4_RXD1" class="Default">
+      <node ref="U400" pin="6" pinfunction="PA8/RXD1" pintype="input"/>
+      <node ref="U402" pin="4" pinfunction="Y" pintype="tri_state"/>
+    </net>
+    <net code="63" name="/Channel 4/C4_SW_CT" class="Default">
+      <node ref="C410" pin="1" pintype="passive"/>
+      <node ref="U401" pin="4" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="64" name="/Channel 4/C4_TCK" class="Default">
+      <node ref="J400" pin="5" pinfunction="TCK" pintype="passive"/>
+      <node ref="U400" pin="8" pinfunction="PB15/TCK" pintype="bidirectional"/>
+    </net>
+    <net code="65" name="/Channel 4/C4_TIO" class="Default">
+      <node ref="J400" pin="6" pinfunction="TIO" pintype="passive"/>
+      <node ref="U400" pin="9" pinfunction="PB14/TIO" pintype="bidirectional"/>
+    </net>
+    <net code="66" name="/Channel 4/C4_USB_DM" class="Default">
+      <node ref="J400" pin="8" pinfunction="ISP_D-" pintype="passive"/>
+      <node ref="U400" pin="13" pinfunction="PB10/USB-" pintype="bidirectional"/>
+    </net>
+    <net code="67" name="/Channel 4/C4_USB_DP" class="Default">
+      <node ref="J400" pin="7" pinfunction="ISP_D+" pintype="passive"/>
+      <node ref="U400" pin="12" pinfunction="PB11/USB+" pintype="bidirectional"/>
+    </net>
+    <net code="68" name="/Channel 4/C4_VDCI" class="Default">
+      <node ref="C402" pin="1" pintype="passive"/>
+      <node ref="C406" pin="1" pintype="passive"/>
+      <node ref="U400" pin="22" pinfunction="VDCIA" pintype="passive"/>
+      <node ref="U400" pin="3" pinfunction="VDCID" pintype="passive"/>
+      <node ref="U400" pin="4" pinfunction="VSW" pintype="passive"/>
+    </net>
+    <net code="69" name="/Channel 4/C4_VINTA" class="Default">
+      <node ref="C403" pin="1" pintype="passive"/>
+      <node ref="U400" pin="20" pinfunction="VINTA" pintype="passive"/>
+    </net>
+    <net code="70" name="/Channel 4/C4_XMI" class="Default">
+      <node ref="C404" pin="1" pintype="passive"/>
+      <node ref="U400" pin="19" pinfunction="X32MI" pintype="input"/>
+      <node ref="Y400" pin="1" pinfunction="XI" pintype="passive"/>
+    </net>
+    <net code="71" name="/Channel 4/C4_XMO" class="Default">
+      <node ref="C405" pin="1" pintype="passive"/>
+      <node ref="U400" pin="18" pinfunction="X32MO" pintype="output"/>
+      <node ref="Y400" pin="3" pinfunction="XO" pintype="passive"/>
+    </net>
+    <net code="72" name="/Channel 4/CH4_3V3" class="Default">
+      <node ref="C401" pin="1" pintype="passive"/>
+      <node ref="C411" pin="1" pintype="passive"/>
+      <node ref="C412" pin="1" pintype="passive"/>
+      <node ref="J400" pin="2" pinfunction="3V3_REF" pintype="passive"/>
+      <node ref="R403" pin="1" pintype="passive"/>
+      <node ref="U400" pin="5" pinfunction="VDD33/VIO33" pintype="power_in"/>
+      <node ref="U401" pin="5" pinfunction="QOD" pintype="passive"/>
+      <node ref="U401" pin="6" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U402" pin="5" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="73" name="/DOCK_5V" class="PowerMain">
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="5V_INPUT" pintype="passive"/>
+    </net>
+    <net code="74" name="/DOCK_FUSED" class="PowerMain">
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="F2" pin="2" pintype="passive"/>
+    </net>
+    <net code="75" name="/DOCK_GPIO" class="Default">
+      <node ref="J4" pin="5" pinfunction="GPIO" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="GPIO14" pintype="bidirectional"/>
+    </net>
+    <net code="76" name="/ESP_BOOT_N" class="Default">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GPIO0" pintype="bidirectional"/>
+    </net>
+    <net code="77" name="/ESP_EN" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="45" pinfunction="CHIP_PU" pintype="input"/>
+    </net>
+    <net code="78" name="/ESP_UART0_RX" class="Default">
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="40" pinfunction="GPIO44/U0RXD" pintype="bidirectional"/>
+    </net>
+    <net code="79" name="/ESP_UART0_TX" class="Default">
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="39" pinfunction="GPIO43/U0TXD" pintype="bidirectional"/>
+    </net>
+    <net code="80" name="/I2C_SCL" class="Default">
+      <node ref="J3" pin="3" pinfunction="SCL" pintype="passive"/>
+      <node ref="J4" pin="4" pinfunction="SCL" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="GPIO13" pintype="bidirectional"/>
+    </net>
+    <net code="81" name="/I2C_SDA" class="Default">
+      <node ref="J3" pin="4" pinfunction="SDA" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="SDA" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="GPIO12" pintype="bidirectional"/>
+    </net>
+    <net code="82" name="/PAIR_N" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="GPIO2" pintype="bidirectional"/>
+    </net>
+    <net code="83" name="/USB_CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="84" name="/USB_CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="85" name="/USB_DM" class="USB">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="GPIO19" pintype="bidirectional"/>
+    </net>
+    <net code="86" name="/USB_DP" class="USB">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="24" pinfunction="GPIO20" pintype="bidirectional"/>
+    </net>
+    <net code="87" name="/USB_FUSED" class="PowerMain">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+    </net>
+    <net code="88" name="/USB_PRESENT_N" class="Default">
+      <node ref="Q1" pin="3" pinfunction="D" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="GPIO16" pintype="bidirectional"/>
+    </net>
+    <net code="89" name="/USB_VBUS" class="PowerMain">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="90" name="/VBAT" class="PowerMain">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="BAT+" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="BAT" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="BAT" pintype="passive"/>
+    </net>
+    <net code="91" name="/VBAT_ADC" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="GPIO1" pintype="bidirectional"/>
+    </net>
+    <net code="92" name="/VBUS_GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="93" name="/VSYS" class="PowerMain">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="OUT" pintype="power_out"/>
+      <node ref="U3" pin="11" pinfunction="OUT" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="PS/SYNC" pintype="input"/>
+      <node ref="U4" pin="12" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U4" pin="13" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U4" pin="14" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="94" name="3V3" class="PowerMain">
+      <node ref="C109" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C209" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C309" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C409" pin="1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="3V3" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="R302" pin="2" pintype="passive"/>
+      <node ref="R402" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="3V3" pintype="power_in"/>
+      <node ref="U101" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U201" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U301" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U4" pin="7" pinfunction="VOUT" pintype="power_out"/>
+      <node ref="U4" pin="8" pinfunction="VOUT" pintype="passive"/>
+      <node ref="U401" pin="1" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="95" name="CH1_EN" class="Default">
+      <node ref="R101" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="GPIO4" pintype="bidirectional"/>
+      <node ref="U101" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="96" name="CH1_TX" class="Default">
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="GPIO8" pintype="bidirectional"/>
+      <node ref="U102" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="97" name="CH2_EN" class="Default">
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="GPIO5" pintype="bidirectional"/>
+      <node ref="U201" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="98" name="CH2_TX" class="Default">
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GPIO9" pintype="bidirectional"/>
+      <node ref="U202" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="99" name="CH3_EN" class="Default">
+      <node ref="R301" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GPIO6" pintype="bidirectional"/>
+      <node ref="U301" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="100" name="CH3_TX" class="Default">
+      <node ref="R302" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="GPIO10" pintype="bidirectional"/>
+      <node ref="U302" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="101" name="CH4_EN" class="Default">
+      <node ref="R401" pin="1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="GPIO7" pintype="bidirectional"/>
+      <node ref="U401" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="102" name="CH4_TX" class="Default">
+      <node ref="R402" pin="1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="GPIO11" pintype="bidirectional"/>
+      <node ref="U402" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="103" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C103" pin="2" pintype="passive"/>
+      <node ref="C104" pin="2" pintype="passive"/>
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="C106" pin="2" pintype="passive"/>
+      <node ref="C107" pin="2" pintype="passive"/>
+      <node ref="C108" pin="2" pintype="passive"/>
+      <node ref="C109" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C110" pin="2" pintype="passive"/>
+      <node ref="C111" pin="2" pintype="passive"/>
+      <node ref="C112" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C209" pin="2" pintype="passive"/>
+      <node ref="C210" pin="2" pintype="passive"/>
+      <node ref="C211" pin="2" pintype="passive"/>
+      <node ref="C212" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C301" pin="2" pintype="passive"/>
+      <node ref="C302" pin="2" pintype="passive"/>
+      <node ref="C303" pin="2" pintype="passive"/>
+      <node ref="C304" pin="2" pintype="passive"/>
+      <node ref="C305" pin="2" pintype="passive"/>
+      <node ref="C306" pin="2" pintype="passive"/>
+      <node ref="C307" pin="2" pintype="passive"/>
+      <node ref="C308" pin="2" pintype="passive"/>
+      <node ref="C309" pin="2" pintype="passive"/>
+      <node ref="C310" pin="2" pintype="passive"/>
+      <node ref="C311" pin="2" pintype="passive"/>
+      <node ref="C312" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C401" pin="2" pintype="passive"/>
+      <node ref="C402" pin="2" pintype="passive"/>
+      <node ref="C403" pin="2" pintype="passive"/>
+      <node ref="C404" pin="2" pintype="passive"/>
+      <node ref="C405" pin="2" pintype="passive"/>
+      <node ref="C406" pin="2" pintype="passive"/>
+      <node ref="C407" pin="2" pintype="passive"/>
+      <node ref="C408" pin="2" pintype="passive"/>
+      <node ref="C409" pin="2" pintype="passive"/>
+      <node ref="C410" pin="2" pintype="passive"/>
+      <node ref="C411" pin="2" pintype="passive"/>
+      <node ref="C412" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="S1" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J100" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J101" pin="2" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="J200" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J201" pin="2" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J300" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J301" pin="2" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J400" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J401" pin="2" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R301" pin="2" pintype="passive"/>
+      <node ref="R401" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="42" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="43" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="46" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="47" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="48" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="49" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="50" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="51" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="52" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="53" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="54" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="55" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="56" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="57" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="58" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="59" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="60" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="61" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="62" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="63" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="64" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="65" pinfunction="GND" pintype="power_in"/>
+      <node ref="U100" pin="29" pinfunction="EP_GND" pintype="power_in"/>
+      <node ref="U101" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U102" pin="1" pinfunction="OE#" pintype="input"/>
+      <node ref="U102" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="U200" pin="29" pinfunction="EP_GND" pintype="power_in"/>
+      <node ref="U201" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U202" pin="1" pinfunction="OE#" pintype="input"/>
+      <node ref="U202" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="17" pinfunction="EP" pintype="power_in"/>
+      <node ref="U3" pin="4" pinfunction="CE#" pintype="input"/>
+      <node ref="U3" pin="8" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U300" pin="29" pinfunction="EP_GND" pintype="power_in"/>
+      <node ref="U301" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U302" pin="1" pinfunction="OE#" pintype="input"/>
+      <node ref="U302" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="10" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U4" pin="15" pinfunction="VSEL" pintype="input"/>
+      <node ref="U4" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U400" pin="29" pinfunction="EP_GND" pintype="power_in"/>
+      <node ref="U401" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U402" pin="1" pinfunction="OE#" pintype="input"/>
+      <node ref="U402" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="Y100" pin="2" pinfunction="Case" pintype="passive"/>
+      <node ref="Y100" pin="4" pinfunction="Case" pintype="passive"/>
+      <node ref="Y200" pin="2" pinfunction="Case" pintype="passive"/>
+      <node ref="Y200" pin="4" pinfunction="Case" pintype="passive"/>
+      <node ref="Y300" pin="2" pinfunction="Case" pintype="passive"/>
+      <node ref="Y300" pin="4" pinfunction="Case" pintype="passive"/>
+      <node ref="Y400" pin="2" pinfunction="Case" pintype="passive"/>
+      <node ref="Y400" pin="4" pinfunction="Case" pintype="passive"/>
+    </net>
+    <net code="104" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1" pintype="passive+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2" pintype="passive+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U1-GPIO3-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="GPIO3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U1-GPIO18-Pad22)" class="Default">
+      <node ref="U1" pin="22" pinfunction="GPIO18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U1-GPIO21-Pad25)" class="Default">
+      <node ref="U1" pin="25" pinfunction="GPIO21" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U1-GPIO26-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="GPIO26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(U1-GPIO33-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="GPIO33" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(U1-GPIO34-Pad29)" class="Default">
+      <node ref="U1" pin="29" pinfunction="GPIO34" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(U1-GPIO35-Pad31)" class="Default">
+      <node ref="U1" pin="31" pinfunction="GPIO35" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="113" name="unconnected-(U1-GPIO36-Pad32)" class="Default">
+      <node ref="U1" pin="32" pinfunction="GPIO36" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(U1-GPIO37-Pad33)" class="Default">
+      <node ref="U1" pin="33" pinfunction="GPIO37" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="115" name="unconnected-(U1-GPIO38-Pad34)" class="Default">
+      <node ref="U1" pin="34" pinfunction="GPIO38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="116" name="unconnected-(U1-GPIO39-Pad35)" class="Default">
+      <node ref="U1" pin="35" pinfunction="GPIO39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="117" name="unconnected-(U1-GPIO40-Pad36)" class="Default">
+      <node ref="U1" pin="36" pinfunction="GPIO40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="118" name="unconnected-(U1-GPIO41-Pad37)" class="Default">
+      <node ref="U1" pin="37" pinfunction="GPIO41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="119" name="unconnected-(U1-GPIO42-Pad38)" class="Default">
+      <node ref="U1" pin="38" pinfunction="GPIO42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="120" name="unconnected-(U1-GPIO45-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="GPIO45" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="121" name="unconnected-(U1-GPIO46-Pad44)" class="Default">
+      <node ref="U1" pin="44" pinfunction="GPIO46" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="122" name="unconnected-(U1-GPIO47-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="GPIO47" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="123" name="unconnected-(U1-GPIO48-Pad30)" class="Default">
+      <node ref="U1" pin="30" pinfunction="GPIO48" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="124" name="unconnected-(U3-CHG#-Pad9)" class="Default">
+      <node ref="U3" pin="9" pinfunction="CHG#" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="125" name="unconnected-(U3-ITERM-Pad15)" class="Default">
+      <node ref="U3" pin="15" pinfunction="ITERM" pintype="passive+no_connect"/>
+    </net>
+    <net code="126" name="unconnected-(U3-PGOOD#-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="PGOOD#" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="127" name="unconnected-(U3-TMR-Pad14)" class="Default">
+      <node ref="U3" pin="14" pinfunction="TMR" pintype="passive+no_connect"/>
+    </net>
+    <net code="128" name="unconnected-(U4-FB2-Pad6)" class="Default">
+      <node ref="U4" pin="6" pinfunction="FB2" pintype="passive+no_connect"/>
+    </net>
+    <net code="129" name="unconnected-(U4-PG-Pad2)" class="Default">
+      <node ref="U4" pin="2" pinfunction="PG" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="130" name="unconnected-(U100-PA4/RXD3-Pad23)" class="Default">
+      <node ref="U100" pin="23" pinfunction="PA4/RXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="131" name="unconnected-(U100-PA5/TXD3-Pad24)" class="Default">
+      <node ref="U100" pin="24" pinfunction="PA5/TXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="132" name="unconnected-(U100-PA9/TXD1-Pad7)" class="Default">
+      <node ref="U100" pin="7" pinfunction="PA9/TXD1" pintype="output+no_connect"/>
+    </net>
+    <net code="133" name="unconnected-(U100-PA10/X32KI-Pad2)" class="Default">
+      <node ref="U100" pin="2" pinfunction="PA10/X32KI" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="134" name="unconnected-(U100-PA11/X32KO-Pad1)" class="Default">
+      <node ref="U100" pin="1" pinfunction="PA11/X32KO" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="135" name="unconnected-(U100-PA12-Pad28)" class="Default">
+      <node ref="U100" pin="28" pinfunction="PA12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="136" name="unconnected-(U100-PA13-Pad27)" class="Default">
+      <node ref="U100" pin="27" pinfunction="PA13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="137" name="unconnected-(U100-PA14-Pad26)" class="Default">
+      <node ref="U100" pin="26" pinfunction="PA14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="138" name="unconnected-(U100-PA15-Pad25)" class="Default">
+      <node ref="U100" pin="25" pinfunction="PA15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="139" name="unconnected-(U100-PB4/RXD0-Pad15)" class="Default">
+      <node ref="U100" pin="15" pinfunction="PB4/RXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="140" name="unconnected-(U100-PB7/TXD0-Pad14)" class="Default">
+      <node ref="U100" pin="14" pinfunction="PB7/TXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="141" name="unconnected-(U100-PB12/USB2--Pad11)" class="Default">
+      <node ref="U100" pin="11" pinfunction="PB12/USB2-" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="142" name="unconnected-(U100-PB13/USB2+-Pad10)" class="Default">
+      <node ref="U100" pin="10" pinfunction="PB13/USB2+" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="143" name="unconnected-(U200-PA4/RXD3-Pad23)" class="Default">
+      <node ref="U200" pin="23" pinfunction="PA4/RXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="144" name="unconnected-(U200-PA5/TXD3-Pad24)" class="Default">
+      <node ref="U200" pin="24" pinfunction="PA5/TXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="145" name="unconnected-(U200-PA9/TXD1-Pad7)" class="Default">
+      <node ref="U200" pin="7" pinfunction="PA9/TXD1" pintype="output+no_connect"/>
+    </net>
+    <net code="146" name="unconnected-(U200-PA10/X32KI-Pad2)" class="Default">
+      <node ref="U200" pin="2" pinfunction="PA10/X32KI" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="147" name="unconnected-(U200-PA11/X32KO-Pad1)" class="Default">
+      <node ref="U200" pin="1" pinfunction="PA11/X32KO" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="148" name="unconnected-(U200-PA12-Pad28)" class="Default">
+      <node ref="U200" pin="28" pinfunction="PA12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="149" name="unconnected-(U200-PA13-Pad27)" class="Default">
+      <node ref="U200" pin="27" pinfunction="PA13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="150" name="unconnected-(U200-PA14-Pad26)" class="Default">
+      <node ref="U200" pin="26" pinfunction="PA14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="151" name="unconnected-(U200-PA15-Pad25)" class="Default">
+      <node ref="U200" pin="25" pinfunction="PA15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="152" name="unconnected-(U200-PB4/RXD0-Pad15)" class="Default">
+      <node ref="U200" pin="15" pinfunction="PB4/RXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="153" name="unconnected-(U200-PB7/TXD0-Pad14)" class="Default">
+      <node ref="U200" pin="14" pinfunction="PB7/TXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="154" name="unconnected-(U200-PB12/USB2--Pad11)" class="Default">
+      <node ref="U200" pin="11" pinfunction="PB12/USB2-" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="155" name="unconnected-(U200-PB13/USB2+-Pad10)" class="Default">
+      <node ref="U200" pin="10" pinfunction="PB13/USB2+" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="156" name="unconnected-(U300-PA4/RXD3-Pad23)" class="Default">
+      <node ref="U300" pin="23" pinfunction="PA4/RXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="157" name="unconnected-(U300-PA5/TXD3-Pad24)" class="Default">
+      <node ref="U300" pin="24" pinfunction="PA5/TXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="158" name="unconnected-(U300-PA9/TXD1-Pad7)" class="Default">
+      <node ref="U300" pin="7" pinfunction="PA9/TXD1" pintype="output+no_connect"/>
+    </net>
+    <net code="159" name="unconnected-(U300-PA10/X32KI-Pad2)" class="Default">
+      <node ref="U300" pin="2" pinfunction="PA10/X32KI" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="160" name="unconnected-(U300-PA11/X32KO-Pad1)" class="Default">
+      <node ref="U300" pin="1" pinfunction="PA11/X32KO" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="161" name="unconnected-(U300-PA12-Pad28)" class="Default">
+      <node ref="U300" pin="28" pinfunction="PA12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="162" name="unconnected-(U300-PA13-Pad27)" class="Default">
+      <node ref="U300" pin="27" pinfunction="PA13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="163" name="unconnected-(U300-PA14-Pad26)" class="Default">
+      <node ref="U300" pin="26" pinfunction="PA14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="164" name="unconnected-(U300-PA15-Pad25)" class="Default">
+      <node ref="U300" pin="25" pinfunction="PA15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="165" name="unconnected-(U300-PB4/RXD0-Pad15)" class="Default">
+      <node ref="U300" pin="15" pinfunction="PB4/RXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="166" name="unconnected-(U300-PB7/TXD0-Pad14)" class="Default">
+      <node ref="U300" pin="14" pinfunction="PB7/TXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="167" name="unconnected-(U300-PB12/USB2--Pad11)" class="Default">
+      <node ref="U300" pin="11" pinfunction="PB12/USB2-" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="168" name="unconnected-(U300-PB13/USB2+-Pad10)" class="Default">
+      <node ref="U300" pin="10" pinfunction="PB13/USB2+" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="169" name="unconnected-(U400-PA4/RXD3-Pad23)" class="Default">
+      <node ref="U400" pin="23" pinfunction="PA4/RXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="170" name="unconnected-(U400-PA5/TXD3-Pad24)" class="Default">
+      <node ref="U400" pin="24" pinfunction="PA5/TXD3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="171" name="unconnected-(U400-PA9/TXD1-Pad7)" class="Default">
+      <node ref="U400" pin="7" pinfunction="PA9/TXD1" pintype="output+no_connect"/>
+    </net>
+    <net code="172" name="unconnected-(U400-PA10/X32KI-Pad2)" class="Default">
+      <node ref="U400" pin="2" pinfunction="PA10/X32KI" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="173" name="unconnected-(U400-PA11/X32KO-Pad1)" class="Default">
+      <node ref="U400" pin="1" pinfunction="PA11/X32KO" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="174" name="unconnected-(U400-PA12-Pad28)" class="Default">
+      <node ref="U400" pin="28" pinfunction="PA12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="175" name="unconnected-(U400-PA13-Pad27)" class="Default">
+      <node ref="U400" pin="27" pinfunction="PA13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="176" name="unconnected-(U400-PA14-Pad26)" class="Default">
+      <node ref="U400" pin="26" pinfunction="PA14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="177" name="unconnected-(U400-PA15-Pad25)" class="Default">
+      <node ref="U400" pin="25" pinfunction="PA15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="178" name="unconnected-(U400-PB4/RXD0-Pad15)" class="Default">
+      <node ref="U400" pin="15" pinfunction="PB4/RXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="179" name="unconnected-(U400-PB7/TXD0-Pad14)" class="Default">
+      <node ref="U400" pin="14" pinfunction="PB7/TXD0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="180" name="unconnected-(U400-PB12/USB2--Pad11)" class="Default">
+      <node ref="U400" pin="11" pinfunction="PB12/USB2-" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="181" name="unconnected-(U400-PB13/USB2+-Pad10)" class="Default">
+      <node ref="U400" pin="10" pinfunction="PB13/USB2+" pintype="bidirectional+no_connect"/>
+    </net>
+  </nets>
+</export>

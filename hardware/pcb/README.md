@@ -1,14 +1,14 @@
-# AirKVM Pebble
+# Pebble
 
-Pebble is the compact **HID relay**, not an SBC replacement. The board design uses an ESP32-S3 to forward input from a separate, trusted host and four independently powered CH582F Bluetooth HID endpoints. Screen capture, the MCP server and automation stay on the host. This monorepo does not include the original AirKVM-4CH Carrier.
+Pebble is the compact **HID relay**, not an SBC replacement. The board design uses an ESP32-S3 to forward input from a separate, trusted host and four independently powered CH582F Bluetooth HID endpoints. Screen capture, the MCP server and automation stay on the host. The monorepo contains the compact Pebble design; older carrier prototypes are outside this board design.
 
-The board is 56 × 47 mm, with 5 mm corner radii, two 2.7 mm NPTH locating holes and four FR-4 copper layers. Open [`AirKVM-Pebble.kicad_pro`](AirKVM-Pebble.kicad_pro) in KiCad 9.0.6. This is open CAD, not a tested device or radio-certified design. Do not order from previews. See the [electrical review](ELECTRICAL.md), [layout and stack-up notes](PCB-LAYOUT.md), and [export gate](#verification-and-exports) first.
+The board is 56 × 47 mm, with 5 mm corner radii, two 2.7 mm NPTH locating holes and four FR-4 copper layers. Open [`Pebble.kicad_pro`](Pebble.kicad_pro) in KiCad 9.0.2 or a later 9.0 patch (9.0.2 and 9.0.6 have been exercised). This is open CAD, not a tested device or radio-certified design. Do not order from previews. See the [electrical review](ELECTRICAL.md), [layout and stack-up notes](PCB-LAYOUT.md), and [export gate](#verification-and-exports) first.
 
-![AirKVM Pebble native KiCad 3D board view](exports/PCB-3D.png)
+![Pebble native KiCad 3D board view](exports/PCB-3D.png)
 
 - [Power, interface and firmware fault simulations](../sim/): executable models, numerical results and waveforms; not bench qualification.
 - [Open firmware and anti-brick recovery](../../docs/firmware-flashing-anti-brick.md): ESP OTA/ROM rescue, the A0 one-way CH582F update boundary and Rev B service proposals.
-- [Enclosure design brief](../mechanical/README.md): board datums, clearances and unverified fit requirements; no printable model.
+- [Parametric service fit tray](../enclosure/README.md): OpenSCAD geometry, PCB datums and explicit tolerance assumptions; physical fit remains unverified.
 
 ## ESP32-S3 pin assignment
 
@@ -62,15 +62,25 @@ The dock is not a USB port. J4 comprises five copper lands on the bottom, 2.54 m
 
 ## Verification and exports
 
-Use KiCad **9.0.6**. `scripts/verify-export.sh --check` runs native ERC and PCB DRC with schematic parity, includes excluded-severity items, and checks the JSON reports too. Without that clean gate, `--manufacturing` will not generate a manufacturing package. `--review` can generate marked review plots while returning the failed check exit code.
+Use KiCad **9.0.2 or a later 9.0 patch**. `scripts/verify-export.sh --check` runs native ERC, PCB DRC with schematic parity, report validation, critical wiring and the additional engineering audit. It returns the native-check status while recording the separate engineering verdict. `--manufacturing` requires both gates to pass and currently returns **5**; `--review` emits explicitly marked review plots without releasing fabrication data.
 
 ```sh
 cd hardware/pcb
-nix shell github:NixOS/nixpkgs/b6018f87da91d19d0ab4cf979885689b469cdd41#kicad-small \
-  -c sh scripts/verify-export.sh --check
+sh scripts/verify-export.sh --check
+sh scripts/verify-export.sh --review
+# Expected to refuse the current board:
+sh scripts/verify-export.sh --manufacturing
 ```
 
-The A0 export run passed ERC (`0`, zero violations), DRC (`0`, zero violations, zero unconnected items and zero schematic parity issues), and the independent [critical wiring check](scripts/verify_wiring.py). See [`exports/verification.txt`](exports/verification.txt), [`ERC.rpt`](exports/ERC.rpt) and [`DRC.rpt`](exports/DRC.rpt). Re-run with `--manufacturing` to generate [Gerber and Excellon outputs](exports/gerbers/), including separate PTH/NPTH drills and drill maps, and [the 123-placement CPL](exports/CPL.csv). The 3D views are bare-board previews; detailed mechanical, footprint, RF and assembly checks still apply. In particular, the present layout requires filled/capped via-in-pad at solderable pads, or a reroute for a cheaper process; L2 has some signal interruptions and the nominal stack-up is not an impedance qualification.
+The current native run has zero ERC/DRC violations, unconnected items and schematic-parity issues, and passes the independent wiring check. The [engineering report](exports/design-review.json) still records **eight blockers**: five ignored native rule settings (one blocker), 142 non-ground L2 segments, 46 continuous narrow-power components, incomplete USB launch reference coverage, 132 conservative drill/solder-pad overlap candidates, and three missing release-evidence flags for stack-up approval, impedance verification and released component order codes. See [verification](exports/verification.txt), [ERC](exports/ERC.rpt), [DRC](exports/DRC.rpt) and [layout details](PCB-LAYOUT.md).
+
+Both USB connector trunks now use F.Cu, removing four USB vias. Their main coupled section uses 0.28 mm traces and a 0.18 mm gap; routed skew is below the project's 0.5 mm target for both connector orientations. The short ESP-to-series-resistor launches still cross sampled L2 ground gaps, so this does not establish complete USB return continuity or impedance. Another 106 power segments, totaling 268.8 mm, were widened; the remaining narrow components stay in the blocking report.
+
+Old manufacturing Gerbers have been removed. The current [Gerber/Excellon files](exports/review-gerbers/) are **review-only**, as are the [assembly CPL](exports/CPL.csv) and bare-board views.
+
+### One-to-four-radio assembly variants
+
+[`scripts/variants.py`](scripts/variants.py) generates reviewed population BOM/CPL pairs in [`exports/variants/`](exports/variants/). Pebble-1/2/3/4 have 70/88/106/124 fitted positions respectively. Unused radio branches are DNP, while **R101, R201, R301 and R401 remain fitted in every variant** to keep all EN lines default-off. The validator checks BOM quantities and placement coverage, with the through-hole J2 connector handled separately. These variants reduce physical radio count independently of remembered-device capacity; they inherit the same blocked PCB manufacturing status.
 
 ### Parts and budget
 

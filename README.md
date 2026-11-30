@@ -54,7 +54,7 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | [`apps/web/`](apps/web/) | Browser viewer for the bridge and simulated targets |
 | [`packages/bridge/`](packages/bridge/) | Host display/input bridge, API, MCP, receiver and slot integration |
 | [`packages/companion/`](packages/companion/) | Small resident launcher, optional on-demand WebRTC sender and startup templates |
-| [`hardware/pcb/`](hardware/pcb/) | Pebble A0 KiCad 9.0.6 PCB, schematic, libraries, verification scripts and exports |
+| [`hardware/pcb/`](hardware/pcb/) | Pebble A0 KiCad 9.0.x PCB, schematic, libraries, verification scripts and exports |
 | [`hardware/sim/`](hardware/sim/) | ngspice power/interface models and host firmware fault fixtures |
 | [`hardware/enclosure/`](hardware/enclosure/README.md) | Parametric enclosure work, PCB datums and fit constraints |
 | [`firmware/pebble-s3/`](firmware/pebble-s3/) | Portable forwarding core, ESP-IDF factory recovery reference and host tests |

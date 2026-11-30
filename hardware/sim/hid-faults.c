@@ -1,6 +1,6 @@
 /* Host simulation of the actual S3 HID sender, PAIR button and CH58x parser.
  * A single executor serializes calls; the HAL can lose power after routing. */
-#include "airkvm.h"
+#include "pebble_hid.h"
 #include "pebble.h"
 
 #include <assert.h>
@@ -16,7 +16,7 @@ struct sink {
 };
 
 struct board {
-    struct ak_core radio[PB_CHANNELS];
+    struct ph_core radio[PB_CHANNELS];
     struct sink sink[PB_CHANNELS];
     unsigned powered;
     uint8_t routed;
@@ -34,20 +34,20 @@ static uint32_t rnd(uint32_t *s)
 
 static bool usb_ready(void *ctx) { (void)ctx; return true; }
 
-static void report(void *ctx, enum ak_transport transport, uint8_t id,
+static void report(void *ctx, enum ph_transport transport, uint8_t id,
                    const uint8_t *payload, size_t size)
 {
     struct sink *s = ctx;
-    assert(transport == AK_USB);
+    assert(transport == PH_USB);
     ++s->reports;
-    if (id == AK_REPORT_KEYBOARD) {
-        assert(size == AK_KEYBOARD_LEN);
+    if (id == PH_REPORT_KEYBOARD) {
+        assert(size == PH_KEYBOARD_LEN);
         s->key_down = payload[2] != 0;
         if (!s->key_down) ++s->releases;
     }
 }
 
-static const struct ak_hal radio_hal = { .usb_ready = usb_ready, .hid_send = report };
+static const struct ph_hal radio_hal = { .usb_ready = usb_ready, .hid_send = report };
 
 static unsigned bit(uint8_t ch) { return 1u << (ch - 1u); }
 
@@ -86,7 +86,7 @@ static bool transmit(void *ctx, const uint8_t *frame, size_t len)
 {
     struct board *b = ctx;
     assert(b->routed && ready(b, b->routed));
-    ak_core_receive(&b->radio[b->routed - 1u], frame, len);
+    ph_core_receive(&b->radio[b->routed - 1u], frame, len);
     b->drained = true;
     return true;
 }
@@ -121,15 +121,15 @@ static void wire_trial(uint32_t *rng, bool corruption)
         length = 1u + rnd(rng) % (length - 1u);
     }
     struct sink s = {0};
-    struct ak_core parser;
-    ak_core_init(&parser, &radio_hal, &s, 0, AK_NO_SLOT);
-    ak_core_receive(&parser, bad, length);
+    struct ph_core parser;
+    ph_core_init(&parser, &radio_hal, &s, 0, PH_NO_SLOT);
+    ph_core_receive(&parser, bad, length);
     assert(s.reports == 0);
     /* With or without an inter-byte timeout, a following good frame recovers. */
-    if (rnd(rng) & 1u) ak_core_uart_reset(&parser);
+    if (rnd(rng) & 1u) ph_core_uart_reset(&parser);
     for (unsigned i = 0; i < sizeof(good);) {
         unsigned chunk = 1u + rnd(rng) % (sizeof(good) - i);
-        ak_core_receive(&parser, good + i, chunk);
+        ph_core_receive(&parser, good + i, chunk);
         i += chunk;
     }
     assert(s.reports == 1 && s.key_down);
@@ -163,13 +163,13 @@ static void race_trial(uint32_t *rng)
     struct board b = {0};
     struct pb_controller pb;
     for (unsigned i = 0; i < PB_CHANNELS; ++i)
-        ak_core_init(&b.radio[i], &radio_hal, &b.sink[i], 0, AK_NO_SLOT);
+        ph_core_init(&b.radio[i], &radio_hal, &b.sink[i], 0, PH_NO_SLOT);
     assert(pb_init(&pb, &board_hal, &b) == PB_LOCAL_OK);
     const uint8_t from = (uint8_t)(1u + rnd(rng) % PB_CHANNELS);
     const uint8_t to = (uint8_t)(1u + (from - 1u + 1u + rnd(rng) % (PB_CHANNELS - 1u)) % PB_CHANNELS);
-    const uint8_t press[AK_KEYBOARD_LEN] = { 0, 0, 4 };
+    const uint8_t press[PH_KEYBOARD_LEN] = { 0, 0, 4 };
     assert(from != to && pb_enable(&pb, from) == PB_LOCAL_OK);
-    assert(pb_send(&pb, from, AK_OP_KEYBOARD, press, sizeof(press)) == PB_LOCAL_OK);
+    assert(pb_send(&pb, from, PH_OP_KEYBOARD, press, sizeof(press)) == PB_LOCAL_OK);
     const bool enable_first = (rnd(rng) & 1u) != 0;
     const bool held_at_boot = (rnd(rng) & 1u) != 0;
     const bool act = release_event(rng, held_at_boot);

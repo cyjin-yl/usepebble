@@ -1,135 +1,135 @@
 Reference,Value,Footprint,Manufacturer / ordering information,Populate
-C1,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C10,10uF 16V X5R,Capacitor_SMD:C_0603_1608Metric,Taiyo Yuden EMK107BBJ106MA-T,yes
-C101,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C102,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C103,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C104,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C105,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C106,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C107,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C108,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C109,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C11,10uF 25V X7S,Capacitor_SMD:C_0805_2012Metric,Murata GRM21BC71E106ME11L,yes
-C110,1nF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C111,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C112,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C12,10uF 16V X5R,Capacitor_SMD:C_0603_1608Metric,Taiyo Yuden EMK107BBJ106MA-T,yes
-C13,22uF 16V X6S,Capacitor_SMD:C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
-C14,22uF 16V X6S,Capacitor_SMD:C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
-C15,22uF 16V X6S,Capacitor_SMD:C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
-C2,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C201,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C202,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C203,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C204,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C205,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C206,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C207,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C208,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C209,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C210,1nF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C211,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C212,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C3,10uF 10V X7R,Capacitor_SMD:C_0805_2012Metric,"generic; match value, rating and footprint",yes
-C301,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C302,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C303,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C304,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C305,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C306,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C307,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C308,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C309,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C310,1nF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C311,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C312,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C4,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C401,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C402,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C403,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C404,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C405,12pF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C406,100nF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C407,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C408,DNP tune,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",DNP
-C409,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C410,1nF C0G,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C411,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C412,1uF X7R,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C5,1uF 16V X7R,Capacitor_SMD:C_0603_1608Metric,"generic; match value, rating and footprint",yes
-C6,10uF 10V X7R,Capacitor_SMD:C_0805_2012Metric,"generic; match value, rating and footprint",yes
-C7,10uF 10V X7R,Capacitor_SMD:C_0805_2012Metric,"generic; match value, rating and footprint",yes
-C8,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-C9,100nF,Capacitor_SMD:C_0402_1005Metric,"generic; match value, rating and footprint",yes
-D1,SS14FL,Diode_SMD:D_SOD-123F,onsemi SS14FL,yes
-D2,SS14FL,Diode_SMD:D_SOD-123F,onsemi SS14FL,yes
-F1,0.5A PTC,Fuse:Fuse_0805_2012Metric,Bourns MF-PSMF050X-2,yes
-F2,0.5A PTC,Fuse:Fuse_0805_2012Metric,Bourns MF-PSMF050X-2,yes
-J1,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT USB4105-GF-A,yes
-J101,U.FL-R-SMT-1,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
-J2,PROTECTED LiPo + NTC,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST B3B-PH-K-S(LF)(SN),yes
-J201,U.FL-R-SMT-1,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
-J3,MC042GW OLED 72x40,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,"Ronboe MC042GW, direct solder 4×2.54 mm",yes
-J301,U.FL-R-SMT-1,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
-J401,U.FL-R-SMT-1,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
-L1,1.5uH 4.6A Isat,Inductor_SMD:L_Coilcraft_XxL4020,Coilcraft XFL4020-152MEC,yes
-Q1,2N7002,Package_TO_SOT_SMD:SOT-23,"Nexperia 2N7002,215",yes
-R1,5.1k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R10,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R101,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R102,47k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R103,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R104,0R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R11,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R12,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R13,2.7k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R14,4.42k 1% (~200mA),Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R15,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R16,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R17,10k NTC sim (DNP),Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",DNP
-R18,330k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R19,220k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R2,5.1k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R20,312k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R201,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R202,47k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R203,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R204,0R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R21,100k 1%,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R3,22R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R301,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R302,47k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R303,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R304,0R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R4,22R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R401,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R402,47k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R403,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R404,0R,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R5,10k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R6,100k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R7,1M,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R8,4.7k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-R9,4.7k,Resistor_SMD:R_0402_1005Metric,"generic; match value, rating and footprint",yes
-SW1,PAIR / DISCONNECT,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,C&K PTS645SM43SMTR92 LFS,yes
+C1,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C10,10uF 16V X5R,PebbleVendor:Capacitor_SMD__C_0603_1608Metric,Taiyo Yuden EMK107BBJ106MA-T,yes
+C101,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C102,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C103,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C104,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C105,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C106,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C107,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C108,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C109,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C11,10uF 25V X7S,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,Murata GRM21BC71E106ME11L,yes
+C110,1nF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C111,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C112,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C12,10uF 16V X5R,PebbleVendor:Capacitor_SMD__C_0603_1608Metric,Taiyo Yuden EMK107BBJ106MA-T,yes
+C13,22uF 16V X6S,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
+C14,22uF 16V X6S,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
+C15,22uF 16V X6S,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,Murata GRM21BC81C226ME44L,yes
+C2,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C201,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C202,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C203,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C204,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C205,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C206,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C207,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C208,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C209,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C210,1nF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C211,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C212,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C3,10uF 10V X7R,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,"generic; match value, rating and footprint",yes
+C301,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C302,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C303,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C304,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C305,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C306,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C307,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C308,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C309,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C310,1nF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C311,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C312,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C4,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C401,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C402,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C403,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C404,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C405,12pF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C406,100nF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C407,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C408,DNP tune,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",DNP
+C409,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C410,1nF C0G,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C411,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C412,1uF X7R,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C5,1uF 16V X7R,PebbleVendor:Capacitor_SMD__C_0603_1608Metric,"generic; match value, rating and footprint",yes
+C6,10uF 10V X7R,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,"generic; match value, rating and footprint",yes
+C7,10uF 10V X7R,PebbleVendor:Capacitor_SMD__C_0805_2012Metric,"generic; match value, rating and footprint",yes
+C8,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+C9,100nF,PebbleVendor:Capacitor_SMD__C_0402_1005Metric,"generic; match value, rating and footprint",yes
+D1,SS14FL,PebbleVendor:Diode_SMD__D_SOD-123F,onsemi SS14FL,yes
+D2,SS14FL,PebbleVendor:Diode_SMD__D_SOD-123F,onsemi SS14FL,yes
+F1,0.5A PTC,PebbleVendor:Fuse__Fuse_0805_2012Metric,Bourns MF-PSMF050X-2,yes
+F2,0.5A PTC,PebbleVendor:Fuse__Fuse_0805_2012Metric,Bourns MF-PSMF050X-2,yes
+J1,USB4105-GF-A,PebbleVendor:Connector_USB__USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT USB4105-GF-A,yes
+J101,U.FL-R-SMT-1,PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
+J2,PROTECTED LiPo + NTC,PebbleVendor:Connector_JST__JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST B3B-PH-K-S(LF)(SN),yes
+J201,U.FL-R-SMT-1,PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
+J3,MC042GW OLED 72x40,PebbleVendor:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical,"Ronboe MC042GW, direct solder 4×2.54 mm",yes
+J301,U.FL-R-SMT-1,PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
+J401,U.FL-R-SMT-1,PebbleVendor:Connector_Coaxial__U.FL_Hirose_U.FL-R-SMT-1_Vertical,Hirose U.FL-R-SMT-1(10),yes
+L1,1.5uH 4.6A Isat,PebbleVendor:Inductor_SMD__L_Coilcraft_XxL4020,Coilcraft XFL4020-152MEC,yes
+Q1,2N7002,PebbleVendor:Package_TO_SOT_SMD__SOT-23,"Nexperia 2N7002,215",yes
+R1,5.1k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R10,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R101,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R102,47k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R103,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R104,0R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R11,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R12,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R13,2.7k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R14,4.42k 1% (~200mA),PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R15,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R16,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R17,10k NTC sim (DNP),PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",DNP
+R18,330k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R19,220k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R2,5.1k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R20,312k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R201,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R202,47k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R203,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R204,0R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R21,100k 1%,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R3,22R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R301,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R302,47k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R303,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R304,0R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R4,22R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R401,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R402,47k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R403,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R404,0R,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R5,10k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R6,100k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R7,1M,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R8,4.7k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+R9,4.7k,PebbleVendor:Resistor_SMD__R_0402_1005Metric,"generic; match value, rating and footprint",yes
+SW1,PAIR / DISCONNECT,PebbleVendor:Button_Switch_SMD__SW_SPST_PTS645Sx43SMTR92,C&K PTS645SM43SMTR92 LFS,yes
 U1,ESP32-S3-MINI-1-N8,Pebble:ESP32-S3-MINI-1,Espressif ESP32-S3-MINI-1-N8,yes
-U100,CH582F,Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
-U101,TPS22918,Package_TO_SOT_SMD:SOT-23-6,TI TPS22918DBVR,yes
-U102,SN74LVC1G125,Package_TO_SOT_SMD:SOT-23-5,TI SN74LVC1G125DBVR,yes
-U2,TPD2E2U06,Package_TO_SOT_SMD:SOT-323_SC-70,TI TPD2E2U06DCKR,yes
-U200,CH582F,Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
-U201,TPS22918,Package_TO_SOT_SMD:SOT-23-6,TI TPS22918DBVR,yes
-U202,SN74LVC1G125,Package_TO_SOT_SMD:SOT-23-5,TI SN74LVC1G125DBVR,yes
-U3,BQ24074,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,TI BQ24074RGTR,yes
-U300,CH582F,Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
-U301,TPS22918,Package_TO_SOT_SMD:SOT-23-6,TI TPS22918DBVR,yes
-U302,SN74LVC1G125,Package_TO_SOT_SMD:SOT-23-5,TI SN74LVC1G125DBVR,yes
+U100,CH582F,PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
+U101,TPS22918,PebbleVendor:Package_TO_SOT_SMD__SOT-23-6,TI TPS22918DBVR,yes
+U102,SN74LVC1G125,PebbleVendor:Package_TO_SOT_SMD__SOT-23-5,TI SN74LVC1G125DBVR,yes
+U2,TPD2E2U06,PebbleVendor:Package_TO_SOT_SMD__SOT-323_SC-70,TI TPD2E2U06DCKR,yes
+U200,CH582F,PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
+U201,TPS22918,PebbleVendor:Package_TO_SOT_SMD__SOT-23-6,TI TPS22918DBVR,yes
+U202,SN74LVC1G125,PebbleVendor:Package_TO_SOT_SMD__SOT-23-5,TI SN74LVC1G125DBVR,yes
+U3,BQ24074,PebbleVendor:Package_DFN_QFN__VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,TI BQ24074RGTR,yes
+U300,CH582F,PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
+U301,TPS22918,PebbleVendor:Package_TO_SOT_SMD__SOT-23-6,TI TPS22918DBVR,yes
+U302,SN74LVC1G125,PebbleVendor:Package_TO_SOT_SMD__SOT-23-5,TI SN74LVC1G125DBVR,yes
 U4,TPS63070,Pebble:TI_RNM0015A,TI TPS63070RNMR,yes
-U400,CH582F,Package_DFN_QFN:WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
-U401,TPS22918,Package_TO_SOT_SMD:SOT-23-6,TI TPS22918DBVR,yes
-U402,SN74LVC1G125,Package_TO_SOT_SMD:SOT-23-5,TI SN74LVC1G125DBVR,yes
-Y100,32MHz CL=9pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
-Y200,32MHz CL=9pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
-Y300,32MHz CL=9pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
-Y400,32MHz CL=9pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
+U400,CH582F,PebbleVendor:Package_DFN_QFN__WQFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm,WCH CH582F,yes
+U401,TPS22918,PebbleVendor:Package_TO_SOT_SMD__SOT-23-6,TI TPS22918DBVR,yes
+U402,SN74LVC1G125,PebbleVendor:Package_TO_SOT_SMD__SOT-23-5,TI SN74LVC1G125DBVR,yes
+Y100,32MHz CL=9pF,PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
+Y200,32MHz CL=9pF,PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
+Y300,32MHz CL=9pF,PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes
+Y400,32MHz CL=9pF,PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm,32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code,yes

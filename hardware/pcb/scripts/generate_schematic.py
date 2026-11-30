@@ -7,7 +7,7 @@ import json
 from design import S,P,VIRTUAL,uid
 
 ROOT=Path(__file__).resolve().parents[1]
-NAME='AirKVM-Pebble'
+NAME='Pebble'
 LIB='Pebble'
 for folder in ('lib','exports'):
     (ROOT / folder).mkdir(exist_ok=True)
@@ -69,12 +69,12 @@ def symbol(key, prefix=''):
     re={'r':{'Fuse':'F','Pair':'SW','L':'L'}.get(key,'R'),'c':'C','d':'D','xtal':'Y','sw':'SW','tp':'TP','mh':'H','flag':'#FLG'}.get(s.style,'J' if key in ('ISP','UFL','USB_C','BAT_CONN','OLED','Dock') else 'Q' if key=='QN' else 'U')
     return f'''(symbol {q(prefix+key)} {pn} (exclude_from_sim no) (in_bom {'no' if key in VIRTUAL else 'yes'}) (on_board {'no' if key=='Flag' else 'yes'})
     {prop('Reference',re,0,h+2.54,key=='Flag')} {prop('Value','PWR_FLAG' if key=='Flag' else key,0,0 if is_ic else -h-2.54,is_ic)}
-    {prop('Footprint',s.footprint,0,0,True)} {prop('Datasheet','',0,0,True)} {prop('Description','AirKVM Pebble symbol',0,0,True)}
+    {prop('Footprint',s.footprint,0,0,True)} {prop('Datasheet','',0,0,True)} {prop('Description','Pebble symbol',0,0,True)}
     (symbol {q(key+'_0_1')} {' '.join(g)}) (symbol {q(key+'_1_1')} {' '.join(pi)}))'''
 
 lib='(kicad_symbol_lib (version 20231120) (generator kicad_symbol_editor)\n'+ '\n'.join(symbol(k) for k in S)+'\n)\n'
 (ROOT/'lib'/'Pebble.kicad_sym').write_text(lib)
-(ROOT/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "Pebble")(type "KiCad")(uri "${KIPRJMOD}/lib/Pebble.kicad_sym")(options "")(descr "AirKVM Pebble symbols")))\n')
+(ROOT/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "Pebble")(type "KiCad")(uri "${KIPRJMOD}/lib/Pebble.kicad_sym")(options "")(descr "Pebble symbols")))\n')
 
 netsheets=defaultdict(set)
 for p in P:
@@ -121,7 +121,7 @@ for i in range(5):
     labels=[]
     if i==0:
         sections=[((15,22),(155,202),'ESP32-S3-MINI-1 / RESET'),((157,22),(300,122),'USB-C / ESD / DATA'),((302,22),(401,120),'USB VBUS SENSE'),((157,124),(300,203),'OLED / DOCK / BUTTON'),((301,124),(401,204),'PROTECTED CELL / ADC'),((16,232),(245,289),'5V DIODE OR / CHARGER'),((247,215),(403,290),'3.3V BUCK-BOOST')]
-        labels.extend([title('AirKVM Pebble',15,16,3),title('Independent TX-only BLE radios',17,298,1.27),title('No USB return path through input OR.',22,285,1.12),title('USB 100 mA default; FW may choose 500 mA after authorization.',123,287,1.05)])
+        labels.extend([title('Pebble',15,16,3),title('Independent TX-only BLE radios',17,298,1.27),title('No USB return path through input OR.',22,285,1.12),title('USB 100 mA default; FW may choose 500 mA after authorization.',123,287,1.05)])
         for j in range(1,5):
             z=uid(f'sheet-{j}')
             x,y=20+30*(j-1),31
@@ -134,7 +134,7 @@ for i in range(5):
     for a,b,k in sections:
         labels.extend([box(a,b,f'{i} {k}'),title(k,a[0]+2.54,a[1]+3.81)])
     sch=f'''(kicad_sch (version 20231120) (generator eeschema) (uuid {rootid}) (paper {page})
-    (title_block (title {q(NAME+(' / '+fname if i else ''))}) (rev "A0") (company "AirKVM") (comment 1 "Engineering prototype - not fabrication released"))
+    (title_block (title {q(NAME+(' / '+fname if i else ''))}) (rev "A0") (company "Pebble") (comment 1 "Engineering prototype - not fabrication released"))
     (lib_symbols {' '.join(symbol(k,LIB+':') for k in sorted({p.symbol for p in pp}))})
     {' '.join(labels)}
     {' '.join(s for p in pp for s in place(p))}

@@ -1,0 +1,2 @@
+Population variant only; the PCB must pass the full manufacturing design gate.
+Program physical radio count at assembly. Software may lower, never exceed, it.

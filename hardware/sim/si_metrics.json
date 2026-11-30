@@ -1,7 +1,7 @@
 {
-  "ngspice": "ngspice-45 : Circuit level simulation program",
-  "pcb_sha256": "cbe092dc50ea70ddfbbcdd72a53ba368cf50675d24596e13434de03dfb9a090d",
-  "xml_sha256": "c4fc1ab2a3ef321c93df58f0d3ec0dea2b4d35e77e4462b99364fce7f298205e",
+  "ngspice": "ngspice-44.2 : Circuit level simulation program",
+  "pcb_sha256": "ec1397cc465ee0e713a2f55dc182de564806fcbb41d21216482014e4aba07e06",
+  "xml_sha256": "cc3c7689aeea79638dc3b764d1d6eac5ab8342474971775033f0cbb2b8f2c0fd",
   "geometry": {
     "usb": {
       "dp": {
@@ -17,40 +17,40 @@
           "top_over_l2_gnd_mm": 1.090434782608693
         },
         "J1:B6": {
-          "mm": 18.267106781186545,
+          "mm": 19.940529573173848,
           "layers_mm": {
-            "F.Cu": 1.151368772725103,
-            "In1.Cu": 17.11573800846144
+            "F.Cu": 19.940529573173848
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.7343171931812771
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 19.94052957317384
         },
         "J1:A6": {
-          "mm": 19.516972992700953,
+          "mm": 21.273238497162875,
           "layers_mm": {
-            "F.Cu": 2.401234984239512,
-            "In1.Cu": 17.11573800846144
+            "F.Cu": 21.273238497162875
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 1.9841834046956845
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 21.2732384971629
         },
         "U2:1": {
-          "mm": 20.169058417650188,
+          "mm": 21.84248120963749,
           "layers_mm": {
-            "F.Cu": 3.053320409188746,
-            "In1.Cu": 17.11573800846144
+            "F.Cu": 21.84248120963749
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 2.6362688296449206
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 21.842481209637512
         }
       },
       "dm": {
@@ -66,40 +66,40 @@
           "top_over_l2_gnd_mm": 0.794838709677419
         },
         "U2:2": {
-          "mm": 18.136548567638673,
+          "mm": 19.006397048622176,
           "layers_mm": {
-            "F.Cu": 2.21046142700445,
-            "In1.Cu": 15.926087140634223
+            "F.Cu": 19.006397048622176
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 1.6995601576409662
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 19.00639704862216
         },
         "J1:B7": {
-          "mm": 18.749914109488625,
+          "mm": 19.619762590472128,
           "layers_mm": {
-            "F.Cu": 2.8238269688544,
-            "In1.Cu": 15.926087140634223
+            "F.Cu": 19.619762590472128
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 2.3504291868523612
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 19.619762590472174
         },
         "J1:A7": {
-          "mm": 21.133730262807767,
+          "mm": 21.93557874379127,
           "layers_mm": {
-            "F.Cu": 5.207643122173543,
-            "In1.Cu": 15.926087140634223
+            "F.Cu": 21.93557874379127
           },
           "widths_mm": [
-            0.18
+            0.18,
+            0.28
           ],
-          "via_transitions": 2,
-          "top_over_l2_gnd_mm": 4.734245340171509
+          "via_transitions": 0,
+          "top_over_l2_gnd_mm": 21.93557874379135
         }
       }
     },
@@ -127,7 +127,7 @@
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 4.888410428283429
+          "top_over_l2_gnd_mm": 4.7889558595095405
         },
         "rx": {
           "mm": 7.413054655583801,
@@ -213,7 +213,7 @@
             0.18
           ],
           "via_transitions": 0,
-          "top_over_l2_gnd_mm": 6.789848783001177
+          "top_over_l2_gnd_mm": 5.2959538081341115
         }
       },
       "4": {
@@ -248,7 +248,7 @@
             0.18
           ],
           "via_transitions": 0,
-          "top_over_l2_gnd_mm": 5.405519874390008
+          "top_over_l2_gnd_mm": 5.356305242419425
         }
       }
     },
@@ -262,7 +262,7 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 3.285747638008684
+        "top_over_l2_gnd_mm": 3.237272638008684
       },
       "R19:1": {
         "mm": 5.10824547162924,
@@ -273,7 +273,7 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 4.7600563393759945
+        "top_over_l2_gnd_mm": 4.564598730160786
       },
       "C8:1": {
         "mm": 6.620671878500432,
@@ -284,66 +284,66 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 5.488482746247193
+        "top_over_l2_gnd_mm": 5.146025137031984
       }
     }
   },
   "usb": {
     "stocka": {
-      "host_diff_excess_mV": 377.46850210610194,
-      "host_low_undershoot_mV": 185.5236965561,
-      "host_high_overshoot_mV": 183.13207607200033,
-      "host_fall_ns": 3.821856258804617,
-      "host_rise_ns": 3.8219906375864845,
-      "host_settle_ns_after_launch_start": 20.068959425080003
+      "host_diff_excess_mV": 379.94217566038157,
+      "host_low_undershoot_mV": 186.7131578489,
+      "host_high_overshoot_mV": 184.35910828400014,
+      "host_fall_ns": 3.822789793371547,
+      "host_rise_ns": 3.8229983854072835,
+      "host_settle_ns_after_launch_start": 19.06403955465
     },
     "stockb": {
-      "host_diff_excess_mV": 378.544836353802,
-      "host_low_undershoot_mV": 186.0857067748,
-      "host_high_overshoot_mV": 183.64849063300025,
-      "host_fall_ns": 3.8210593739873606,
-      "host_rise_ns": 3.821183379000095,
-      "host_settle_ns_after_launch_start": 19.928959425080002
+      "host_diff_excess_mV": 381.01189774803277,
+      "host_low_undershoot_mV": 187.26642976509999,
+      "host_high_overshoot_mV": 184.8698620110003,
+      "host_fall_ns": 3.822497032890934,
+      "host_rise_ns": 3.8227126405908827,
+      "host_settle_ns_after_launch_start": 18.92403955465
     },
     "stock55": {
-      "host_diff_excess_mV": 377.79543048512653,
-      "host_low_undershoot_mV": 185.6653819869,
-      "host_high_overshoot_mV": 183.29920367100038,
-      "host_fall_ns": 3.8229172513550624,
-      "host_rise_ns": 3.8230908936858174,
-      "host_settle_ns_after_launch_start": 19.44895942508
+      "host_diff_excess_mV": 380.1069803387178,
+      "host_low_undershoot_mV": 186.7558325252,
+      "host_high_overshoot_mV": 184.39783942700006,
+      "host_fall_ns": 3.825020465267984,
+      "host_rise_ns": 3.825335067420997,
+      "host_settle_ns_after_launch_start": 18.704039554650006
     },
     "stock95": {
-      "host_diff_excess_mV": 379.1413542395019,
-      "host_low_undershoot_mV": 186.99939446850001,
-      "host_high_overshoot_mV": 183.3300427610003,
-      "host_fall_ns": 3.8222674609374745,
-      "host_rise_ns": 3.8224142790282825,
-      "host_settle_ns_after_launch_start": 20.69895942508
+      "host_diff_excess_mV": 379.7774362471027,
+      "host_low_undershoot_mV": 186.6669167171,
+      "host_high_overshoot_mV": 184.30185192500036,
+      "host_fall_ns": 3.82152745734076,
+      "host_rise_ns": 3.8216896045430344,
+      "host_settle_ns_after_launch_start": 19.484039554650003
     },
     "stock27": {
-      "host_diff_excess_mV": 7.149383488970429,
-      "host_low_undershoot_mV": 3.02378118694,
+      "host_diff_excess_mV": 4.042992397544243,
+      "host_low_undershoot_mV": 1.987738177537,
       "host_high_overshoot_mV": 0.0,
-      "host_fall_ns": 4.066424256759332,
-      "host_rise_ns": 4.0663155729683655,
-      "host_settle_ns_after_launch_start": 10.8711213774
+      "host_fall_ns": 4.067489200498654,
+      "host_rise_ns": 4.067440528383772,
+      "host_settle_ns_after_launch_start": 10.848804888900004
     },
     "route": {
-      "host_diff_excess_mV": 377.910434095869,
-      "host_low_undershoot_mV": 185.68601141509998,
-      "host_high_overshoot_mV": 183.28870615000037,
-      "host_fall_ns": 3.8250970601167182,
-      "host_rise_ns": 3.825362289748636,
-      "host_settle_ns_after_launch_start": 18.83895942508
+      "host_diff_excess_mV": 380.0597570862263,
+      "host_low_undershoot_mV": 186.7739547624,
+      "host_high_overshoot_mV": 184.39127566400026,
+      "host_fall_ns": 3.82354678499404,
+      "host_rise_ns": 3.8237820387706947,
+      "host_settle_ns_after_launch_start": 18.874039554649997
     },
     "route27": {
-      "host_diff_excess_mV": 5.784201641670705,
-      "host_low_undershoot_mV": 2.8402280818969996,
+      "host_diff_excess_mV": 5.6910146347273205,
+      "host_low_undershoot_mV": 2.821417331584,
       "host_high_overshoot_mV": 0.0,
-      "host_fall_ns": 4.06999503009349,
-      "host_rise_ns": 4.06991638062914,
-      "host_settle_ns_after_launch_start": 10.841121377400002
+      "host_fall_ns": 4.068534160957051,
+      "host_rise_ns": 4.0684424514005295,
+      "host_settle_ns_after_launch_start": 10.848804888900004
     }
   },
   "uart": {

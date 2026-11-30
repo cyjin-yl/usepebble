@@ -4,14 +4,22 @@
 import argparse
 import json
 from pathlib import Path
+import re
 
 
-def load(path: Path, kind: str) -> dict:
+def supported_kicad(version: str) -> bool:
+    match = re.fullmatch(r"9\.0\.(\d+)", version)
+    return bool(match and int(match[1]) >= 2)
+
+
+def load(path: Path, kind: str, expected_version: str | None = None) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or data.get("$schema") != f"https://schemas.kicad.org/{kind}.v1.json":
         raise ValueError(f"{path}: expected the KiCad {kind}.v1 schema")
-    if data.get("kicad_version") != "9.0.6":
-        raise ValueError(f"{path}: expected KiCad 9.0.6")
+    if not supported_kicad(data.get("kicad_version", "")):
+        raise ValueError(f"{path}: unsupported KiCad report version")
+    if expected_version and data["kicad_version"] != expected_version:
+        raise ValueError(f"{path}: report version differs from the running CLI")
     return data
 
 
@@ -53,9 +61,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("erc", "drc", "project"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--kicad-version")
     args = parser.parse_args()
     try:
-        erc, drc = load(args.erc, "erc"), load(args.drc, "drc")
+        erc, drc = load(args.erc, "erc", args.kicad_version), load(args.drc, "drc", args.kicad_version)
+        if erc["kicad_version"] != drc["kicad_version"]:
+            raise ValueError("ERC and DRC were produced by different KiCad versions")
         project = json.loads(args.project.read_text(encoding="utf-8"))
         if not isinstance(project, dict) or not project.get("board"):
             raise ValueError("project file does not contain board settings")

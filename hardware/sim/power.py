@@ -2,12 +2,14 @@
 """Run the Pebble A0 power envelope scenarios and write a plot and report."""
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import tempfile
+from power_contract import check_model_inputs
 
 import matplotlib
 matplotlib.use("Agg")
@@ -44,6 +46,8 @@ class Case:
     usb_off: float = END + 2.0
     eff: float = 0.88
     vdpm: float = 4.50
+    radios: int = 4
+    capacitance_scale: float = 1.0
 
 
 CASES = tuple(
@@ -79,6 +83,10 @@ def edge(at):
 
 
 def make_deck(case, max_step_us):
+    if type(case.radios) is not int or not 1 <= case.radios <= 4:
+        raise ValueError("physical radio count must be 1..4")
+    if not 0.5 <= case.capacitance_scale <= 1:
+        raise ValueError("capacitance stress factor must be in [0.5, 1]")
     en1 = edge(13.0) if case.mode in ("USB500", "standby") else "0"
     en2 = {"standby": edge(13.20), "ILIM": edge(13.0)}.get(case.mode, "0")
     lines = [
@@ -91,21 +99,22 @@ def make_deck(case, max_step_us):
         "RDOCK src_dock dock " + ("0.08" if case.dock else "1g"),
         "XUSB usb charger_in pebble_input",
         "XDOCK dock charger_in pebble_input",
-        "C5 charger_in 0 0.75u",
+        f"C5 charger_in 0 {0.75 * case.capacitance_scale:g}u",
         "VBQ charger_in bq_in 0",
         f"VEN1 en1 0 {en1}",
         f"VEN2 en2 0 {en2}",
         f"VBATT batt 0 {source(case.cell)}",
         f"RCELL batt vbat {case.cell_r if case.cell else 1e9:g}",
-        "C6 vbat 0 7u",
+        f"C6 vbat 0 {7 * case.capacitance_scale:g}u",
         "RADC vbat 0 550k",  # static VBAT_ADC divider, ADC signal not simulated
         f"XU3 bq_in vsys vbat en1 en2 pebble_bq24074 PACK={int(bool(case.cell))} VDPM={case.vdpm}",
         "RVSYS vsys csys 0.015",
-        "CVSYS csys 0 19u",  # C7/C10/C11
+        f"CVSYS csys 0 {19 * case.capacitance_scale:g}u",  # C7/C10/C11
         "RVSYS_LEAK vsys 0 100k",
         f"XU4 vsys main pebble_tps63070 EFF={case.eff}",
         "RMAIN main cmain 0.008",
-        "CMAIN cmain 0 57.7u",  # C3/C4/C12–C15/Cx09 aggregate effective
+        # Each populated Cx09 contributes an assumed effective 0.7 uF.
+        f"CMAIN cmain 0 {(54.9 + 0.7 * case.radios) * case.capacitance_scale:g}u",
         # Vesp encodes requested module current; OLED and control overhead are separate.
         "VESP esp 0 " + pwl(((0, .055), (9.5, .055), (9.55, .085), (11.50, .085),
                              (11.55, .055), (RF_START, .055), (RF_START + .05, .355),
@@ -113,6 +122,11 @@ def make_deck(case, max_step_us):
         "BHOST main 0 I={0.008*clamp(v(main)/3,0,1)+min(v(esp),0.055)*clamp(v(main)/3,0,1)+max(v(esp)-0.055,0)*clamp((v(main)-2.55)/0.45,0,1)}",
     ]
     for i, at in enumerate(EN_TIMES[case.timing], start=1):
+        if i > case.radios:
+            # Define the output column for a nonexistent rail only. This 1-ohm
+            # numeric reference is not a fitted component or an energized load.
+            lines.append(f"RABSENT{i} ch{i} 0 1")
+            continue
         # The 25 mA startup and 20 mA TX envelopes include the UART buffer
         # and local pull-up; 9 mA per enabled idle branch.
         boot_end = max(at + 2.8, 8.8)  # cold branch load lasts through nominal rail rise
@@ -121,7 +135,7 @@ def make_deck(case, max_step_us):
             f"VDRAW{i} draw{i} 0 " + pwl(((0, .025), (boot_end, .025), (boot_end + .05, .009),
                                          (RF_START, .009), (RF_START + .05, .020),
                                          (RF_STOP, .020), (RF_STOP + .05, .009))),
-            f"XRAD{i} main ch{i} en{i}r draw{i} pebble_radio",
+            f"XRAD{i} main ch{i} en{i}r draw{i} pebble_radio CAP_SCALE={case.capacitance_scale:g}",
         ))
     lines.extend((
         ".control",
@@ -224,7 +238,7 @@ def summaries(waves):
             vsys=minimum(w, "vsys", stress_begin, stress_end),
             vbat=minimum(w, "vbat", stress_begin, stress_end) if case.cell else None,
             main=minimum(w, "main", stress_begin, stress_end),
-            ch=min(minimum(w, f"ch{i}", stress_begin, stress_end) for i in range(1, 5)),
+            ch=min(minimum(w, f"ch{i}", stress_begin, stress_end) for i in range(1, case.radios + 1)),
             bat=maximum(w, "bat_mA", stress_begin, stress_end) if case.cell else None,
             bq=maximum(w, "bq_mA", stress_begin, stress_end),
             after=minimum(w, "main", 43, END),
@@ -232,10 +246,10 @@ def summaries(waves):
     return table
 
 
-def plot(waves, dest):
+def plot(waves, dest, radios=4):
     fig, axes = plt.subplots(3, 2, figsize=(13.2, 10.5), layout="constrained")
     fig.get_layout_engine().set(rect=(0, .026, 1, .974))
-    fig.suptitle("AirKVM Pebble A0 · power-path transient envelope", fontsize=18, fontweight="bold")
+    fig.suptitle("Pebble A0 · power-path transient envelope", fontsize=18, fontweight="bold")
     (bare, pack), (cold, radio), (vsys, amps) = axes
     palette = ("#0072B2", "#D55E00", "#009E73", "#CC79A7")
 
@@ -260,14 +274,14 @@ def plot(waves, dest):
         setup(ax, title + " (mode at 13 ms)", "3V3 (V)", ylim=(-.08, 3.55), threshold=3.0)
 
     draw(cold, "battery-only-seq", "main", "Pack · branches off", palette[0])
-    draw(cold, "battery-only-cold", "main", "Pack · four EN high", palette[2], "--")
+    draw(cold, "battery-only-cold", "main", f"Pack · {radios} EN high", palette[2], "--")
     draw(cold, "usb100-bare", "main", "USB100 bare · branches off", "#333", ":")
-    draw(cold, "usb100-bare-cold", "main", "USB100 bare · four EN high", palette[1], "--")
+    draw(cold, "usb100-bare-cold", "main", f"USB100 bare · {radios} EN high", palette[1], "--")
     setup(cold, "Cold attach · stages off vs forced simultaneous", "3V3 (V)", x=(0, 13), ylim=(-.08, 3.55), threshold=3.0, burst=False)
 
-    for i, col in enumerate(palette, start=1):
+    for i, col in enumerate(palette[:radios], start=1):
         draw(radio, "battery-only-seq", f"ch{i}", f"CH{i} seq.", col)
-    draw(radio, "battery-only-warm", "ch4", "CH4 simultaneous", "#333", "--")
+    draw(radio, "battery-only-warm", f"ch{radios}", f"CH{radios} simultaneous", "#333", "--")
     setup(radio, "TPS22918 branch rails · battery only", "CHn_3V3 (V)", x=(14, 28), ylim=(-.08, 3.55), burst=False)
 
     for case, name, col in zip(("usb100-bare", "usb500-bare", "weak-usb500-pack", "battery-low"),
@@ -338,12 +352,12 @@ Baseline = 3V3 at 27.99 ms. Droop = baseline minus minimum during 28.00–34.00 
             timing = "Not recovered" if recover is None else f"{recover:.3f}"
             cells = f"{before:.3f} | {droop:.2f} | {peak:.2f} | {timing}"
         txt += f"| `{case.name}` | {cells} |\n"
-    txt += """
-**Timestep check (ngspice-45):** Halving the maximum step from 2 to 1 µs preserved the 3.0 V and 2.3 V floor classifications in all 20 cases. Maximum 3V3-min difference in the RF window was 0.13 mV in the 14 cases above the ESP floor and 10.50 mV in the failing cases. The USB100 cold boot minimum changed from 1.458 to 1.456 V; staged boot stayed at 3.292 V. This agreement is useful for the voltage-floor conclusions, not a tolerance for real hardware: simulated overshoot, recovery and UVLO cycling depend on the assumed averaged loop, loads, and parasitics, especially after rail loss.
+    txt += f"""
+**Timestep convergence:** This invocation does not automatically assert an old run’s convergence result. Use `--step-us 1` and compare the generated `power-metrics.json` with the default 2 µs run. In particular, compare operating-floor classifications as well as extrema; solver convergence does not validate the physical model.
 
 ## Board and assumptions
 
-- **Board source.** The [KiCad XML](../pcb/exports/AirKVM-Pebble.xml), [PCB](../pcb/AirKVM-Pebble.kicad_pcb) and [electrical review](../pcb/ELECTRICAL.md) establish J1 → F1/D1 and J4 → F2/D2 → `CHARGER_IN` (C5, U3 IN); U3 OUT → `VSYS` (C7/C10/C11, U4 VIN/EN/PS/SYNC); U4 with L1 1.5 µH and R20/R21 312 kΩ/100 kΩ → `3V3`; four TPS22918 branches feed CH582F and their UART buffers. J2 BAT has C6; standby still permits a battery system path. Board 3V3 has 90.1 µF nominal (C3/C4/C12–C15 plus four Cx09); modeled 57.7 µF effective. `VSYS` 30 → 19 µF, C5 1 → 0.75 µF, C6 10 → 7 µF; each CH rail directly sees Cx01/Cx11/Cx12 (1.2 → 0.85 µF). Derating, aggregate ESR (8/15 mΩ) and path allowance (15 mΩ per switch) are assumptions, not extracted layout/parasitics or measured capacitance curves.
+- **Board source.** The [KiCad XML](../pcb/exports/Pebble.xml), [PCB](../pcb/Pebble.kicad_pcb) and [electrical review](../pcb/ELECTRICAL.md) establish J1 → F1/D1 and J4 → F2/D2 → `CHARGER_IN` (C5, U3 IN); U3 OUT → `VSYS` (C7/C10/C11, U4 VIN/EN/PS/SYNC); U4 with L1 1.5 µH and R20/R21 312 kΩ/100 kΩ → `3V3`; four TPS22918 branches feed CH582F and their UART buffers. J2 BAT has C6; standby still permits a battery system path. Board 3V3 has 90.1 µF nominal (C3/C4/C12–C15 plus four Cx09); modeled 57.7 µF effective. `VSYS` 30 → 19 µF, C5 1 → 0.75 µF, C6 10 → 7 µF; each CH rail directly sees Cx01/Cx11/Cx12 (1.2 → 0.85 µF). Derating, aggregate ESR (8/15 mΩ) and path allowance (15 mΩ per switch) are assumptions, not extracted layout/parasitics or measured capacitance curves.
 - **Inputs.** Nominal USB source 5.00 V + 0.18 Ω cable/source; weak USB 4.75 V + 0.65 Ω; nominal dock 5.10 V + 0.08 Ω contacts/source. Each includes a fixed 0.17 Ω PTC and [SS14FL Schottky](https://www.onsemi.com/pdf/datasheet/ss14fl-d.pdf) approximated by an illustrative diode equation (roughly 0.34 V at 0.10 A and 0.44 V at 0.50 A at room temperature, not a guaranteed Vf); no cable inductance, fuse tripping or detailed host-source current limiting. Inputs rise/fall over 100 µs; absent branches are 1 GΩ, and the handoff models a voltage fade on J1, not pin contact bounce or a live USB reconnect. Do not infer compliant inrush, suspend, hot plug, dock backfeed, or per-source authorization.
 - **U3 and modes.** [BQ24074](https://www.ti.com/lit/ds/symlink/bq24074.pdf) §7 and §8.5 give EN1/EN2 `00`/`10`/`01`/`11` = USB100 (95 mA typ; 90–100 mA), USB500 (475 mA typ; 450–500 mA), ILIM (R13 = 2.7 kΩ, 596 mA typ), standby. USB modes alone get VIN-DPM (typ 4.50 V; tolerance 4.35–4.63 V; one 4.63 V case); a finite slope approximates the static reduction. U3 OUT target 4.40 V with 0.30 Ω IN→OUT dropout surrogate; charging uses OUT headroom above 4.30 V, R14 = 4.42 kΩ (201 mA typ fast-charge ceiling) and simplified CV taper. A 50 mΩ BAT-FET path with a 40 mV supplement-entry offset while external input is available models battery support; hysteresis, short-circuit recovery, source-valid timers, precharge, pack protection, thermal foldback and the NTC are not modeled. The 3.70 V pack proxy is a 0.15 Ω Thévenin source; the full endpoint uses 4.20 V/0.15 Ω; the low endpoint uses 3.00 V/0.45 Ω and lower 82% U4 efficiency concurrently. A protected physical pack may cut out under the imposed load before the simulated minimum.
 - **U4.** [TPS63070](https://www.ti.com/lit/ds/symlink/tps63070.pdf) §6.5 and §8.4: VIN rising/falling UVLO ~2.70/1.85 V, nominal 3.296 V output, larger operating currents than this load under suitable conditions. The proxy uses an assumed 6 ms reference ramp, 20 µs controller lag, 40 mΩ effective DC regulation slope, 88% efficiency (82% for the low pack) and a 1 A soft-start/2 A running input-equivalent ceiling. It does not model the switching inductor, PFM/PWM transitions, loop stability, actual soft-start/limit timing, ripple, switching noise, CLK/EMI, or reset/restart behavior. UVLO cycles/durations and shallow droop values are particularly model-dependent.
@@ -364,13 +378,20 @@ Run from repo root. Requires Python 3.10+, NumPy, Matplotlib and ngspice on PATH
 
 
 def main():
+    global CASES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=HERE, help="report and plot output directory")
     parser.add_argument("--raw-dir", type=Path, help="retain all generated decks, ngspice logs and data here")
     parser.add_argument("--step-us", type=float, default=2.0, help="max transient timestep in µs (default 2)")
+    parser.add_argument("--radios", type=int, choices=range(1, 5), default=4, help="physically populated radio channels")
+    parser.add_argument("--capacitance-scale", type=float, default=1.0, help="additional effective-capacitance stress factor [0.5,1]")
     args = parser.parse_args()
+    CASES = tuple(replace(case, radios=args.radios, capacitance_scale=args.capacitance_scale) for case in CASES)
+    if not np.isfinite(args.capacitance_scale) or not 0.5 <= args.capacitance_scale <= 1:
+        parser.error("--capacitance-scale must be in [0.5,1]")
     if not np.isfinite(args.step_us) or not 0 < args.step_us <= 10:
         parser.error("--step-us must be in (0, 10]")
+    check_model_inputs()
     info = subprocess.check_output(["ngspice", "--version"], text=True)
     version = re.search(r"ngspice-\S+", info)
     if not version:
@@ -382,8 +403,11 @@ def main():
         with tempfile.TemporaryDirectory(prefix="pebble-power-") as temp:
             waves = {case.name: run(case, Path(temp), args.step_us) for case in CASES}
     args.out.mkdir(parents=True, exist_ok=True)
-    plot(waves, args.out / "power-rail-transient.png")
-    (args.out / "power-results.md").write_text(make_report(waves, version[0], args.step_us), encoding="utf-8")
+    plot(waves, args.out / "power-rail-transient.png", args.radios)
+    (args.out / "power-metrics.json").write_text(json.dumps({"ngspice": version[0], "radios": args.radios, "capacitance_scale": args.capacitance_scale, "step_us": args.step_us, "cases": summaries(waves)}, indent=2, allow_nan=False) + "\n")
+    report = make_report(waves, version[0], args.step_us)
+    report = f"**Run configuration: {args.radios} fitted radios, effective-capacitance multiplier {args.capacitance_scale:g}.** Absent radio waveforms are zero placeholders; shared component-description values below refer to the full four-radio base design.\n\n" + report
+    (args.out / "power-results.md").write_text(report, encoding="utf-8")
     print(f"{version[0]}: {len(waves)} complete transients; wrote power-rail-transient.png and power-results.md in {args.out}")
 
 

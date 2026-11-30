@@ -23,8 +23,8 @@ wiring = load_module("verify_wiring")
 
 def reports():
     return (
-        {"source": "AirKVM-Pebble.kicad_sch", "sheets": [{"violations": []}, {"violations": []}]},
-        {"source": "AirKVM-Pebble.kicad_pcb", "violations": [], "unconnected_items": [], "schematic_parity": []},
+        {"source": "Pebble.kicad_sch", "sheets": [{"violations": []}, {"violations": []}]},
+        {"source": "Pebble.kicad_pcb", "violations": [], "unconnected_items": [], "schematic_parity": []},
         {"board": {"design_settings": {"drc_exclusions": []}}},
     )
 
@@ -71,11 +71,11 @@ def test_position_file_keeps_board_origin_units_and_signed_coordinates(tmp_path)
 
 
 def test_current_pebble_radio_and_expansion_pin_contract():
-    wiring.check(SCRIPTS.parent / "exports/AirKVM-Pebble.xml")
+    wiring.check(SCRIPTS.parent / "exports/Pebble.xml")
 
 
 def test_a_switched_rail_short_is_rejected(tmp_path):
-    doc = wiring.ET.parse(SCRIPTS.parent / "exports/AirKVM-Pebble.xml")
+    doc = wiring.ET.parse(SCRIPTS.parent / "exports/Pebble.xml")
     nets = doc.find("nets")
     rail_one, rail_two = (
         next(net for net in nets if net.find(f"node[@ref='{ref}'][@pin='5']") is not None)
