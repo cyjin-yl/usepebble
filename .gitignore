@@ -1,0 +1,41 @@
+# Workstations and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Python and browsers
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+node_modules/
+
+# Captured displays may contain sensitive information
+captures/
+
+# Build outputs and CAD workstation state
+output/
+build/
+*.o
+*.elf
+*.hex
+*.map
+*.kicad_prl
+*.lck
+*-backups/
+
+# Vite distributions and Python package metadata
+apps/web/dist/
+*.egg-info/

@@ -1,0 +1,41 @@
+CC ?= cc
+AR ?= ar
+CFLAGS ?= -Os -g
+BUILD_DIR ?= build
+WARNINGS = -std=c11 -Wall -Wextra -Wpedantic -Werror
+CORE = $(BUILD_DIR)/airkvm.o $(BUILD_DIR)/hid.o
+BOOT = $(BUILD_DIR)/bootloader.o
+
+.PHONY: all test test-faults clean
+all: $(BUILD_DIR)/libairkvm.a $(BUILD_DIR)/libairkvm-boot.a
+
+$(BUILD_DIR):
+	mkdir -p $@
+
+$(BUILD_DIR)/%.o: src/%.c include/airkvm.h | $(BUILD_DIR)
+	$(CC) -Iinclude $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
+
+$(BUILD_DIR)/libairkvm.a: $(CORE)
+	$(AR) rcs $@ $^
+
+$(BUILD_DIR)/test_core: tests/test_core.c $(BUILD_DIR)/libairkvm.a
+	$(CC) -Iinclude $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(BOOT): src/bootloader.c include/bootloader.h Makefile | $(BUILD_DIR)
+	$(CC) -Iinclude $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -ffreestanding -c $< -o $@
+
+$(BUILD_DIR)/libairkvm-boot.a: $(BOOT)
+	$(AR) rcs $@ $^
+
+$(BUILD_DIR)/test_bootloader: tests/test_bootloader.c include/bootloader.h $(BUILD_DIR)/libairkvm-boot.a
+	$(CC) -Iinclude $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(LDFLAGS) -o $@ $< $(BUILD_DIR)/libairkvm-boot.a $(LDLIBS)
+
+test: $(BUILD_DIR)/test_core $(BUILD_DIR)/test_bootloader
+	$(abspath $(BUILD_DIR)/test_core)
+	$(abspath $(BUILD_DIR)/test_bootloader)
+
+test-faults: $(BUILD_DIR)/test_bootloader
+	$(abspath $(BUILD_DIR)/test_bootloader) --faults-only
+
+clean:
+	rm -rf -- $(BUILD_DIR)

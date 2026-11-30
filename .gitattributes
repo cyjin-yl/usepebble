@@ -1,0 +1,7 @@
+*.csv text eol=lf
+*.sh text eol=lf
+*.png binary
+*.pdf binary
+# Preserve verbatim KiCad export formatting without masking source-code whitespace.
+hardware/pcb/**/*.svg whitespace=-blank-at-eol
+hardware/pcb/*.kicad_sch whitespace=-blank-at-eol

@@ -1,0 +1,236 @@
+KiCad 9.0.6; run mode: --manufacturing
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli sch erc --severity-all --exit-code-violations --format json -o exports/.pebble-export.QsRjTE/ERC.json AirKVM-Pebble.kicad_sch
+Found 0 violations
+Saved ERC Report to exports/.pebble-export.QsRjTE/ERC.json
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb drc --all-track-errors --schematic-parity --severity-all --exit-code-violations --format json -o exports/.pebble-export.QsRjTE/DRC.json AirKVM-Pebble.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to exports/.pebble-export.QsRjTE/DRC.json
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli sch erc --severity-all --exit-code-violations -o exports/.pebble-export.QsRjTE/ERC.rpt AirKVM-Pebble.kicad_sch
+Found 0 violations
+Saved ERC Report to exports/.pebble-export.QsRjTE/ERC.rpt
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb drc --all-track-errors --schematic-parity --severity-all --exit-code-violations -o exports/.pebble-export.QsRjTE/DRC.rpt AirKVM-Pebble.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to exports/.pebble-export.QsRjTE/DRC.rpt
+exit=0
++ python3 scripts/verify_reports.py exports/.pebble-export.QsRjTE/ERC.json exports/.pebble-export.QsRjTE/DRC.json AirKVM-Pebble.kicad_pro
+ERC violations: 0
+DRC violations: 0
+unconnected items: 0
+schematic parity issues: 0
+project exclusion lists with entries: 0
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli sch export netlist --format kicadxml -o exports/.pebble-export.QsRjTE/AirKVM-Pebble.xml AirKVM-Pebble.kicad_sch
+exit=0
++ python3 scripts/verify_wiring.py exports/.pebble-export.QsRjTE/AirKVM-Pebble.xml
+Wiring check: four independent radio rails, enables and UARTs; USB/charge isolation; OLED and dock mappings pass
+exit=0
+ERC exit=0; DRC exit=0; wiring exit=0; combined gate exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli sch export pdf -o exports/.pebble-export.QsRjTE/Schematic.pdf AirKVM-Pebble.kicad_sch
+Plotted to 'exports/.pebble-export.QsRjTE/Schematic.pdf'.
+Done.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli sch export svg -o exports/.pebble-export.QsRjTE/schematic-svg/ AirKVM-Pebble.kicad_sch
+Plotted to '/work/airkvm/hardware/pebble/exports/.pebble-export.QsRjTE/schematic-svg/AirKVM-Pebble.svg'.
+Plotted to '/work/airkvm/hardware/pebble/exports/.pebble-export.QsRjTE/schematic-svg/AirKVM-Pebble-Channel 1.svg'.
+Plotted to '/work/airkvm/hardware/pebble/exports/.pebble-export.QsRjTE/schematic-svg/AirKVM-Pebble-Channel 2.svg'.
+Plotted to '/work/airkvm/hardware/pebble/exports/.pebble-export.QsRjTE/schematic-svg/AirKVM-Pebble-Channel 3.svg'.
+Plotted to '/work/airkvm/hardware/pebble/exports/.pebble-export.QsRjTE/schematic-svg/AirKVM-Pebble-Channel 4.svg'.
+Done.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb export svg --mode-single --page-size-mode 2 --exclude-drawing-sheet --layers F.Cu,F.Silkscreen,Edge.Cuts -o exports/.pebble-export.QsRjTE/PCB-top.svg AirKVM-Pebble.kicad_pcb
+Plotted to 'exports/.pebble-export.QsRjTE/PCB-top.svg'.
+Done.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb export svg --mode-single --page-size-mode 2 --exclude-drawing-sheet --mirror --layers B.Cu,B.Silkscreen,Edge.Cuts -o exports/.pebble-export.QsRjTE/PCB-bottom.svg AirKVM-Pebble.kicad_pcb
+Plotted to 'exports/.pebble-export.QsRjTE/PCB-bottom.svg'.
+Done.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb render --width 1400 --height 1000 --rotate 325,0,20 --zoom 0.96 --background opaque -o exports/.pebble-export.QsRjTE/PCB-3D.png AirKVM-Pebble.kicad_pcb
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+Reload time 0.371 s
+Rendering: 42 %
+Rendering: 100 %
+Rendering time 0.742 s
+Successfully created 3D render image
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb render --width 1400 --height 1000 --side bottom --rotate 20,0,0 --zoom 0.94 --background opaque -o exports/.pebble-export.QsRjTE/PCB-bottom-3D.png AirKVM-Pebble.kicad_pcb
+Loading…
+Build board outline
+
+Create layers
+Create tracks and vias
+Create zones
+Build Tech layers
+Build Tech layer 11
+Build Tech layer 9
+Build Tech layer 15
+Build Tech layer 13
+Build Tech layer 7
+Build Tech layer 5
+Build Tech layer 3
+Build Tech layer 1
+Build Tech layer 17
+Build Tech layer 19
+Build Tech layer 21
+Build Tech layer 23
+Build Tech layer 39
+Build Tech layer 41
+Build Tech layer 43
+Build Tech layer 45
+Build Tech layer 47
+Build Tech layer 49
+Build Tech layer 51
+Build Tech layer 53
+Build Tech layer 55
+Build Tech layer 57
+Build Tech layer 59
+Build Tech layer 61
+Build Tech layer 63
+Build Tech layer 65
+Build Tech layer 67
+Build Tech layer 69
+Build Tech layer 71
+Build Tech layer 73
+Build Tech layer 75
+Build Tech layer 77
+Build Tech layer 79
+Build Tech layer 81
+Build Tech layer 83
+Build Tech layer 85
+Build Tech layer 87
+Build Tech layer 89
+Build Tech layer 91
+Build Tech layer 93
+Build Tech layer 95
+Build Tech layer 97
+Build Tech layer 99
+Build Tech layer 101
+Build Tech layer 103
+Build Tech layer 105
+Build Tech layer 107
+Build Tech layer 109
+Build Tech layer 111
+Build Tech layer 113
+Build Tech layer 115
+Build Tech layer 117
+Build Tech layer 119
+Build Tech layer 121
+Build Tech layer 123
+Build Tech layer 125
+Build Tech layer 127
+Simplifying copper layer polygons
+Calculating plated copper
+Simplify holes contours
+Build BVH for holes and vias
+Load Raytracing: board
+Load Raytracing: layers
+Loading 3D models...
+Reload time 0.368 s
+Rendering: 40 %
+Rendering: 100 %
+Rendering time 0.733 s
+Successfully created 3D render image
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb export gerbers --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts --use-drill-file-origin -o exports/.pebble-export.QsRjTE/gerbers/ AirKVM-Pebble.kicad_pcb
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-F_Cu.gtl'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-In1_Cu.g1'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-In2_Cu.g2'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-B_Cu.gbl'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-F_Paste.gtp'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-B_Paste.gbp'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-F_Silkscreen.gto'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-B_Silkscreen.gbo'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-F_Mask.gts'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-B_Mask.gbs'.
+Plotted to 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-Edge_Cuts.gm1'.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb export drill --drill-origin plot --excellon-separate-th --generate-map --map-format pdf -o exports/.pebble-export.QsRjTE/gerbers/ AirKVM-Pebble.kicad_pcb
+Created file 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-PTH.drl'
+Created file 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-NPTH.drl'
+Created file 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-PTH-drl_map.pdf'.
+Created file 'exports/.pebble-export.QsRjTE/gerbers/AirKVM-Pebble-NPTH-drl_map.pdf'.
+Done.
+exit=0
++ /nix/store/3iqindzgyfv67qrcx5zcdc4mh1p45rgr-kicad-small-9.0.6/bin/kicad-cli pcb export pos --exclude-dnp --smd-only --use-drill-file-origin --format csv --units mm --side both -o exports/.pebble-export.QsRjTE/Placement.csv AirKVM-Pebble.kicad_pcb
+Wrote position data to 'exports/.pebble-export.QsRjTE/Placement.csv'.
+exit=0
++ python3 scripts/placement.py exports/.pebble-export.QsRjTE/Placement.csv exports/.pebble-export.QsRjTE/CPL.csv
+CPL: 123 SMD placements; verify orientation at the assembler
+exit=0

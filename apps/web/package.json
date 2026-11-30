@@ -1,0 +1,29 @@
+{
+  "name": "@usepebble/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@proto.ui/adapter-react": "0.3.0-rc.1",
+    "@proto.ui/core": "0.3.0-rc.1",
+    "@proto.ui/prototypes-shadcn": "0.3.0-rc.1",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@proto.ui/cli": "0.3.0-rc.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright": "1.58.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T07:53:34+0000",
+    "kicad_version": "9.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf",
+            "violations": []
+        },
+        {
+            "path": "/Channel 1/",
+            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/cf76340b-624c-51f3-88b6-1789975087e5",
+            "violations": []
+        },
+        {
+            "path": "/Channel 2/",
+            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/49fb1c3e-8fb8-5f0c-9796-d3e965400657",
+            "violations": []
+        },
+        {
+            "path": "/Channel 3/",
+            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/55783ef4-e7ad-54a6-9c80-9ed5b28f0a55",
+            "violations": []
+        },
+        {
+            "path": "/Channel 4/",
+            "uuid_path": "/c51c45e1-7024-5895-9233-2f0bd360cacf/fa40a96f-c54c-5180-a78f-69ec92610566",
+            "violations": []
+        }
+    ],
+    "source": "AirKVM-Pebble.kicad_sch"
+}

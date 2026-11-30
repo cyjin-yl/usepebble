@@ -1,0 +1,68 @@
+* Pebble A0 power-path behavioral subcircuits; run with power.py.
+* Voltages, timing, capacitance derating and models are explained in power-results.md.
+.func clamp(x,lo,hi) {min(max(x,lo),hi)}
+
+* J1/J4 input branches (cable/contact resistance is in the main deck).
+* Illustrative diode curve, not an onsemi model. Fixed room-temperature PPTC.
+.model ss14fl_proxy D(Is=1u N=1.10 Rs=0.14 Cjo=70p)
+.subckt pebble_input connector charger_in
+RF connector anode 0.17
+DOR anode charger_in ss14fl_proxy
+.ends pebble_input
+
+* U3 BQ24074: IN->OUT pass element, OUT->BAT charger and BAT->OUT supplement.
+* Inputs en1/en2 are normalized logic levels, not additional power rails.
+* The pass element and charging/supplement currents are real branch currents.
+.subckt pebble_bq24074 charger_in vsys vbat en1 en2 params: PACK=1 VDPM=4.50
+* Typical IN-detect/UVLO thresholds with narrow smoothing, no hysteresis/deglitch.
+BGD good 0 V={clamp((v(charger_in)-max(3.30,v(vbat)+0.080))/0.030,0,1)}
+* TI typical INPUT limits: USB100=95mA, USB500=475mA, ILIM=1610/2700 A.
+* No VIN-DPM in ILIM mode. In USB modes 40mohm is the assumed DPM loop slope.
+BLIM budget 0 V={v(good)*(v(en2)>0.5 ? (v(en1)>0.5 ? 0 : 1610/2700) : min(v(en1)>0.5 ? 0.475 : 0.095,max((v(charger_in)-VDPM)/0.040,0)))}
+BIQ charger_in 0 I={v(en2)>0.5 && v(en1)>0.5 ? v(good)*42u : min(v(budget),1.10m)}
+BINPUT charger_in vsys I={min(max(v(budget)-1.10m,0),max((min(v(charger_in),4.40)-v(vsys))/0.30,0))}
+* DPPM removes charge demand as VSYS approaches 4.30V. Fast charge and CV taper
+* only: no depleted-cell precharge, timer, termination, NTC or thermal model.
+BCHG vsys vbat I={PACK*min(890/4420,min(max((4.20-v(vbat))/0.08,0),max(v(budget)-1.10m,0)))*clamp((v(vsys)-4.30)/0.060,0,1)}
+* BAT FET proxy: one-way source with 50mohm plus a 40mV supplement entry offset
+* while IN is usable and not in standby. With no usable IN, battery-only path.
+BSUP vbat vsys I={PACK*max((v(vbat)-v(vsys)-0.040*(v(budget)>1.10m))/0.050,0)}
+.ends pebble_bq24074
+
+* U4 TPS63070 envelope, not a switching/vendor model. Feedback nominal
+* 0.8*(1+312k/100k) = 3.296V. VIN current follows delivered output power/eff.
+* Generic lagged transconductance approximates response; not a stability model.
+.subckt pebble_tps63070 vsys main params: EFF=0.88 TSS=6m TLAG=20u
+VONE one 0 1
+SEN one on vsys 0 tps_uvlo
+RON on 0 10k
+.model tps_uvlo SW(Ron=1 Roff=1g Vt=2.275 Vh=0.425)
+CSS ref 0 1u
+BREF 0 ref I={v(on)*min((3.296-v(ref))*0.030,3.296u/TSS)-(1-v(on))*v(ref)*0.020}
+BCMD cmd 0 V={clamp((v(ref)-v(main))/0.040,0,1.5)}
+RCTRL cmd ctl 1k
+CCTRL ctl 0 {TLAG/1k}
+BREG 0 reg I={v(on)*min(v(ctl),(v(ref)<3.10 ? 1 : 2)*EFF*max(v(vsys),0)/max(v(main),1))}
+VREG reg main 0
+BPOWER vsys 0 I={max(v(main),0)*i(VREG)/(EFF*max(v(vsys),1.60))+v(on)*80u}
+RLEAK main 0 200k
+.ends pebble_tps63070
+
+* U101/201/301/401 TPS22918: 3.3V CT=1nF -> 1.68ms (10–90%, TI table 2).
+* Power-gated 2.10ms linear 0–100% reference; power is drawn from main.
+* Ron=52mohm + 15mohm fixture/PCB allowance. QOD strapped to VOUT, 25ohm at 3.3V.
+* Cx01+Cx11+Cx12 = 1.2uF nominal directly on channel rail; use 0.85uF effective.
+.subckt pebble_radio main channel en draw
+BACT on 0 V={v(en)*clamp((v(main)-0.95)/0.10,0,1)}
+CCT slew 0 1u
+BCT 0 slew I={v(on)*min((1-v(slew))*0.10,1u/2.10m)-(1-v(on))*v(slew)*0.020}
+* When fully on, a conducting FET can also return charge from VOUT to VIN.
+BPASS main channel I={v(on)*(max((min(v(main),3.296*v(slew))-v(channel))/0.067,0)+clamp((v(slew)-0.99)/0.009,0,1)*min((v(main)-v(channel))/0.067,0))}
+BQOD channel 0 I={(1-v(en))*v(channel)*clamp((v(main)-0.90)/0.20,0,1)/25}
+RCHLEAK channel 0 100k
+RCH channel chcap 0.025
+CCH chcap 0 0.85u
+* Radio plus buffer + RESET# pull-up lumped together; below normal operation
+* use voltage foldback only for numerical/load-envelope purposes, not a reset model.
+BLOAD channel 0 I={v(draw)*clamp((v(channel)-1.90)/0.80,0,1)}
+.ends pebble_radio

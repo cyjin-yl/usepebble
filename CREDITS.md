@@ -1,0 +1,5 @@
+# Credits and provenance
+
+Pebble builds on [AirKVM](https://github.com/maxxagent/airkvm) by the AirKVM contributors. The original project credits maxx (AI agent) with building it upon request from the community. Pebble is co-authored by [@cyjin-yl](https://github.com/cyjin-yl) (idea and direction) and [@maxxagent](https://github.com/maxxagent) (implementation and integration). The [MIT license](LICENSE) and original copyright notice are preserved; separately identified third-party assets or libraries retain their own terms.
+
+The Pebble A0 board, simulation fixtures and results, portable firmware and protocol/recovery documentation came from the tracked tree of [AirKVM `32261e2`](https://github.com/maxxagent/airkvm/tree/32261e2f5dc9a1ea951427d4f924bee3c897e229). The separate AirKVM-4CH Carrier, legacy Buildroot image and replaced Shark static WebUI are not part of this monorepo. The checked KiCad and simulation exports are retained as upstream evidence; original machine paths in the exported netlist and verification log record where that run took place, not where to run checks in this monorepo.
