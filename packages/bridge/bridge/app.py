@@ -36,19 +36,34 @@ async def stream_png(websocket: WebSocket, frame: Callable[[], bytes]):
     last_frame = None
     try:
         while True:
-            image = await run_in_threadpool(frame)
-            if image != last_frame:
-                await websocket.send_bytes(image)
-                last_frame = image
-            done, _ = await asyncio.wait({receiver}, timeout=0.12)
-            if receiver in done:
+            close_code = None
+            try:
+                image = await run_in_threadpool(frame)
+            except BridgeError as exc:
+                close_code = 1008 if exc.status == 404 else 1013
+            if receiver.done():
                 if receiver.result()["type"] == "websocket.disconnect":
                     return
                 receiver = asyncio.create_task(websocket.receive())
-    except BridgeError as exc:
-        await websocket.close(code=1008 if exc.status == 404 else 1013)
-    except WebSocketDisconnect:
-        pass
+            try:
+                if close_code is not None:
+                    await websocket.close(code=close_code)
+                    return
+                if image != last_frame:
+                    await websocket.send_bytes(image)
+                    last_frame = image
+            except WebSocketDisconnect:
+                return
+            except RuntimeError as exc:
+                # Uvicorn can finish transport teardown before our receiver
+                # task has consumed the disconnect event.
+                if str(exc) not in {
+                    "Unexpected ASGI message 'websocket.send', after sending 'websocket.close' or response already completed.",
+                    "Unexpected ASGI message 'websocket.close', after sending 'websocket.close' or response already completed.",
+                }:
+                    raise
+                return
+            await asyncio.wait({receiver}, timeout=0.12)
     finally:
         receiver.cancel()
         with suppress(asyncio.CancelledError):

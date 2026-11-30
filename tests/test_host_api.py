@@ -1,15 +1,40 @@
 """Web-facing channel discovery and honest local control contracts."""
 
+import asyncio
 from io import BytesIO
 
 import pytest
+from fastapi import WebSocket
 from fastapi.testclient import TestClient
 from PIL import Image
 from starlette.websockets import WebSocketDisconnect
 
 from bridge import hid, targets
-from bridge.app import create_app
+from bridge.app import create_app, stream_png
 from bridge.targets import SerialConfig, TargetService
+
+
+def test_frame_send_racing_with_transport_teardown():
+    async def exercise(message):
+        connected = False
+
+        async def receive():
+            nonlocal connected
+            if not connected:
+                connected = True
+                return {"type": "websocket.connect"}
+            await asyncio.Event().wait()
+
+        async def send(event):
+            if event["type"] == "websocket.send":
+                raise RuntimeError(message)
+
+        websocket = WebSocket({"type": "websocket"}, receive, send)
+        await stream_png(websocket, lambda: b"sample frame")
+
+    asyncio.run(exercise("Unexpected ASGI message 'websocket.send', after sending 'websocket.close' or response already completed."))
+    with pytest.raises(RuntimeError, match="unrelated"):
+        asyncio.run(exercise("unrelated"))
 
 
 @pytest.fixture
