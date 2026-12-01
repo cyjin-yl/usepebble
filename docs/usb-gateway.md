@@ -149,6 +149,21 @@ an electrical or radio measurement. The separate ESP32 firmware CI compiles
 the actual ESP-IDF adapter, bootloader and recovery for both default and
 fixture profiles, pinned to ESP-IDF **v5.4.4**.
 
+The 1 December 2026 local validation used the official v5.4.4 source commit
+`296b6eab9445fd720e71aecab961e2d3fbca9944` and its selected
+`xtensa-esp-elf esp-14.2.0_20260121` compiler. Both complete Xtensa builds linked
+and generated bootloader, partition table and application images:
+
+| Build | Fitted / qualified channels | Startup guard | App bytes | Factory partition free |
+| --- | --- | --- | --- | --- |
+| Safe defaults | 4 / 0 | 0 ms | 815,120 | 46% |
+| CI qualification fixture | 4 / 2 | 1000 ms | 823,856 | 45% |
+
+The bootloader occupied 21,824 bytes. The software suite passed **121 tests**,
+including the 19 gateway cases, and both portable C firmware suites passed.
+These build results do not qualify the fixture's supply or startup interval,
+and no device was flashed as part of this validation.
+
 ESP-IDF references: [v5.4 UART driver](https://docs.espressif.com/projects/esp-idf/en/release-v5.4/esp32s3/api-reference/peripherals/uart.html),
 [GPIO configuration](https://docs.espressif.com/projects/esp-idf/en/release-v5.4/esp32s3/api-reference/peripherals/gpio.html),
 and [the pinned source](https://github.com/espressif/esp-idf/tree/v5.4.4).

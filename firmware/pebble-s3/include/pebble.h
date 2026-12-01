@@ -28,7 +28,9 @@ struct pb_hal {
     /* Idempotently deassert only this load enable after drain and park. Make
      * channel_ready false before returning success; no rail voltage implied. */
     bool (*disable_power)(void *context, uint8_t channel);
-    /* Verified rail/buffer power-good and MCU startup guard satisfied. */
+    /* Board readiness policy satisfied: wired rail/buffer PG when available,
+     * otherwise an explicitly qualified startup/operating profile. A0 has no
+     * per-rail PG; its elapsed guard must not be reported as voltage telemetry. */
     bool (*channel_ready)(void *context, uint8_t channel);
     /* Select exactly one ready branch, starting from UART idle. */
     bool (*route_tx)(void *context, uint8_t channel);

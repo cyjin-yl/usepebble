@@ -37,15 +37,15 @@ The device library defaults to **256 remembered devices**, independently of the 
 | `PEBBLE_PAIRED_LIMIT=256` | Host registry capacity. A remembered record does not prove a radio has stored its BLE keys. |
 | `PEBBLE_REGISTRY_FILE=/path/devices.json` | Override the default durable state location; preferences and companion enrollment survive host restarts. Use `:memory:` for a disposable session. |
 
-The default state lives under the user's platform state directory, with separate mock and serial registries. The WebUI provides search, pagination, remembered-device management, pinning, per-device roaming eligibility and a live connection budget. Automatic roaming visits waiting eligible devices on idle channels, honoring idle and minimum-dwell intervals. It protects the selected input target and pinned connections, and shares the input command lock so a handoff cannot split a HID report sequence. All of this is executable in bridge mock mode. The serial A0 path reports the missing acknowledged link gateway explicitly; it cannot claim a successful BLE reconnect from a UART write.
+The default state lives under the user's platform state directory, with separate mock and serial registries. The WebUI provides search, pagination, remembered-device management, pinning, per-device roaming eligibility and a live connection budget. Automatic roaming visits waiting eligible devices on idle channels, honoring idle and minimum-dwell intervals. It protects the selected input target and pinned connections, and shares the input command lock so a handoff cannot split a HID report sequence. All of this is executable in bridge mock mode. The [A0 USB gateway](docs/usb-gateway.md) acknowledges local power switching and completed UART forwarding. Its TX-only radio wiring provides no BLE return channel, so real reconnect/roaming remains unavailable and Bluetooth delivery stays unverified.
 
-The [lightweight companion](docs/companion.md) is a Python resident client with no mandatory third-party dependencies. It polls its authenticated device mailbox and starts a locally configured screen sender only on demand. The optional WebRTC sender delivers frames into the existing receiver. Linux, macOS and Windows startup templates are included. Native mobile screen capture and operating-system permission dialogs remain platform-specific; the guide states what is implemented and what has been tested.
+The [lightweight companion](docs/companion.md) is a Python resident client with no mandatory third-party dependencies. It polls its authenticated device mailbox and starts a locally configured screen sender only on demand. Optional WebRTC and Wayland portal/PipeWire senders deliver frames into the existing receiver. The Wayland sender uses the desktop's source selection and consent, and can retain a compositor-approved restore token. Linux, macOS and Windows startup templates are included. Native mobile screen capture and operating-system permission dialogs remain platform-specific; the guide states what is implemented and what has been tested.
 
 See [the device and companion API](packages/bridge/API.md) and [firmware](firmware/ch58x-hid/) for the distinction between host records, radio bonds, connected peers and the focused input target.
 
 ## Architecture
 
-The host receives PNG frames from simulated displays or an external receiver. HID input travels separately: the bridge can use a configured legacy direct UART, but the A0 board does not yet ship an ESP-to-host input gateway. See [architecture and integration boundaries](docs/architecture.md) for the mock, serial, and A0 paths.
+The host receives PNG frames from simulated displays or an external receiver. HID input travels separately through an explicitly configured direct CH UART or the A0 ESP32-S3 USB gateway. The gateway serializes radio selection, UART drain and TX parking, and reports local state with request-matched acknowledgements. Default firmware keeps radio power disabled until a board/supply operating profile is qualified. See [architecture and integration boundaries](docs/architecture.md) for the mock, direct serial and A0 paths.
 
 ## Source layout
 
@@ -57,7 +57,7 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | [`hardware/pcb/`](hardware/pcb/) | Pebble A0 KiCad 9.0.x PCB, schematic, libraries, verification scripts and exports |
 | [`hardware/sim/`](hardware/sim/) | ngspice power/interface models and host firmware fault fixtures |
 | [`hardware/enclosure/`](hardware/enclosure/README.md) | Double-curved A0 shell and magnetic dock in CadQuery (STEP/STL), plus an OpenSCAD service fit tray and PCB fit checks |
-| [`firmware/pebble-s3/`](firmware/pebble-s3/) | Portable forwarding core, ESP-IDF factory recovery reference and host tests |
+| [`firmware/pebble-s3/`](firmware/pebble-s3/) | Forwarding core, ESP-IDF GPIO/UART adapter, USB gateway, factory recovery and native/host builds |
 | [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID and resident loader cores and host tests, not a flashable radio app |
 | [`docs/`](docs/) | [HID UART protocol](docs/hid-protocol.md) and [flashing/recovery guide](docs/firmware-flashing-anti-brick.md) |
 
@@ -79,7 +79,7 @@ sh hardware/sim/run-ch-packer.sh
 python scripts/check_branding.py
 ```
 
-The [software CI](.github/workflows/verify.yml) runs the host and firmware tests, fault campaigns, branding check and browser smoke tests. The [hardware CI](.github/workflows/hardware.yml) reruns native KiCad ERC/DRC and schematic parity, PCB and enclosure contracts, OpenSCAD rendering and circuit models. Native CAD success is not a fabrication release: the [PCB verification and export guide](hardware/pcb/#verification-and-exports) explains the separate manufacturing gate and review-only outputs.
+The [software CI](.github/workflows/verify.yml) runs the host and firmware tests, fault campaigns, private D-Bus portal checks, branding check and browser smoke tests. The [ESP firmware CI](.github/workflows/firmware.yml) compiles and exports real Xtensa bootloader/application images for safe-default and qualification-fixture profiles using ESP-IDF v5.4.4. The [hardware CI](.github/workflows/hardware.yml) reruns native KiCad ERC/DRC and schematic parity, PCB and enclosure contracts, OpenSCAD rendering and circuit models. Native CAD success is not a fabrication release: the [PCB verification and export guide](hardware/pcb/#verification-and-exports) explains the separate manufacturing gate and review-only outputs.
 
 See the [simulation guide](hardware/sim/) for the ngspice and fault campaigns and their limits. Run `make -C hardware/enclosure test` with the [CadQuery dependencies](hardware/enclosure/) to verify shell and dock fit and the checked-in STEP/STL exports. See the same guide for the independent OpenSCAD tray. For the WebUI build and smoke commands, see the [browser verification guide](apps/web/README.md#browser-verification).
 

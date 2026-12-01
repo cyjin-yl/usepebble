@@ -58,6 +58,7 @@ class PortalSession:
         self.fd = None
         self.owner = None
         self.closed_match = None
+        self.closing = False
 
     async def call(self, interface, member, signature="", body=None, *, path=DESKTOP,
                    destination=PORTAL):
@@ -85,7 +86,7 @@ class PortalSession:
         answer = asyncio.get_running_loop().create_future()
 
         def response(message):
-            if (message.message_type == MessageType.SIGNAL and message.sender == self.owner
+            if (not self.closing and message.message_type == MessageType.SIGNAL and message.sender == self.owner
                     and message.path == path and message.interface == REQUEST
                     and message.member == "Response" and not answer.done()):
                 if len(message.body) == 2 and isinstance(message.body[1], dict):
@@ -138,7 +139,7 @@ class PortalSession:
             raise RuntimeError("desktop returned an unexpected capture session")
 
         def closed(message):
-            if (message.message_type == MessageType.SIGNAL and message.sender == self.owner
+            if (not self.closing and message.message_type == MessageType.SIGNAL and message.sender == self.owner
                     and message.path == self.handle and message.interface == SESSION
                     and message.member == "Closed"):
                 self.stopped.set()
@@ -193,6 +194,7 @@ class PortalSession:
         return node, serial
 
     async def close(self):
+        self.closing = True
         if self.bus is not None:
             if self.handle is not None:
                 with suppress(Exception):
@@ -225,7 +227,6 @@ def pipeline(fd, node, serial, width, height, fps):
 
 async def open_track(fd, node, serial, width, height, fps):
     import av
-    import numpy as np
     from aiortc import VideoStreamTrack
     from aiortc.mediastreams import MediaStreamError
 
@@ -248,7 +249,19 @@ async def open_track(fd, node, serial, width, height, fps):
             except (asyncio.IncompleteReadError, TimeoutError) as exc:
                 self.stop()
                 raise MediaStreamError from exc
-            frame = av.VideoFrame.from_ndarray(np.frombuffer(data, dtype=np.uint8).reshape(height, width, 4), format="rgba")
+            frame = av.VideoFrame(width, height, format="rgba")
+            plane = frame.planes[0]
+            row_size = width * 4
+            if plane.line_size == row_size and plane.buffer_size == len(data):
+                plane.update(data)
+            else:
+                # FFmpeg may align rows more widely than GStreamer's RGBA
+                # wire buffer. Preserve each row rather than shifting pixels.
+                padded = bytearray(plane.buffer_size)
+                source = memoryview(data)
+                for row in range(height):
+                    padded[row * plane.line_size:row * plane.line_size + row_size] = source[row * row_size:(row + 1) * row_size]
+                plane.update(padded)
             frame.pts, frame.time_base = self.pts, Fraction(1, fps)
             self.pts += 1
             return frame
@@ -262,11 +275,14 @@ async def open_track(fd, node, serial, width, height, fps):
         async def close(self):
             self.stop()
             try:
-                await asyncio.wait_for(process.wait(), 2)
+                # Drain buffered pixels as well as reaping the child. Waiting
+                # without reading a full stdout pipe can leave pipe transports
+                # paused even after the child has received SIGTERM.
+                await asyncio.wait_for(process.communicate(), 2)
             except TimeoutError:
                 with suppress(ProcessLookupError):
                     process.kill()
-                await process.wait()
+                await process.communicate()
 
     return PipeWireTrack()
 
@@ -275,15 +291,46 @@ async def run_capture(url, *, token="", width=1280, height=720, fps=10, duration
                       restore_file=None, stopped=None):
     stopped = stopped or asyncio.Event()
     portal = PortalSession(stopped, restore_file=restore_file)
-    track = None
+    forwarding = False
+    finishing = False
+
+    async def capture():
+        nonlocal forwarding, finishing
+        track = None
+        try:
+            node, serial = await portal.start()
+            if stopped.is_set():
+                return
+            track = await open_track(portal.fd, node, serial, width, height, fps)
+            forwarding = True
+            await send_track(url, track, token=token, duration=duration, stopped=stopped)
+        finally:
+            finishing = True
+            try:
+                if track is not None:
+                    await track.close()
+            finally:
+                await portal.close()
+
+    if stopped.is_set():
+        return
+    task = asyncio.create_task(capture())
+    stopper = asyncio.create_task(stopped.wait())
     try:
-        node, serial = await portal.start()
-        track = await open_track(portal.fd, node, serial, width, height, fps)
-        await send_track(url, track, token=token, duration=duration, stopped=stopped)
+        await asyncio.wait((task, stopper), return_when=asyncio.FIRST_COMPLETED)
+        if task.done():
+            await task  # Preserve media/portal errors as a nonzero CLI exit.
+        else:
+            # Portal setup has no external-stop waiter; the media sender does.
+            # Let a sender already draining or closing finish its cleanup.
+            if not forwarding and not finishing:
+                task.cancel()  # Includes consent UI in CreateSession/Start.
+            with suppress(asyncio.CancelledError):
+                await task
     finally:
-        if track is not None:
-            await track.close()
-        await portal.close()
+        task.cancel()
+        stopper.cancel()
+        await asyncio.gather(task, stopper, return_exceptions=True)
 
 
 def main():
@@ -312,19 +359,9 @@ def main():
         loop = asyncio.get_running_loop()
         for sig in (signal.SIGINT, signal.SIGTERM):
             loop.add_signal_handler(sig, stopped.set)
-        task = asyncio.create_task(run_capture(url, token=token, width=args.width,
+        await run_capture(url, token=token, width=args.width,
             height=args.height, fps=args.fps, duration=args.duration,
-            restore_file=args.restore_token_file, stopped=stopped))
-        stopper = asyncio.create_task(stopped.wait())
-        try:
-            await asyncio.wait((task, stopper), return_when=asyncio.FIRST_COMPLETED)
-            if not task.done():
-                task.cancel()
-            with suppress(asyncio.CancelledError):
-                await task
-        finally:
-            stopper.cancel()
-            await asyncio.gather(stopper, return_exceptions=True)
+            restore_file=args.restore_token_file, stopped=stopped)
 
     try:
         asyncio.run(run())

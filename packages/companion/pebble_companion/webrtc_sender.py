@@ -20,27 +20,29 @@ async def send_track(offer_url: str, track, *, token: str = "", duration: float 
 
     stopped = stopped or asyncio.Event()
     peer = RTCPeerConnection(RTCConfiguration(iceServers=[]))
-    deadline = None
+    closing = False
     failure = None
     connected = asyncio.Event()
+    failed = asyncio.Event()
+    tasks = []
 
     @track.on("ended")
     def capture_ended():
         nonlocal failure
-        failure = "Capture stream ended"
-        stopped.set()
+        if not closing:
+            failure = "Capture stream ended"
+            failed.set()
 
     @peer.on("connectionstatechange")
     async def connection_state():
         nonlocal failure
         if peer.connectionState == "connected":
             connected.set()
-        elif peer.connectionState in {"failed", "closed"}:
-            if peer.connectionState == "failed":
-                failure = "WebRTC transport failed"
-            stopped.set()
+        elif peer.connectionState in {"failed", "closed"} and not closing:
+            failure = f"WebRTC transport {peer.connectionState}"
+            failed.set()
 
-    try:
+    async def transmit():
         peer.addTrack(track)
         async with asyncio.timeout(20):
             await peer.setLocalDescription(await peer.createOffer())
@@ -60,19 +62,30 @@ async def send_track(offer_url: str, track, *, token: str = "", duration: float 
         async with asyncio.timeout(20):
             await connected.wait()
         LOG.info("WebRTC connected; sender active")
-        deadline = asyncio.create_task(asyncio.sleep(duration))
+        await asyncio.sleep(duration)
+
+    try:
+        if stopped.is_set():
+            return
+        if track.readyState != "live":
+            raise RuntimeError("Capture stream already ended")
+        operation = asyncio.create_task(transmit())
         stop_waiter = asyncio.create_task(stopped.wait())
-        try:
-            await asyncio.wait({deadline, stop_waiter}, return_when=asyncio.FIRST_COMPLETED)
-        finally:
-            stop_waiter.cancel()
-            await asyncio.gather(stop_waiter, return_exceptions=True)
-        if failure:
+        failure_waiter = asyncio.create_task(failed.wait())
+        tasks = [operation, stop_waiter, failure_waiter]
+        await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        # External stop is a normal exit, including while HTTP/SDP/ICE is
+        # pending. Internal media failures never mutate that external event.
+        if stopped.is_set():
+            return
+        if failed.is_set():
             raise RuntimeError(failure)
+        await operation
     finally:
-        if deadline is not None:
-            deadline.cancel()
-            await asyncio.gather(deadline, return_exceptions=True)
+        closing = True
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
         track.stop()
         await peer.close()
 

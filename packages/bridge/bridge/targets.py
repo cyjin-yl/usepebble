@@ -540,10 +540,11 @@ class TargetService:
             self._check_operator(operator)
             self.check_channel_target(number, expected_target_id)
             device_id = self.channel_target(number)
-            result = self._apply(self._target(device_id), action)
+            target = self._target(device_id)
+            result = self._apply(target, action)
             self.devices.touch(device_id)
+            effect = "simulated" if self.mode == "mock" else "uart_drained" if isinstance(target.channel, GatewayChannel) else "uart_submitted"
         result.pop("target_id")
-        effect = "simulated" if self.mode == "mock" else "uart_drained" if isinstance(self._target(device_id).channel, GatewayChannel) else "uart_submitted"
         return result | {"channel_id": number, "effect": effect}
 
     def frame(self, target_id: str) -> bytes:
