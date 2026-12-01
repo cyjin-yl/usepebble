@@ -12,17 +12,17 @@ all: $(BUILD_DIR)/libpebble.a
 $(BUILD_DIR):
 	mkdir -p $@
 
-$(BUILD_DIR)/pebble.o: $(HID_DIR)/include/airkvm.h
+$(BUILD_DIR)/pebble.o: $(HID_DIR)/include/pebble_hid.h
 $(BUILD_DIR)/%.o: src/%.c include/pebble.h | $(BUILD_DIR)
 	$(CC) $(INCLUDES) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
 
-$(BUILD_DIR)/airkvm.o: $(HID_DIR)/src/airkvm.c $(HID_DIR)/include/airkvm.h | $(BUILD_DIR)
+$(BUILD_DIR)/pebble_hid.o: $(HID_DIR)/src/pebble_hid.c $(HID_DIR)/include/pebble_hid.h | $(BUILD_DIR)
 	$(CC) $(INCLUDES) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
 
 $(BUILD_DIR)/ota.o $(BUILD_DIR)/sha256.o: include/pebble_ota.h
 $(BUILD_DIR)/recovery.o: include/pebble_recovery.h
 
-$(BUILD_DIR)/libpebble.a: $(addprefix $(BUILD_DIR)/,pebble.o button.o ota.o sha256.o recovery.o airkvm.o)
+$(BUILD_DIR)/libpebble.a: $(addprefix $(BUILD_DIR)/,pebble.o button.o ota.o sha256.o recovery.o pebble_hid.o)
 	$(AR) rcs $@ $^
 
 $(BUILD_DIR)/test_pebble: tests/test_pebble.c include/pebble.h $(BUILD_DIR)/libpebble.a

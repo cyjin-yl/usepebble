@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sexpdata import loads
 
-BOARD = Path(__file__).resolve().parents[1] / "pcb" / "AirKVM-Pebble.kicad_pcb"
+BOARD = Path(__file__).resolve().parents[1] / "pcb" / "Pebble.kicad_pcb"
 
 
 def records(node, key):

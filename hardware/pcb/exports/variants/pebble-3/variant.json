@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sku": "pebble-3",
+  "physical_radios": 3,
+  "populated_channel_mask": 7,
+  "maximum_connections": 3,
+  "review_only": true,
+  "pairing_capacity_is_independent": true,
+  "fitted_parts": 106,
+  "default_off_resistors": [
+    "R101",
+    "R201",
+    "R301",
+    "R401"
+  ],
+  "manual_through_hole_assembly": [
+    "J2"
+  ]
+}

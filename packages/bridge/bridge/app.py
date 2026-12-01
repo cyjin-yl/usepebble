@@ -1,6 +1,7 @@
-"""Pebble host REST, PNG WebSockets, and legacy AirKVM MCP transports."""
+"""Pebble host REST, PNG WebSockets, and legacy Pebble MCP transports."""
 
 import asyncio
+import logging
 import os
 from collections.abc import Callable
 from contextlib import asynccontextmanager, suppress
@@ -12,6 +13,8 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .actions import Action, HIDAction, Input
+from .companions import CompanionAck, CompanionHub, CompanionPoll, CastCommand
+from .devices import DeviceRecord, DeviceUpdate, ProductUpdate, RoamingPolicy, RoamingUpdate
 from .mcp_server import create_mcp
 from .network import LocalNetworkMiddleware, transport_security
 from .operator import Operator, StartRun, label_for
@@ -72,6 +75,8 @@ async def stream_png(websocket: WebSocket, frame: Callable[[], bytes]):
 
 def create_app(service: TargetService | None = None, web_dist: Path | None = None) -> FastAPI:
     service = service if service is not None else TargetService.from_env()
+    companion_path = service.devices.path.with_suffix(".companions.json") if service.devices.path else None
+    service.companions = CompanionHub(companion_path)
     security = transport_security()
     mcp = create_mcp(service, security)
     mcp_http = mcp.streamable_http_app()
@@ -81,10 +86,22 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
     async def lifespan(application: FastAPI):
         operator = Operator(service)
         application.state.operator = operator
+        async def roam():
+            while True:
+                await asyncio.sleep(1)
+                if service.mode == "mock":
+                    try:
+                        await run_in_threadpool(service.roam_tick)
+                    except Exception:
+                        logging.getLogger(__name__).exception("Automatic roaming tick failed")
+        roaming_task = asyncio.create_task(roam())
         try:
             async with mcp.session_manager.run():
                 yield
         finally:
+            roaming_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await roaming_task
             try:
                 await operator.close()
             finally:
@@ -106,10 +123,103 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
         response.headers.update(NO_STORE)
         return service.list_channels()
 
+    @api.get("/api/devices")
+    def list_devices(response: Response):
+        response.headers.update(NO_STORE)
+        return service.list_devices()
+
+    @api.post("/api/devices", status_code=201)
+    def register_device(record: DeviceRecord):
+        return service.register_device(record)
+
+    @api.patch("/api/devices/{device_id}")
+    def update_device(device_id: str, update: DeviceUpdate):
+        return service.update_device(device_id, update)
+
+    @api.delete("/api/devices/{device_id}")
+    def forget_device(device_id: str):
+        return service.forget_device(device_id)
+
+    @api.post("/api/devices/{device_id}/connect")
+    def connect_device(device_id: str):
+        return service.connect_device(device_id)
+
+    @api.post("/api/devices/{device_id}/select")
+    def select_device(device_id: str):
+        return service.connect_device(device_id, select=True)
+
+    @api.post("/api/devices/{device_id}/disconnect")
+    def disconnect_device(device_id: str):
+        return service.disconnect_device(device_id)
+
+    @api.get("/api/product")
+    def product(response: Response):
+        response.headers.update(NO_STORE)
+        return service.devices.snapshot()["capacity"]
+
+    @api.patch("/api/product")
+    def configure_product(update: ProductUpdate):
+        return service.configure_product(update)
+
+    @api.get("/api/roaming")
+    def roaming(response: Response):
+        response.headers.update(NO_STORE)
+        return service.devices.snapshot()["roaming"]
+
+    @api.patch("/api/roaming")
+    def configure_roaming(update: RoamingUpdate):
+        with service._command_lock:
+            policy = RoamingPolicy.model_validate(service.devices.roaming.model_dump() | update.model_dump(exclude_none=True))
+            return service.devices.configure_roaming(policy)
+
+    @api.post("/api/roaming/tick")
+    def roam_once():
+        return service.roam_tick()
+
+    @api.post("/api/devices/{device_id}/companion/enroll", status_code=201)
+    def enroll_companion(device_id: str, response: Response):
+        response.headers.update(NO_STORE)
+        with service._command_lock:
+            service.devices.record(device_id)
+            return service.companions.enroll(device_id)
+
+    @api.delete("/api/devices/{device_id}/companion/enroll")
+    @api.delete("/api/devices/{device_id}/companion")
+    def revoke_companion(device_id: str):
+        with service._command_lock:
+            service.devices.record(device_id)
+            return service.companions.revoke(device_id)
+
+    @api.post("/api/devices/{device_id}/cast")
+    def cast_device(device_id: str, command: CastCommand):
+        with service._command_lock:
+            service.devices.record(device_id)
+            return service.companions.queue(device_id, f"{command.action}_cast")
+
+    @api.post("/api/companions/{device_id}/poll")
+    def companion_poll(device_id: str, body: CompanionPoll, request: Request, response: Response):
+        response.headers.update(NO_STORE)
+        # Hold the input lock before the mailbox lock, consistently with select.
+        with service._command_lock:
+            result = service.companions.poll(device_id, request.headers.get("authorization"), body)
+            record = service.devices.records.get(device_id)
+            if record is not None and record.auto_cast and service.devices.active_device == device_id:
+                if body.session.state == "idle" and result["command"] is None and body.session.request_id is None:
+                    service.companions.queue(device_id, "start_cast", automatic=True)
+                    result["command"] = service.companions.describe(device_id)["pending"]
+            return result
+
+    @api.post("/api/companions/{device_id}/ack")
+    def companion_ack(device_id: str, body: CompanionAck, request: Request):
+        return service.companions.ack(device_id, request.headers.get("authorization"), body)
+
     async def manual(request: Request, channel_id: int, kind: str, label: str, operation: Callable, *args):
-        result = await run_in_threadpool(operation, channel_id, *args)
-        request.app.state.operator.event("manual", kind, label, channel_id, effect=result["effect"])
-        return result
+        def perform():
+            with service._command_lock:
+                result = operation(channel_id, *args, expected_target_id=request.headers.get("x-pebble-target"))
+                request.app.state.operator.event("manual", kind, label, channel_id, effect=result["effect"])
+                return result
+        return await run_in_threadpool(perform)
 
     @api.post("/api/channels/{channel_id}/switch")
     async def switch_channel(request: Request, channel_id: int):
@@ -152,7 +262,7 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
     async def start_run(request: Request, response: Response, command: StartRun):
         response.headers.update(NO_STORE)
         operator = request.app.state.operator
-        operator.start(command)
+        operator.start(command, expected_target_id=request.headers.get("x-pebble-target"))
         # Let the cancellation handler start before an immediate stop is served.
         await asyncio.sleep(0)
         return operator.state()
@@ -204,7 +314,7 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
         web_dist = web_dist.resolve()
         index = web_dist / "index.html"
         if not index.is_file():
-            raise ValueError("AIRKVM_WEB_DIST must point to a built WebUI directory")
+            raise ValueError("PEBBLE_WEB_DIST must point to a built WebUI directory")
 
         @api.get("/", include_in_schema=False)
         def web_index():
@@ -217,5 +327,5 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
     return api
 
 
-web_dist = os.getenv("AIRKVM_WEB_DIST")
+web_dist = os.getenv("PEBBLE_WEB_DIST")
 app = create_app(web_dist=Path(web_dist) if web_dist else None)

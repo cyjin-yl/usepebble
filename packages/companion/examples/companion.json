@@ -1,0 +1,22 @@
+{
+  "bridge_url": "http://127.0.0.1:8030",
+  "device_id": "linux",
+  "token_file": "control-token.txt",
+  "state_file": "state/receipts.json",
+  "cast_argv": [
+    "/home/USER/.local/share/pebble/venv/bin/python",
+    "-m", "pebble_companion.webrtc_sender",
+    "--offer-url", "https://PEBBLE-HOST:8040/offer",
+    "--source", ":0.0",
+    "--format", "x11grab",
+    "--option", "video_size=1920x1080",
+    "--option", "framerate=10",
+    "--token-file", "/home/USER/.config/pebble/receiver-token.txt"
+  ],
+  "poll_seconds": 5,
+  "request_timeout": 5,
+  "offline_timeout": 30,
+  "max_cast_seconds": 3600,
+  "min_start_interval": 10,
+  "stop_grace": 3
+}

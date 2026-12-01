@@ -1,0 +1,61 @@
+name: Software
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: software-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host-and-firmware:
+    runs-on: ubuntu-24.04
+    env:
+      PEBBLE_REGISTRY_FILE: ':memory:'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            packages/bridge/requirements.txt
+            packages/companion/pyproject.toml
+      - run: python -m pip install -r requirements-dev.txt -e packages/bridge -e 'packages/companion[webrtc]'
+      - run: python -m pytest -q
+      - run: make -C firmware/ch58x-hid test
+      - run: make -C firmware/pebble-s3 test
+      - run: sh hardware/sim/run-hid-faults.sh
+      - run: sh hardware/sim/run-ch-packer.sh
+      - run: python scripts/check_branding.py
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: python -m pip install -e packages/bridge
+      - run: npm --prefix apps/web ci
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm --prefix apps/web run build
+      - run: npm --prefix apps/web run test:smoke
+      - run: npm --prefix apps/web run test:smoke
+        env:
+          PEBBLE_SMOKE_BRIDGE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pebble-browser-preview
+          path: docs/assets/usepebble-web.png

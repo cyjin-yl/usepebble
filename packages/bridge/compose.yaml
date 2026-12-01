@@ -4,13 +4,26 @@ services:
     build: .
     init: true
     ports:
-      - '127.0.0.1:${AIRKVM_BRIDGE_PORT:-8030}:8030'
+      - '127.0.0.1:${PEBBLE_BRIDGE_PORT:-8030}:8030'
     environment:
-      AIRKVM_VLM_BASE_URL: ${AIRKVM_VLM_BASE_URL:-}
-      AIRKVM_VLM_MODEL: ${AIRKVM_VLM_MODEL:-}
-      AIRKVM_VLM_API_KEY: ${AIRKVM_VLM_API_KEY:-}
+      PEBBLE_ADMIN_CLIENTS: 172.29.90.0/24
+      PEBBLE_REGISTRY_FILE: /state/devices.json
+      PEBBLE_VLM_BASE_URL: ${PEBBLE_VLM_BASE_URL:-}
+      PEBBLE_VLM_MODEL: ${PEBBLE_VLM_MODEL:-}
+      PEBBLE_VLM_API_KEY: ${PEBBLE_VLM_API_KEY:-}
+    volumes:
+      - pebble-state:/state
     healthcheck:
       test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8030/healthz", timeout=2).close()']
       interval: 5s
       timeout: 3s
       retries: 10
+
+volumes:
+  pebble-state:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.90.0/24

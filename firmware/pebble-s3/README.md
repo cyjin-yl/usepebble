@@ -1,6 +1,6 @@
-# AirKVM Pebble: ESP32-S3 control interface
+# Pebble: ESP32-S3 control interface
 
-Pebble is a thin HID forwarder: one ESP32-S3 selects among four independently powered CH582F BLE radios. Video capture, vision, and the Agent Slot run elsewhere. This directory contains the portable forwarding core and a separate ESP-IDF factory recovery/reference probation app. The recovery app never powers a radio, implements no HID transport, and is not a claim of hardware bring-up.
+Pebble is a thin HID forwarder: one ESP32-S3 selects among one to four independently powered CH582F BLE radios. Video capture, vision, and the Agent Slot run elsewhere. This directory contains the portable forwarding core and a separate ESP-IDF factory recovery/reference probation app. The recovery app never powers a radio, implements no HID transport, and is not a claim of hardware bring-up.
 
 ## Build and try the factory path
 
@@ -15,7 +15,7 @@ The checked-in defaults target the A0 BOM's `ESP32-S3-MINI-1-N8`: 8 MiB flash an
 
 1. With stable power, hold `PAIR_N` before reset or power-on and keep holding it until the factory boot proceeds. The bootloader checks for five seconds of sampled-low GPIO2 after initialization. USB Serial/JTAG supplies the hardware CDC console (`status`, `ap`, `off`, `reboot`, `resume`); `status` shows running and selected images, OTA state, reset reason and RTC startup count. This is not a raw OTA stream over CDC.
 2. Connect USB-C (`USB_PRESENT_N` must be low), send `ap`, then join the WPA2 recovery AP using the random credentials printed on USB. The AP starts only on this local command, allows one station, and expires after ten minutes. Visit `http://192.168.4.1/`, or POST the raw app `.bin` as `application/octet-stream` to `/ota` with its exact Content-Length, `X-Pebble-Token` from USB, and `X-Pebble-SHA256` (64 hexadecimal digits). Use a trusted digest and a trusted Wi-Fi client; HTTP has no TLS and is for this isolated setup AP only. USB100 remains selected; do not assume a weak USB source without a battery can power Wi-Fi and flash writes.
-3. Use **app** `build/airkvm_pebble_factory.bin` as the trusted reference trial image, not the bootloader, partition table, or a merged image. Staging validates length, chip, image/app magic, streamed SHA-256, actual flashed length and SHA-256 readback, and ESP-IDF image verification before changing boot metadata. The updater only writes the inactive OTA slot before selection; recovery Wi-Fi configuration and PHY calibration are RAM-only and don't need application NVS. It preserves the selected known-good OTA and refuses to replace its fallback while a prior trial is still new or pending. There is one writer; invalid or disconnected uploads do not select a target. A failure while writing selection is reported as uncertain; inspect `status`, and do not infer the old selection from the HTTP response alone.
+3. Use **app** `build/pebble_factory.bin` as the trusted reference trial image, not the bootloader, partition table, or a merged image. Staging validates length, chip, image/app magic, streamed SHA-256, actual flashed length and SHA-256 readback, and ESP-IDF image verification before changing boot metadata. The updater only writes the inactive OTA slot before selection; recovery Wi-Fi configuration and PHY calibration are RAM-only and don't need application NVS. It preserves the selected known-good OTA and refuses to replace its fallback while a prior trial is still new or pending. There is one writer; invalid or disconnected uploads do not select a target. A failure while writing selection is reported as uncertain; inspect `status`, and do not infer the old selection from the HTTP response alone.
 4. Release `PAIR_N` and send `reboot`. Staged is not confirmed. The reference app (when running from an OTA slot) keeps the radios off, subscribes to the task watchdog, and waits for at least eight timely watchdog resets and I²C checks over at least four seconds (seven-second probation deadline). Checks sample GPIO12/13 idle and make a bounded address-only probe; an absent OLED is allowed, a timeout or stuck-low bus is not. N8 has no PSRAM to test. The reference app marks a pending image valid and clears the RTC startup count only on success. On a fault it restarts without confirming so the normal IDF rollback selector runs. `resume` is a USB-only escape from a factory streak latch: it clears only the RTC startup count and restarts, without validating an image or changing OTA metadata. Use it with PAIR released if a bypassed pending trial blocks staging.
 
 ### Early boot and trust boundaries
@@ -27,7 +27,7 @@ The checked-in defaults target the A0 BOM's `ESP32-S3-MINI-1-N8`: 8 MiB flash an
 
 ## Pinout and local controls
 
-Pin and net source: [rev A0 KiCad netlist](../../hardware/pcb/exports/AirKVM-Pebble.xml), cross-checked with the [schematic source table](../../hardware/pcb/scripts/design.py). See also the [schematic contract](../../hardware/pcb/SCHEMATIC-CONTRACT.md). GPIOs below refer to the ESP32-S3 (U1).
+Pin and net source: [rev A0 KiCad netlist](../../hardware/pcb/exports/Pebble.xml), cross-checked with the [schematic source table](../../hardware/pcb/scripts/design.py). See also the [schematic contract](../../hardware/pcb/SCHEMATIC-CONTRACT.md). GPIOs below refer to the ESP32-S3 (U1).
 
 | Function | GPIO / net | Control behavior |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ J4 pogo order: **1 GND / 2 `DOCK_5V` / 3 SDA / 4 SCL / 5 `DOCK_GPIO`**. `DOCK_5V
 
 ## Power and UART sequence
 
-Four TX-only lines feed per-radio partial-power-down (`Ioff`) buffers powered by their respective switched rails. A 47 kΩ resistor per channel (R102/R202/R302/R402) pulls the **ESP-side buffer input** to main 3.3 V, even when that radio's rail is off, as long as main 3.3 V is present. The pull-up is not on the radio-side RX net. Each buffer output goes to CH582F UART1 PA8 (RX); PA9 is not wired to the ESP32-S3 as an RX path. The GPIO matrix can connect one hardware UART TX to one of the four pads at a time. Use 115200 baud, 8N1, no flow control, with the shared [HID v1 protocol](../../docs/hid-protocol.md). Channels are physical **1–4**; v1 bond slots **0–3** are internal to each radio, not mux selectors.
+Four TX-only lines feed per-radio partial-power-down (`Ioff`) buffers powered by their respective switched rails. A 47 kΩ resistor per channel (R102/R202/R302/R402) pulls the **ESP-side buffer input** to main 3.3 V, even when that radio's rail is off, as long as main 3.3 V is present. The pull-up is not on the radio-side RX net. Each buffer output goes to CH582F UART1 PA8 (RX); PA9 is not wired to the ESP32-S3 as an RX path. The GPIO matrix can connect one hardware UART TX to one of the four pads at a time. Use 115200 baud, 8N1, no flow control, with the shared [HID v1 protocol](../../docs/hid-protocol.md). Channels are physical **1–4**; bond IDs **0–255** are internal to each radio, not mux selectors.
 
 1. **Reset/park:** detach UART output before changing GPIO mux or changing any rail. The HAL parks all **ESP TX pads** high-impedance with internal pulls disabled, including any pad about to lose radio power. The **board nets remain pulled high**, not floating, and powered radios keep their UART idle. Verify buffer behavior and no back-power through UART; `Ioff` is a hardware safeguard, not permission to drive an off branch. Scope the transition to check for false start bits.
 2. **Enable:** assert only the chosen load switch. Do not route TX until the branch rail and its buffer are power-good and the CH UART startup guard has elapsed. If there is no wired PG signal, validate worst-case startup and brownout behavior on the board before choosing a measured guard/monitoring policy. A delay or VBAT reading alone does not prove an individual rail is good. The portable core has no guessed delay and requires the HAL to indicate readiness explicitly.
@@ -77,3 +77,28 @@ make -C firmware/ch58x-hid test
 ```
 
 [`include/pebble.h`](include/pebble.h) declares the HAL for the ESP32-S3 adapter, including the required `drain_tx` and `disable_power` hooks. The C core shares the existing CH58x v1 opcode constants and CRC routine. Host tests cover exact v1 frames, neutral reports, independent load-switch control, UART drain/park ordering and failures, and button debounce, click deadlines, and tick wraparound. The ESP-IDF GPIO/ADC/I²C/UART adapters, physical power sequencing and board behavior, OLED/pogo, BLE connection, and trusted transport have not been exercised on hardware.
+
+## One-to-four-channel product variants
+
+`CONFIG_PEBBLE_FITTED_CHANNELS` is an ESP-IDF build setting, range 1–4, default
+4. It identifies the actual populated CH1…CHn assembly variant; the recovery
+console prints it and still leaves every rail off. A forwarding application
+must call `pb_init_sku` with that trusted board count and an initial active
+limit no greater than the fitted count. Host policy can reduce the active
+limit, but cannot enable an unfitted channel. The firmware API validates both
+channel sends and power-on requests against the installed and active limits.
+
+`pb_set_active_limit` can raise a policy limit up to the installed count. A
+reduction requires deliberate local authorization; each powered radio being
+removed receives neutral keyboard, mouse and pen reports, drains its UART,
+parks TX and then turns off its own load switch. Failure stops the reduction,
+keeps the old logical limit and reports the failure; rails already disabled
+remain off. An I/O fault latches the controller until local recovery. This is
+local electrical sequencing and makes no claim that the BLE host received a
+release. Tests exercise all four fitted counts and failure before power-off.
+
+The CH core now supports 128/256 persistent bond identities through the board
+HAL; that capacity is independent of the number of fitted radios. A0 still
+has TX-only radio links and the factory app does not implement the host HID
+or BLE-status gateway. Host automatic roaming therefore remains unavailable
+for real A0 hardware until that acknowledged path is implemented.

@@ -10,7 +10,7 @@ python3 hardware/pcb/scripts/procurement.py --check --verify-xml --summary
 python3 hardware/pcb/scripts/procurement.py --format jlc --verify-xml --output /tmp/Pebble-JLC-review-BOM.csv
 ```
 
-`--verify-xml` checks that all refdes, values, footprints, schematic MPNs and DNP markers agree with KiCad's `exports/AirKVM-Pebble.xml`; it is not a package or PCB sign-off. The grouped JLC-format CSV contains only populated mappings independently found in the JLCPCB catalog; unresolved fitted references are printed to stderr and excluded. `--strict` turns missing mappings into exit 1 before emitting output. JLC library presence does not confirm stock, rotation, assembly service eligibility (including the J2 through-hole header), or mechanical fit. Do not upload this partial export as a production BOM. `generate_schematic.py` writes `Schematic-BOM.csv` separately.
+`--verify-xml` checks that all refdes, values, footprints, schematic MPNs and DNP markers agree with KiCad's `exports/Pebble.xml`; it is not a package or PCB sign-off. The grouped JLC-format CSV contains only populated mappings independently found in the JLCPCB catalog; unresolved fitted references are printed to stderr and excluded. `--strict` turns missing mappings into exit 1 before emitting output. JLC library presence does not confirm stock, rotation, assembly service eligibility (including the J2 through-hole header), or mechanical fit. Do not upload this partial export as a production BOM. `generate_schematic.py` writes `Schematic-BOM.csv` separately.
 
 ## Prices and coverage
 

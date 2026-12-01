@@ -1,0 +1,77 @@
+name: Hardware design
+
+on:
+  push:
+    paths: ["hardware/**", "tests/test_hardware_contract.py", "tests/test_pebble_tools.py", ".github/workflows/hardware.yml"]
+  pull_request:
+    paths: ["hardware/**", "tests/test_hardware_contract.py", "tests/test_pebble_tools.py", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cad-and-models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native CAD and circuit tools
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad ngspice openscad python3-pytest python3-numpy python3-matplotlib
+          kicad-cli version
+          ngspice --version
+      - name: Native ERC, DRC, schematic parity and wiring
+        run: sh hardware/pcb/scripts/verify-export.sh --check
+      - name: Contract regression checks and service tray
+        run: |
+          /usr/bin/python3 -m pytest -q -c /dev/null tests/test_pebble_tools.py tests/test_hardware_contract.py
+          /usr/bin/python3 hardware/enclosure/service_tray.py
+          openscad -o /tmp/pebble-service-tray.stl hardware/enclosure/pebble.scad
+          for channels in 1 2 3 4; do
+            /usr/bin/python3 hardware/pcb/scripts/variants.py --channels "$channels" --out "/tmp/pebble-variants/$channels"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify CadQuery shell, dock and exports
+        run: |
+          python -m pip install -r hardware/enclosure/requirements.txt 'pytest>=8,<10'
+          make -C hardware/enclosure PYTHON=python test
+      - name: Rerun actual circuit models
+        run: |
+          /usr/bin/python3 hardware/sim/power.py --out /tmp/pebble-power
+          /usr/bin/python3 hardware/sim/si_run.py --out /tmp/pebble-signal
+          /usr/bin/python3 hardware/sim/power.py --radios 1 --capacitance-scale 0.5 --out /tmp/pebble-power-one-radio-stress
+          /usr/bin/python3 hardware/sim/power.py --step-us 1 --out /tmp/pebble-power-fine
+          /usr/bin/python3 hardware/sim/power_compare.py --baseline /tmp/pebble-power/power-metrics.json --fine /tmp/pebble-power-fine/power-metrics.json --stress /tmp/pebble-power-one-radio-stress/power-metrics.json --out /tmp/pebble-power-corners
+      - name: Publish manufacturing status separately
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json
+          report = json.load(open('hardware/pcb/exports/design-review.json'))
+          if report['manufacturing_ready']:
+              print('Engineering design contract passed; no fabrication action is performed by CI.')
+          else:
+              print('::warning::Manufacturing remains blocked; native CAD success is not a fabrication release.')
+              for issue in report['blockers']:
+                  print(issue['rule'] + ': ' + issue['detail'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hardware-review
+          path: |
+            hardware/pcb/exports/ERC.*
+            hardware/pcb/exports/DRC.*
+            hardware/pcb/exports/verification.txt
+            hardware/pcb/exports/design-review.json
+            /tmp/pebble-service-tray.stl
+            /tmp/pebble-variants
+            /tmp/pebble-power
+            /tmp/pebble-signal
+            /tmp/pebble-power-one-radio-stress
+            /tmp/pebble-power-fine
+            /tmp/pebble-power-corners

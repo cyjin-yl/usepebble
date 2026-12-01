@@ -1,5 +1,5 @@
-#ifndef AIRKVM_PEBBLE_H
-#define AIRKVM_PEBBLE_H
+#ifndef PEBBLE_CONTROLLER_H
+#define PEBBLE_CONTROLLER_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -40,11 +40,22 @@ struct pb_controller {
     const struct pb_hal *hal;
     void *context;
     bool faulted;
+    uint8_t fitted_channels;
+    uint8_t active_limit;
+    uint8_t powered_mask;
 };
 
 /* Channels are numbered 1-4, as on the board. Calls must be serialized in
  * one control task, not reentered from HAL callbacks or ISR context. */
 enum pb_result pb_init(struct pb_controller *pb, const struct pb_hal *hal, void *context);
+/* Read fitted_channels from the board variant, never from an untrusted host.
+ * active_limit may be reduced at runtime, and cannot exceed fitted channels. */
+enum pb_result pb_init_sku(struct pb_controller *pb, const struct pb_hal *hal, void *context,
+                           uint8_t fitted_channels, uint8_t active_limit);
+/* Deliberate reduction releases and drains each removed radio before power
+ * off. Failure preserves the old logical limit and reports the local failure;
+ * already disabled rails stay off. No BLE-delivery acknowledgement implied. */
+enum pb_result pb_set_active_limit(struct pb_controller *pb, uint8_t limit, bool locally_confirmed);
 enum pb_result pb_enable(struct pb_controller *pb, uint8_t channel);
 /* Separate from release: the caller must authorize and confirm safe local
  * power-off for this channel. False performs no I/O. A drained UART report,

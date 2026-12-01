@@ -1,5 +1,5 @@
-#ifndef AIRKVM_PEBBLE_RECOVERY_HTTP_H
-#define AIRKVM_PEBBLE_RECOVERY_HTTP_H
+#ifndef PEBBLE_RECOVERY_HTTP_H
+#define PEBBLE_RECOVERY_HTTP_H
 
 #include <stdbool.h>
 

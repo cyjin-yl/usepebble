@@ -4,13 +4,13 @@ import math
 from si_geometry import LAYER_ORDER
 
 USB_CASES = {
-    'stocka': ('Current A orientation, 75 Ω/leg assumption', 'A', 75, 22, False),
-    'stockb': ('Current B orientation, 75 Ω/leg assumption', 'B', 75, 22, False),
-    'stock55': ('Current A, 55 Ω/leg sensitivity', 'A', 55, 22, False),
-    'stock95': ('Current A, 95 Ω/leg sensitivity', 'A', 95, 22, False),
-    'stock27': ('Current A, 27 Ω series sensitivity', 'A', 75, 27, False),
-    'route': ('Reroute: 90 Ω differential, 22 Ω series', 'A', 45, 22, True),
-    'route27': ('Reroute: 90 Ω differential, 27 Ω series', 'A', 45, 27, True),
+    'stocka': ('Current A orientation, 45 Ω/leg assumption', 'A', 45, 22, False),
+    'stockb': ('Current B orientation, 45 Ω/leg assumption', 'B', 45, 22, False),
+    'stock55': ('Current A, 35 Ω/leg sensitivity', 'A', 35, 22, False),
+    'stock95': ('Current A, 55 Ω/leg sensitivity', 'A', 55, 22, False),
+    'stock27': ('Current A, 27 Ω series sensitivity', 'A', 45, 27, False),
+    'route': ('Idealized 90 Ω including fanout, 22 Ω series', 'A', 45, 22, True),
+    'route27': ('Idealized 90 Ω including fanout, 27 Ω series', 'A', 45, 27, True),
 }
 UART_CASES = {'ch1': (1, 115200), 'ch2': (2, 115200), 'ch3': (3, 115200),
               'ch4': (4, 115200), 'split': (3, 1e6), 'plane': (3, 1e6)}
@@ -43,7 +43,7 @@ def line(name, a, b, length, z, ps_per_mm, cells=1):
 
 
 def usb_leg(prefix, z, corrected, case, common_mm):
-    """Compress consecutive copper runs, preserving connector and ESD taps and the two vias."""
+    """Compress copper runs while preserving connector/ESD taps, widths and vias."""
     paths = case['routes']
     pin_nodes = {path[-1][1]: prefix + suffix for path, suffix in
                  [(paths[case['contacts'][0]], 'a'), (paths[case['contacts'][1]], 'b'),
@@ -78,7 +78,10 @@ def usb_leg(prefix, z, corrected, case, common_mm):
                 if corrected and a[2] == 'In1.Cu':
                     # Same average trunk flight distance; lengths now matched.
                     length = common_mm
-                zo = z if a[2] == 'In1.Cu' or corrected else 65
+                # Wider 0.28 mm top trunks use a swept odd-mode impedance.
+                # Narrow launches/taps retain an explicit 65-ohm assumption.
+                # No impedance value here is claimed to be field-extracted.
+                zo = z if width >= 0.25 or a[2] == 'In1.Cu' or corrected else 65
                 inner = a[2] == 'In1.Cu'
                 c.extend(line(tag, prev, dest, length, zo, 6.5 if inner and not corrected else 5.9,
                               cells=3 if inner else 1))
@@ -94,7 +97,7 @@ def usb_leg(prefix, z, corrected, case, common_mm):
 
 def usb_deck(board, usb, cable_cells=20):
     c, signals = [], []
-    common_mm = sum(board.geometry(case['routes'][case['contacts'][0]])['layers_mm']['In1.Cu']
+    common_mm = sum(board.geometry(case['routes'][case['contacts'][0]])['layers_mm'].get('In1.Cu', 0)
                     for case in usb.values()) / len(usb)
     for name, (_, orientation, z, rs, improved) in USB_CASES.items():
         c.append(f'* {name}: J1 {orientation} loaded, inner/odd-mode Z0={z} ohm, Rs={rs} ohm per leg')

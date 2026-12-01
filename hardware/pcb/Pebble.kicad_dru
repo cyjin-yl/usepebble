@@ -1,0 +1,26 @@
+(version 1)
+
+# All layers share the 0.15 mm manufacturing clearance in the project.
+# These rules protect the existing RF/crystal topology in native KiCad DRC.
+# Additional USB/return-plane/DFM targets are measured by scripts/check_design.py;
+# its nonzero exit blocks --manufacturing even when this native DRC is clean.
+(rule "RF and crystal remain on the component layer"
+  (layer inner)
+  (condition "A.NetName == '/Channel */C*_RF*' || A.NetName == '/Channel */C*_XM*'")
+  (constraint disallow track))
+
+(rule "RF and crystal have no layer transitions"
+  (condition "A.NetName == '/Channel */C*_RF*' || A.NetName == '/Channel */C*_XM*'")
+  (constraint disallow via))
+
+(rule "RF and crystal avoid the back component side"
+  (layer "B.Cu")
+  (condition "A.NetName == '/Channel */C*_RF*' || A.NetName == '/Channel */C*_XM*'")
+  (constraint disallow track))
+
+(rule "No blind buried or laser vias in the low-cost assembly"
+  (constraint disallow micro_via buried_via))
+
+(rule "USB routing length budget"
+  (condition "A.NetName == '/USB_D*' || A.NetName == '/CONN_D*'")
+  (constraint length (max 30mm)))

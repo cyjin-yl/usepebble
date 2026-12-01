@@ -1,4 +1,4 @@
-# Optional AirKVM video receivers
+# Optional Pebble video receivers
 
 The bridge reads the latest complete PNG for each target; it does not negotiate or decode video. Run one writer per target and publish `/captures/{target}.png` by renaming a complete temporary file from the same directory. Set `frame_png`, `width`, and `height` for the same target in the [bridge's real-mode configuration](../README.md#device-configuration). The bridge rejects wrong-sized PNGs. Missing frames are unavailable; the last frame remains visible after a sender stops. UART and BLE carry input only.
 
@@ -20,7 +20,7 @@ receivers/.venv/bin/python -m receivers.webrtc \
   --capture-dir "$PWD/captures" --target web --width 1100 --height 700
 ```
 
-Check with `curl -fsS http://127.0.0.1:8040/healthz`. This checks the HTTP service, not frame freshness. The default is loopback only; for a trusted LAN, set `AIRKVM_WEBRTC_TOKEN` to a long random token and pass `--host 0.0.0.0`. Each process has a fixed target and accepts one sender; use distinct ports and target names for additional instances. Frames are sampled at up to `--fps` PNGs/sec (default 5) and resized to the exact configured dimensions. Match the sender aspect ratio and orientation to the target to avoid distortion and offset input coordinates.
+Check with `curl -fsS http://127.0.0.1:8040/healthz`. This checks the HTTP service, not frame freshness. The default is loopback only; for a trusted LAN, set `PEBBLE_WEBRTC_TOKEN` to a long random token and pass `--host 0.0.0.0`. Each process has a fixed target and accepts one sender; use distinct ports and target names for additional instances. Frames are sampled at up to `--fps` PNGs/sec (default 5) and resized to the exact configured dimensions. Match the sender aspect ratio and orientation to the target to avoid distortion and offset input coordinates.
 
 ### Sender signaling
 
@@ -42,15 +42,15 @@ On Linux, use host networking so the advertised ICE addresses and ephemeral UDP 
 
 ```sh
 mkdir -p "$PWD/captures"
-docker build -t airkvm-webrtc:local receivers
+docker build -t pebble-webrtc:local receivers
 docker run --rm --init --network host --user "$(id -u):$(id -g)" \
-  -v "$PWD/captures:/captures" airkvm-webrtc:local \
+  -v "$PWD/captures:/captures" pebble-webrtc:local \
   --target web --width 1100 --height 700
 ```
 
-For a LAN deployment, supply `-e AIRKVM_WEBRTC_TOKEN` to `docker run` and append `--host 0.0.0.0` to the receiver arguments. The bridge should mount the same host directory at `/captures` read-only.
+For a LAN deployment, supply `-e PEBBLE_WEBRTC_TOKEN` to `docker run` and append `--host 0.0.0.0` to the receiver arguments. The bridge should mount the same host directory at `/captures` read-only.
 
-The receiver is optional and runs separately from the bridge. If building the image for another Linux host, choose its architecture (for example `docker buildx build --platform linux/arm64 --load -t airkvm-webrtc:local receivers`). If both processes do not share a host, they must use a shared capture directory that preserves atomic replacement. A TCP-only forward is not a WebRTC media route. Docker deployment is not covered by the receiver smoke test.
+The receiver is optional and runs separately from the bridge. If building the image for another Linux host, choose its architecture (for example `docker buildx build --platform linux/arm64 --load -t pebble-webrtc:local receivers`). If both processes do not share a host, they must use a shared capture directory that preserves atomic replacement. A TCP-only forward is not a WebRTC media route. Docker deployment is not covered by the receiver smoke test.
 
 ### Local smoke test
 
@@ -79,7 +79,7 @@ ffmpeg -nostdin -y -protocol_whitelist file,udp,rtp -i receivers/airplay-h264.sd
 ```
 
 ```sh
-uxplay -n 'AirKVM iOS' -pin -p 19550 -vsync no -as 0 \
+uxplay -n 'Pebble iOS' -pin -p 19550 -vsync no -as 0 \
   -vrtp 'pt=96 config-interval=1 ! udpsink host=127.0.0.1 port=18554'
 ```
 

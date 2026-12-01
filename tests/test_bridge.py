@@ -55,7 +55,7 @@ def test_actions_update_mock_and_validate(client):
     for action, fields in [
         ("tap_absolute", {"x": -1, "y": 0}), ("tap_absolute", {"x": "1", "y": 0}),
         ("tap_absolute", {"x": True, "y": 0}), ("press_key", {"key": "NotAKey"}),
-        ("press_key", {"key": "Enter", "x": 0}), ("select_slot", {"slot": 4}), ("bad", {}),
+        ("press_key", {"key": "Enter", "x": 0}), ("select_slot", {"slot": 256}), ("bad", {}),
     ]:
         assert apply(client, "linux", action, **fields).status_code == 422
     assert apply(client, "unknown", "press_key", key="Enter").status_code == 404
@@ -121,7 +121,7 @@ def test_serial_routes_and_real_display(tmp_path, monkeypatch):
             calls.append("close")
 
     monkeypatch.setattr(targets.serial, "Serial", FakeSerial)
-    service = TargetService.from_env({"AIRKVM_TARGETS_FILE": str(config)})
+    service = TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", "PEBBLE_TARGETS_FILE": str(config)})
     assert service.mode == "serial"
     with TestClient(create_app(service), base_url="http://localhost") as client:
         assert client.get("/api/targets/ios/frame").status_code == 503
@@ -157,7 +157,7 @@ def test_serial_routes_and_real_display(tmp_path, monkeypatch):
 def test_real_pyserial_emits_bytes_to_terminal():
     master, slave = os.openpty()
     try:
-        service = TargetService.from_env({"AIRKVM_SERIAL_PORT": os.ttyname(slave)})
+        service = TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", "PEBBLE_SERIAL_PORT": os.ttyname(slave)})
         expected = b"".join(hid.tap_reports(16, 32767))
         with TestClient(create_app(service), base_url="http://localhost") as client:
             response = apply(client, "ios", "tap_absolute", x=16, y=32767)
@@ -173,10 +173,10 @@ def test_real_pyserial_emits_bytes_to_terminal():
 
 
 def test_serial_open_failure_never_falls_back(client, tmp_path):
-    assert TargetService.from_env({}).mode == "mock"
-    assert TargetService.from_env({"AIRKVM_MODE": "serial"}).mode == "serial"
-    assert TargetService.from_env({"AIRKVM_MODE": "mock", "AIRKVM_SERIAL_PORT": "garbage"}).mode == "mock"
-    service = TargetService.from_env({"AIRKVM_SERIAL_PORT": str(tmp_path / "not-a-tty")})
+    assert TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", }).mode == "mock"
+    assert TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", "PEBBLE_MODE": "serial"}).mode == "serial"
+    assert TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", "PEBBLE_MODE": "mock", "PEBBLE_SERIAL_PORT": "garbage"}).mode == "mock"
+    service = TargetService.from_env({"PEBBLE_REGISTRY_FILE": ":memory:", "PEBBLE_SERIAL_PORT": str(tmp_path / "not-a-tty")})
     with TestClient(create_app(service), base_url="http://localhost") as real:
         assert real.get("/healthz").json()["mode"] == "serial"
         assert apply(real, "ios", "press_key", key="Enter").status_code == 503

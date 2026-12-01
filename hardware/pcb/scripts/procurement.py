@@ -22,7 +22,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN = ROOT / "scripts/design.py"
 OUTPUT = ROOT / "exports/BOM.csv"
-XML = ROOT / "exports/AirKVM-Pebble.xml"
+XML = ROOT / "exports/Pebble.xml"
 AS_OF = "2026-11-30"
 BANDS = (1, 5, 10)
 

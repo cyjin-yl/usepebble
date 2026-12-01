@@ -9,16 +9,18 @@ esac
 cd "$(dirname "$0")/.."
 k=${KICAD_CLI:-kicad-cli}
 py=${PYTHON:-python3}
-sch=AirKVM-Pebble.kicad_sch
-pcb=AirKVM-Pebble.kicad_pcb
-project=AirKVM-Pebble.kicad_pro
+sch=Pebble.kicad_sch
+pcb=Pebble.kicad_pcb
+project=Pebble.kicad_pro
 out=${PEBBLE_EXPORT_DIR:-exports}
 
 for input in "$sch" "$pcb" "$project"; do
     [ -s "$input" ] || { echo "Missing KiCad input: $input" >&2; exit 2; }
 done
 version=$("$k" version)
-[ "$version" = 9.0.6 ] || { echo "KiCad 9.0.6 is required, found $version" >&2; exit 2; }
+"$py" -c 'import sys; sys.path.insert(0, "scripts"); from verify_reports import supported_kicad; sys.exit(0 if supported_kicad(sys.argv[1]) else 2)' "$version" || {
+    echo "KiCad 9.0.2 or a later 9.0 patch is required, found $version" >&2; exit 2;
+}
 mkdir -p "$out"
 tmp=$(mktemp -d "$out/.pebble-export.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
@@ -46,11 +48,15 @@ run "$k" sch erc --severity-all --exit-code-violations --format json -o "$tmp/ER
 run "$k" pcb drc --all-track-errors --schematic-parity --severity-all --exit-code-violations --format json -o "$tmp/DRC.json" "$pcb" || drc=$?
 run "$k" sch erc --severity-all --exit-code-violations -o "$tmp/ERC.rpt" "$sch" || erc_report=$?
 run "$k" pcb drc --all-track-errors --schematic-parity --severity-all --exit-code-violations -o "$tmp/DRC.rpt" "$pcb" || drc_report=$?
-run "$py" scripts/verify_reports.py "$tmp/ERC.json" "$tmp/DRC.json" "$project" || summary=$?
-run "$k" sch export netlist --format kicadxml -o "$tmp/AirKVM-Pebble.xml" "$sch"
+run "$py" scripts/verify_reports.py "$tmp/ERC.json" "$tmp/DRC.json" "$project" --kicad-version "$version" || summary=$?
+run "$k" sch export netlist --format kicadxml -o "$tmp/Pebble.xml" "$sch"
 wiring=0
-run "$py" scripts/verify_wiring.py "$tmp/AirKVM-Pebble.xml" || wiring=$?
-for report in ERC.json DRC.json ERC.rpt DRC.rpt AirKVM-Pebble.xml; do
+run "$py" scripts/verify_wiring.py "$tmp/Pebble.xml" || wiring=$?
+design=0
+run "$py" scripts/check_design.py --board "$pcb" --netlist "$tmp/Pebble.xml" --project "$project" --out "$tmp/design-review.json" || design=$?
+case "$design" in 0|5) : ;; *) exit "$design" ;; esac
+mv "$tmp/design-review.json" "$out/design-review.json"
+for report in ERC.json DRC.json ERC.rpt DRC.rpt Pebble.xml; do
     [ -s "$tmp/$report" ] || { echo "Missing report: $report" >&2; exit 2; }
     mv "$tmp/$report" "$out/$report"
 done
@@ -62,8 +68,13 @@ for check in "$erc" "$drc" "$summary" "$wiring"; do
 done
 verdict=0
 if [ "$erc" != 0 ] || [ "$drc" != 0 ] || [ "$summary" != 0 ] || [ "$wiring" != 0 ]; then verdict=5; fi
-printf 'ERC exit=%s; DRC exit=%s; wiring exit=%s; combined gate exit=%s\n' "$erc" "$drc" "$wiring" "$verdict" | tee -a "$out/verification.txt"
+printf 'Native checks: ERC exit=%s; DRC exit=%s; wiring exit=%s; native gate exit=%s\n' "$erc" "$drc" "$wiring" "$verdict" | tee -a "$out/verification.txt"
+printf 'Engineering/manufacturing contract exit=%s (5 means BLOCKED; see design-review.json)\n' "$design" | tee -a "$out/verification.txt"
 if [ "$mode" = --check ]; then exit "$verdict"; fi
+if [ "$mode" = --manufacturing ] && [ "$design" != 0 ]; then
+    echo 'Engineering/manufacturing contract did not pass: no manufacturing outputs generated. See design-review.json; --review produces labeled review plots.' >&2
+    exit "$design"
+fi
 if [ "$mode" = --manufacturing ] && [ "$verdict" != 0 ]; then
     echo 'CAD checks did not pass: no manufacturing outputs generated. Use --review to export labeled review data.' >&2
     exit "$verdict"

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pebble-companion"
+version = "0.1.0"
+description = "Lightweight Pebble resident casting launcher"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+webrtc = ["aiohttp>=3.12,<4", "aiortc>=1.14,<2"]
+
+[project.scripts]
+pebble-companion = "pebble_companion.client:main"
+pebble-cast-webrtc = "pebble_companion.webrtc_sender:main"
+
+[tool.setuptools]
+packages = ["pebble_companion"]

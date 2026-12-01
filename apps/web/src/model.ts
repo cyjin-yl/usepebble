@@ -1,6 +1,6 @@
 export type Capability = 'switch' | 'frame' | 'hid' | 'power' | 'pair' | 'disconnect'
 export type Channel = {
-  id: number; label: string; target_id: string | null; width: number | null; height: number | null;
+  id: number; label: string; target_id: string | null; target_name?: string | null; width: number | null; height: number | null;
   power_enabled: boolean | null; connected: boolean | null;
   capabilities: Record<Capability, boolean>; reasons: Partial<Record<Capability, string>>;
 }
@@ -11,9 +11,13 @@ export type Operator = { run: Run | null; events: Trace[]; vlm: { available: boo
 export type Hid = { action: 'press_key'; key: string } | { action: 'type_text'; text: string } |
   { action: 'tap_absolute'; x: number; y: number } | { action: 'move_relative'; dx: number; dy: number }
 
-export async function request<T>(path: string, body?: object, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, body === undefined ? { signal, cache: 'no-store' } : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+export type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE'
+export async function request<T>(path: string, body?: object, signal?: AbortSignal, method?: Method, headers: Record<string, string> = {}): Promise<T> {
+  const response = await fetch(path, {
+    method: method ?? (body === undefined ? 'GET' : 'POST'),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10000)]) : AbortSignal.timeout(10000), cache: 'no-store',
+    headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
     const detail: unknown = await response.json().then((value) => value.detail).catch(() => undefined)
@@ -39,7 +43,7 @@ export const demoTrace: Trace[] = [
   { id: 'frame', at: '10:41:13', source: 'Receiver', channel_id: 1, kind: 'frame', message: 'Received 1440 × 900 sample frame' },
 ]
 export const demoOperator = (): Operator => ({ run: null, events: demoTrace, vlm: { available: false } })
-export const targetName = (channel: Channel) => channel.target_id ?? 'Unassigned'
+export const targetName = (channel: Channel) => channel.target_name ?? channel.target_id ?? 'Unassigned'
 export const connectionLabel = (channel: Channel) => channel.connected === true ? 'Connected' :
   channel.connected === null && channel.target_id ? 'Connection unknown' :
     channel.power_enabled === false ? 'Rail off' : channel.target_id ? 'Disconnected' : 'Unconfigured'
@@ -49,3 +53,30 @@ export function timeLabel(at: Trace['at']) {
   const time = new Date(typeof at === 'number' && at < 1e12 ? at * 1000 : at)
   return Number.isNaN(time.getTime()) ? '—' : time.toLocaleTimeString('en-GB', { hour12: false })
 }
+
+export type Companion = {
+  enrolled: boolean; online: boolean; capabilities: { casting?: boolean; platform?: string };
+  session: { state: string; detail?: string }; pending?: { id: string; action: string } | null;
+}
+export type Device = {
+  id: string; name: string; kind: string; width: number; height: number;
+  pinned: boolean; auto_connect: boolean; auto_cast: boolean;
+  bond_state: string; connected: boolean | null; channel: number | null; companion?: Companion;
+}
+export type Devices = {
+  mode: 'mock' | 'serial'; active_device: string | null;
+  capacity: { paired_limit: number; paired_count: number; hardware_channels: number; active_limit: number; connected_count: number | null };
+  roaming: { enabled: boolean; idle_seconds: number; min_dwell_seconds: number };
+  capabilities: { register: boolean; connect: boolean; disconnect: boolean; roam: boolean };
+  devices: Device[];
+}
+export const demoDevices = (): Devices => ({
+  mode: 'mock', active_device: demoNames[0],
+  capacity: { paired_limit: 256, paired_count: 8, hardware_channels: 4, active_limit: 4, connected_count: 1 },
+  roaming: { enabled: false, idle_seconds: 30, min_dwell_seconds: 15 },
+  capabilities: { register: true, connect: true, disconnect: true, roam: true },
+  devices: [...demoNames, 'Studio laptop', 'Media PC', 'Living room tablet', 'Workshop PC'].map((name, index) => ({
+    id: name, name, kind: index === 2 || index === 6 ? 'mobile' : 'desktop', width: 1440, height: 900,
+    pinned: false, auto_connect: false, auto_cast: false, bond_state: 'simulated', connected: index === 0, channel: index === 0 ? 1 : null,
+  })),
+})

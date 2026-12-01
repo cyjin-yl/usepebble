@@ -1,5 +1,5 @@
 #include "pebble.h"
-#include "airkvm.h"
+#include "pebble_hid.h"
 
 #include <assert.h>
 #include <stdio.h>
@@ -19,7 +19,7 @@ struct fake_board {
     char events[128];
     unsigned written;
     uint8_t channels[8];
-    uint8_t frames[8][AK_MAX_FRAME];
+    uint8_t frames[8][PH_MAX_FRAME];
     size_t sizes[8];
 };
 
@@ -75,7 +75,7 @@ static bool write_and_drain(void *context, const uint8_t *frame, size_t len)
     struct fake_board *f = context;
     event(f, 'W');
     assert(f->routed && (f->ready & f->enabled & bit(f->routed)));
-    assert(f->written < 8 && len <= AK_MAX_FRAME);
+    assert(f->written < 8 && len <= PH_MAX_FRAME);
     f->channels[f->written] = f->routed;
     f->sizes[f->written] = len;
     memcpy(f->frames[f->written], frame, len);
@@ -127,12 +127,12 @@ static void test_independent_routes(void)
     assert(pb_enable(&pb, 3) == PB_LOCAL_OK);
     assert(pb_enable(&pb, 1) == PB_LOCAL_OK);
     assert(f.enabled == (bit(3) | bit(1)));
-    assert(pb_send(&pb, 3, AK_OP_KEYBOARD, key, sizeof(key)) == PB_NOT_READY);
+    assert(pb_send(&pb, 3, PH_OP_KEYBOARD, key, sizeof(key)) == PB_NOT_READY);
     assert(strcmp(f.events, "PPEPE?") == 0 && !f.written);
 
     f.ready = f.enabled;
-    assert(pb_send(&pb, 3, AK_OP_KEYBOARD, key, sizeof(key)) == PB_LOCAL_OK);
-    assert(pb_send(&pb, 1, AK_OP_MOUSE, mouse, sizeof(mouse)) == PB_LOCAL_OK);
+    assert(pb_send(&pb, 3, PH_OP_KEYBOARD, key, sizeof(key)) == PB_LOCAL_OK);
+    assert(pb_send(&pb, 1, PH_OP_MOUSE, mouse, sizeof(mouse)) == PB_LOCAL_OK);
     assert(strcmp(f.events, "PPEPE??PR?WP?PR?WP") == 0);
     assert(!f.routed && f.enabled == (bit(3) | bit(1)));
     assert(f.written == 2 && f.channels[0] == 3 && f.channels[1] == 1);
@@ -146,21 +146,21 @@ static void test_neutralize_and_validation(void)
     struct fake_board f = { .ready = 1, .enabled = 1 };
     assert(pb_init(&pb, &hal, &f) == PB_LOCAL_OK);
     const uint8_t invalid_pen[] = { 3, 0xff, 0x80, 0, 0 };
-    const uint8_t invalid_slot = 4;
-    assert(pb_send(&pb, 1, AK_OP_MOUSE, NULL, AK_MOUSE_LEN) == PB_INVALID);
+    const uint8_t invalid_slot[2] = { 4, 0 };
+    assert(pb_send(&pb, 1, PH_OP_MOUSE, NULL, PH_MOUSE_LEN) == PB_INVALID);
     assert(pb_send(&pb, 1, 0xff, NULL, 0) == PB_INVALID);
-    assert(pb_send(&pb, 1, AK_OP_SELECT_BOND, &invalid_slot, 1) == PB_INVALID);
-    assert(pb_send(&pb, 1, AK_OP_DIGITIZER, invalid_pen, sizeof(invalid_pen)) == PB_INVALID);
+    assert(pb_send(&pb, 1, PH_OP_SELECT_BOND, invalid_slot, sizeof(invalid_slot)) == PB_INVALID);
+    assert(pb_send(&pb, 1, PH_OP_DIGITIZER, invalid_pen, sizeof(invalid_pen)) == PB_INVALID);
     assert(pb_neutralize(&pb, 1, 0x8000, 0) == PB_INVALID);
     assert(strcmp(f.events, "P") == 0);
     assert(pb_neutralize(&pb, 1, 0x1234, 0x5678) == PB_LOCAL_OK);
     assert(f.written == 3 && f.enabled == 1 && !f.routed);
-    const uint8_t zero_keys[AK_KEYBOARD_LEN] = { 0 };
-    const uint8_t zero_mouse[AK_MOUSE_LEN] = { 0 };
+    const uint8_t zero_keys[PH_KEYBOARD_LEN] = { 0 };
+    const uint8_t zero_mouse[PH_MOUSE_LEN] = { 0 };
     const uint8_t pen_up[] = { 0, 0x34, 0x12, 0x78, 0x56 };
-    assert(f.frames[0][3] == AK_OP_KEYBOARD && memcmp(f.frames[0] + 6, zero_keys, sizeof(zero_keys)) == 0);
-    assert(f.frames[1][3] == AK_OP_MOUSE && memcmp(f.frames[1] + 6, zero_mouse, sizeof(zero_mouse)) == 0);
-    assert(f.frames[2][3] == AK_OP_DIGITIZER && memcmp(f.frames[2] + 6, pen_up, sizeof(pen_up)) == 0);
+    assert(f.frames[0][3] == PH_OP_KEYBOARD && memcmp(f.frames[0] + 6, zero_keys, sizeof(zero_keys)) == 0);
+    assert(f.frames[1][3] == PH_OP_MOUSE && memcmp(f.frames[1] + 6, zero_mouse, sizeof(zero_mouse)) == 0);
+    assert(f.frames[2][3] == PH_OP_DIGITIZER && memcmp(f.frames[2] + 6, pen_up, sizeof(pen_up)) == 0);
 }
 
 static void test_route_and_tx_faults(void)
@@ -168,12 +168,12 @@ static void test_route_and_tx_faults(void)
     struct pb_controller pb;
     struct fake_board f = { .ready = 1, .enabled = 1, .power_lost_on_route = true };
     assert(pb_init(&pb, &hal, &f) == PB_LOCAL_OK);
-    assert(pb_send(&pb, 1, AK_OP_PAIR, NULL, 0) == PB_NOT_READY);
+    assert(pb_send(&pb, 1, PH_OP_PAIR, NULL, 0) == PB_NOT_READY);
     assert(!f.routed && !f.written && !pb.faulted);
     f.power_lost_on_route = false;
     f.ready = 1;
     f.route_fails = true;
-    assert(pb_send(&pb, 1, AK_OP_PAIR, NULL, 0) == PB_IO_FAULT);
+    assert(pb_send(&pb, 1, PH_OP_PAIR, NULL, 0) == PB_IO_FAULT);
     assert(!f.routed && !f.written && pb.faulted);
     assert(pb_enable(&pb, 2) == PB_IO_FAULT && f.enabled == 1);
 
@@ -204,14 +204,14 @@ static void test_explicit_disable(void)
     assert(pb_disable(&pb, 4, false) == PB_NOT_AUTHORIZED);
     assert(strcmp(f.events, "P") == 0 && f.enabled == 9);
 
-    assert(pb_send(&pb, 4, AK_OP_PAIR, NULL, 0) == PB_LOCAL_OK);
+    assert(pb_send(&pb, 4, PH_OP_PAIR, NULL, 0) == PB_LOCAL_OK);
     assert(pb_disable(&pb, 4, true) == PB_LOCAL_OK);
     assert(strcmp(f.events, "P?PR?WPDPO") == 0 && f.written == 1);
     assert(f.enabled == bit(1) && !f.routed);
     assert(pb_disable(&pb, 4, true) == PB_LOCAL_OK);
     assert(f.enabled == bit(1) && f.written == 1);
-    assert(pb_send(&pb, 4, AK_OP_PAIR, NULL, 0) == PB_NOT_READY);
-    assert(pb_send(&pb, 1, AK_OP_PAIR, NULL, 0) == PB_LOCAL_OK);
+    assert(pb_send(&pb, 4, PH_OP_PAIR, NULL, 0) == PB_NOT_READY);
+    assert(pb_send(&pb, 1, PH_OP_PAIR, NULL, 0) == PB_LOCAL_OK);
     assert(f.written == 2 && f.channels[1] == 1);
 }
 
@@ -231,6 +231,42 @@ static void test_disable_faults(void)
         assert(pb_disable(&pb, 2, true) == PB_IO_FAULT);
         assert(strcmp(f.events, events[failure]) == 0);
     }
+}
+
+static void test_sku_capacity_and_safe_reduction(void)
+{
+    for (uint8_t fitted = 1; fitted <= PB_CHANNELS; ++fitted) {
+        struct pb_controller pb;
+        struct fake_board f = { 0 };
+        assert(pb_init_sku(&pb, &hal, &f, fitted, fitted) == PB_LOCAL_OK);
+        assert(pb_enable(&pb, fitted) == PB_LOCAL_OK);
+        assert(pb_enable(&pb, fitted + 1u) == PB_INVALID);
+        assert(pb_set_active_limit(&pb, fitted + 1u, true) == PB_INVALID);
+        f.ready = f.enabled;
+        if (fitted > 1) {
+            assert(pb_set_active_limit(&pb, 1, false) == PB_NOT_AUTHORIZED);
+            assert(pb.active_limit == fitted && f.enabled);
+            assert(pb_set_active_limit(&pb, 1, true) == PB_LOCAL_OK);
+            assert(pb.active_limit == 1 && !f.enabled);
+            assert(f.written == 3 && f.frames[0][3] == PH_OP_KEYBOARD);
+            assert(f.frames[1][3] == PH_OP_MOUSE && f.frames[2][3] == PH_OP_DIGITIZER);
+            assert(pb_enable(&pb, fitted) == PB_INVALID);
+            assert(pb_set_active_limit(&pb, fitted, true) == PB_LOCAL_OK);
+            assert(pb_enable(&pb, fitted) == PB_LOCAL_OK);
+        }
+    }
+    struct pb_controller pb;
+    struct fake_board f = { 0 };
+    assert(pb_init_sku(&pb, &hal, &f, 0, 1) == PB_INVALID);
+    assert(pb_init_sku(&pb, &hal, &f, 5, 4) == PB_INVALID);
+    assert(pb_init_sku(&pb, &hal, &f, 1, 2) == PB_INVALID);
+    assert(pb_init_sku(&pb, &hal, &f, 2, 2) == PB_LOCAL_OK);
+    assert(pb_enable(&pb, 2) == PB_LOCAL_OK);
+    f.ready = f.enabled;
+    f.tx_fails = true;
+    assert(pb_set_active_limit(&pb, 1, true) == PB_IO_FAULT);
+    assert(pb.active_limit == 2 && f.enabled == bit(2) && pb.faulted);
+    assert(!strchr(f.events, 'O')); /* failure never powers off before release */
 }
 
 static void test_button_clicks(void)
@@ -308,6 +344,7 @@ int main(void)
     test_explicit_disable();
     test_disable_faults();
     test_button_clicks();
+    test_sku_capacity_and_safe_reduction();
     test_button_boundaries();
     puts("pebble: route and wire frames, neutral release, confirmed power-off and button tests passed");
     return 0;

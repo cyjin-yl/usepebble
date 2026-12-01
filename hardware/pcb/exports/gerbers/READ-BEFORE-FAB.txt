@@ -1,1 +1,0 @@
-CAD gates passed. Verify stack-up, impedances, sourcing and assembly rotation before any order.

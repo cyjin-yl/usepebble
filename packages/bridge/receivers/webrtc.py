@@ -167,13 +167,13 @@ def main():
         parser.error("fps must be 1–30")
     if not 1 <= args.port <= 65535:
         parser.error("port must be 1–65535")
-    token = os.environ.get("AIRKVM_WEBRTC_TOKEN", "")
+    token = os.environ.get("PEBBLE_WEBRTC_TOKEN", "")
     try:
         loopback = ipaddress.ip_address(args.host).is_loopback
     except ValueError:
         loopback = args.host == "localhost"
     if not loopback and not token:
-        parser.error("set AIRKVM_WEBRTC_TOKEN when binding outside loopback")
+        parser.error("set PEBBLE_WEBRTC_TOKEN when binding outside loopback")
     try:
         args.capture_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:

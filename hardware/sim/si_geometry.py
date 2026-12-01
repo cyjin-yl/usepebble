@@ -6,25 +6,35 @@ import re
 import xml.etree.ElementTree as ET
 
 PEBBLE = Path(__file__).resolve().parents[1] / 'pcb'
-PCB = PEBBLE / 'AirKVM-Pebble.kicad_pcb'
-XML = PEBBLE / 'exports/AirKVM-Pebble.xml'
+PCB = PEBBLE / 'Pebble.kicad_pcb'
+XML = PEBBLE / 'exports/Pebble.xml'
 LAYER_ORDER = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
 
 
 def sexpr(text):
     stack = []
+    root = None
     for token in re.finditer(r'"(?:[^"\\]|\\.)*"|[^\s()"]+|[()]', text):
         value = token[0]
         if value == '(':
+            if root is not None:
+                raise ValueError('trailing data after KiCad expression')
             stack.append([])
         elif value == ')':
+            if not stack:
+                raise ValueError('unbalanced KiCad expression')
             result = stack.pop()
             if not stack:
-                return result
-            stack[-1].append(result)
+                root = result
+            else:
+                stack[-1].append(result)
         else:
+            if not stack:
+                raise ValueError('data outside KiCad expression')
             stack[-1].append(value.strip('"'))
-    raise ValueError('incomplete KiCad PCB')
+    if stack or root is None:
+        raise ValueError('incomplete KiCad PCB')
+    return root
 
 
 def items(node, name):
@@ -45,15 +55,37 @@ def pad_xy(offset, angle, local):
     return (round(offset[0] + c*x + s*y, 6), round(offset[1] - s*x + c*y, 6))
 
 
+def point_in_pad(point, center, size, angle, shape='rect', margin=1e-6):
+    """Test a rotated pad instead of its circumscribed circle.
+
+    Round-rectangle corners are conservatively treated as rectangular; native
+    KiCad connectivity/DRC remains authoritative. Circle and oval tests are exact.
+    """
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    dx, dy = point[0] - center[0], point[1] - center[1]
+    x, y = abs(c * dx - s * dy), abs(s * dx + c * dy)
+    hx, hy = size[0] / 2 + margin, size[1] / 2 + margin
+    if shape == 'circle':
+        return (x / hx) ** 2 + (y / hy) ** 2 <= 1
+    if shape == 'oval':
+        r = min(hx, hy)
+        return max(x - (hx - r), 0) ** 2 + max(y - (hy - r), 0) ** 2 <= r * r
+    if shape not in {'rect', 'roundrect'}:
+        raise ValueError(f'unsupported pad geometry: {shape}')
+    return x <= hx and y <= hy
+
+
 class Board:
-    def __init__(self):
-        pcb = sexpr(PCB.read_text())
-        xml = ET.parse(XML)
+    def __init__(self, pcb_path=PCB, netlist_path=XML):
+        pcb = sexpr(Path(pcb_path).read_text())
+        xml = ET.parse(netlist_path)
+        self.raw = pcb
         self.values = {c.get('ref'): c.findtext('value') for c in xml.findall('./components/comp')}
         self.net_names = {n[1]: n[2] for n in items(pcb, 'net')}
         self.xml_nets = {f'{p.get("ref")}:{p.get("pin")}': n.get('name')
                          for n in xml.findall('./nets/net') for p in n}
         self.pads = {}
+        self.pad_shapes = {}
         for fp in items(pcb, 'footprint'):
             ref = next(p[2] for p in items(fp, 'property') if p[1] == 'Reference')
             loc = floats(fp, 'at')
@@ -61,8 +93,10 @@ class Board:
             for p in items(fp, 'pad'):
                 net = next(items(p, 'net'), None)
                 if net:
+                    at = floats(p, 'at')
                     self.pads[f'{ref}:{p[1]}'] = (net[2], pad_xy(loc, loc[2] if len(loc) > 2 else 0,
-                                                            floats(p, 'at')), floats(p, 'size'), layer)
+                                                            at), floats(p, 'size'), layer)
+                    self.pad_shapes[f'{ref}:{p[1]}'] = (p[3], at[2] if len(at) > 2 else 0)
         self.graph = {}
         for s in items(pcb, 'segment'):
             name = self.net_names[one(s, 'net')[1]]
@@ -99,10 +133,12 @@ class Board:
 
     def endpoint(self, pin, graph):
         _, point, size, layer = self.pads[pin]
-        candidates = [p for p in graph if p[2] == layer]
+        shape, angle = self.pad_shapes[pin]
+        candidates = [p for p in graph if p[2] == layer and
+                      point_in_pad(p[:2], point, size, angle, shape)]
+        if not candidates:
+            raise ValueError(f'{pin}: no track vertex inside SMD pad {point}')
         nearest = min(candidates, key=lambda p: math.dist(p[:2], point))
-        if math.dist(nearest[:2], point) > math.hypot(*size)/2 + 1e-6:
-            raise ValueError(f'{pin}: no track vertex at SMD pad {point}; nearest {nearest}')
         return nearest
 
     def paths(self, source, *targets):
