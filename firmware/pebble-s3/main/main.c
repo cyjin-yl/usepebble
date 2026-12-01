@@ -17,6 +17,8 @@
 #include "pebble.h"
 #include "pebble_recovery.h"
 #include "recovery_http.h"
+#include "radio_gateway.h"
+#include "pebble_gateway.h"
 
 #if !CONFIG_IDF_TARGET_ESP32S3 || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || \
     !CONFIG_ESPTOOLPY_FLASHSIZE_8MB || CONFIG_SPIRAM || !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || \
@@ -117,7 +119,7 @@ static bool ota_health_window(const esp_partition_t *running)
 
 static void status(void)
 {
-    printf("fitted_channels=%u radio_gateway=unavailable\n", (unsigned)CONFIG_PEBBLE_FITTED_CHANNELS);
+    printf("fitted_channels=%u radio_gateway=usb-local-v1 ble_ack=unavailable\n", (unsigned)CONFIG_PEBBLE_FITTED_CHANNELS);
     const esp_partition_t *running = esp_ota_get_running_partition();
     const esp_partition_t *boot = esp_ota_get_boot_partition();
     esp_ota_img_states_t state;
@@ -130,7 +132,12 @@ static void status(void)
 
 static void command(const char *line)
 {
-    if (!strcmp(line, "status")) {
+    char reply[PB_GATEWAY_LINE_MAX];
+    if (pebble_radio_gateway_command(line, reply, sizeof(reply))) {
+        puts(reply);
+    } else if (!strncmp(line, PB_GATEWAY_PREFIX, sizeof(PB_GATEWAY_PREFIX) - 1)) {
+        puts("Invalid gateway frame.");
+    } else if (!strcmp(line, "status")) {
         status();
     } else if (!strcmp(line, "ap")) {
         if (!factory || gpio_get_level(PB_USB_PRESENT_N)) {
@@ -167,14 +174,23 @@ static void run_console(void)
     }
     usb_serial_jtag_vfs_use_driver();
     puts("Pebble recovery console; type status or help.");
-    char line[32];
+    char line[PB_GATEWAY_LINE_MAX];
     size_t length = 0;
     bool rejected = false;
+    uint32_t last_input_ms = now_ms();
     struct pb_button button;
     pb_button_init(&button, gpio_get_level(PB_PAIR_GPIO), (uint32_t)(esp_timer_get_time() / 1000));
     for (;;) {
         uint8_t data[32];
         const int got = usb_serial_jtag_read_bytes(data, sizeof(data), pdMS_TO_TICKS(10));
+        /* A disconnected host must not leave a half-frame waiting for a
+         * future writer's newline. Human recovery commands keep normal typing
+         * behavior; only machine-prefixed input has the bounded byte window. */
+        if (length && line[0] == '@' && (uint32_t)(now_ms() - last_input_ms) > 250u) {
+            length = 0;
+            rejected = false;
+        }
+        if (got > 0) last_input_ms = now_ms();
         for (int i = 0; i < got; ++i) {
             const uint8_t ch = data[i];
             if (ch == '\r' || ch == '\n') {
@@ -214,5 +230,6 @@ void app_main(void)
         ESP_LOGE(TAG, "OTA boot health failed; rebooting without confirmation");
         esp_restart();
     }
+    pebble_radio_gateway_init(board_ready, !factory);
     run_console();
 }

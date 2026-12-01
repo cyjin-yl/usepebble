@@ -1,6 +1,6 @@
 # Pebble: ESP32-S3 control interface
 
-Pebble is a thin HID forwarder: one ESP32-S3 selects among one to four independently powered CH582F BLE radios. Video capture, vision, and the Agent Slot run elsewhere. This directory contains the portable forwarding core and a separate ESP-IDF factory recovery/reference probation app. The recovery app never powers a radio, implements no HID transport, and is not a claim of hardware bring-up.
+Pebble is a thin HID forwarder: one ESP32-S3 selects among one to four independently powered CH582F BLE radios. Video capture, vision, and the Agent Slot run elsewhere. This directory contains the portable forwarding core and a separate ESP-IDF factory recovery/reference probation app. Factory recovery never powers a radio. Normal OTA execution now includes a [USB local-ACK gateway](../../docs/usb-gateway.md) with the actual ESP GPIO/UART adapter; its local operating profile is disabled by default pending measured power/startup qualification. This is not a claim of hardware bring-up.
 
 ## Build and try the factory path
 
@@ -23,7 +23,7 @@ The checked-in defaults target the A0 BOM's `ESP32-S3-MINI-1-N8`: 8 MiB flash an
 - The linked `bootloader_after_init` hook reads GPIO2 before the normal OTA selector or any application starts. Except on a deep-sleep wake, a five-second sampled low (5 ms sample interval, after an initial 5 ms settle) boots **only** the verified factory image. Forced recovery does not read or modify OTA selection and cannot fall through to third-party code if factory is missing or invalid; use the GPIO0/EN ROM download path in that case. The 9 s boot RTC watchdog is refreshed once before sampling and again before factory image validation; it is not fed in the sampling loop.
 - ESP-IDF's CRC-checked reserved RTC FAST memory counts loaded app starts, including factory, before application entry. If three prior starts did not clear that count, the next boot goes directly to factory. A verified successful stage clears it as well. The ESP32-S3 ROM aliases some chip-level brownouts and super-watchdog resets with cold power-on (`0x01`); this code clears the record for that code and the system brownout code (`0x0f`). All other reasons retain the count if its CRC remains valid. Deep sleep skips the physical gesture but still honors the streak. Power loss or corrupted RTC contents cannot disable the independent physical route. A bootloader failure before an image reaches the load step is not counted as an application start.
 - Compatible apps using ESP-IDF must reserve the same RTC configuration, use the RTC API on CPU0 and only confirm/clear after their own successful health checks. The open developer build has no Secure Boot, flash encryption, immutable factory partition, or hardware write protection against arbitrary privileged app code. An owner-built image can confirm itself early, disable watchdogs, alter RTC state or overwrite recovery. The checksum proves bytes, not publisher authority or app behavior.
-- Built-in USB is **USB Serial/JTAG CDC**, not TinyUSB or a CH ISP bridge. No OLED rendering, normal-app Wi-Fi upload, host MCP command, raw CDC transfer, or actual radio UART/power HAL is shipped by this project. There is no per-radio power-good on A0. USB enumeration, GPIO/I²C timing, AP/WPA2 behavior, OTA/rollback and ROM recovery under interrupted power still require bench testing.
+- Built-in USB is **USB Serial/JTAG CDC**, not TinyUSB or a CH ISP bridge. The normal application ships the bounded USB gateway and GPIO/UART radio HAL described below. Factory recovery keeps every radio off. There is no OLED rendering, normal-app Wi-Fi upload, raw OTA CDC transfer, or BLE return path. There is no per-radio power-good on A0. USB enumeration, GPIO/I²C timing, AP/WPA2 behavior, OTA/rollback and ROM recovery under interrupted power still require bench testing.
 
 ## Pinout and local controls
 
@@ -76,7 +76,7 @@ make -C firmware/pebble-s3 test
 make -C firmware/ch58x-hid test
 ```
 
-[`include/pebble.h`](include/pebble.h) declares the HAL for the ESP32-S3 adapter, including the required `drain_tx` and `disable_power` hooks. The C core shares the existing CH58x v1 opcode constants and CRC routine. Host tests cover exact v1 frames, neutral reports, independent load-switch control, UART drain/park ordering and failures, and button debounce, click deadlines, and tick wraparound. The ESP-IDF GPIO/ADC/I²C/UART adapters, physical power sequencing and board behavior, OLED/pogo, BLE connection, and trusted transport have not been exercised on hardware.
+[`include/pebble.h`](include/pebble.h) declares the HAL for the ESP32-S3 adapter, including the required `drain_tx` and `disable_power` hooks. The C core shares the existing CH58x v1 opcode constants and CRC routine. Host tests cover exact v1 frames, neutral reports, independent load-switch control, UART drain/park ordering and failures, and button debounce, click deadlines, and tick wraparound. The USB/GPIO/UART gateway is compiled against ESP-IDF and tested through the host-to-C protocol path. Physical USB/GPIO/UART behavior, startup qualification, ADC monitoring, OLED/pogo and BLE connections have not been exercised on hardware.
 
 ## One-to-four-channel product variants
 
@@ -99,6 +99,7 @@ release. Tests exercise all four fitted counts and failure before power-off.
 
 The CH core now supports 128/256 persistent bond identities through the board
 HAL; that capacity is independent of the number of fitted radios. A0 still
-has TX-only radio links and the factory app does not implement the host HID
-or BLE-status gateway. Host automatic roaming therefore remains unavailable
-for real A0 hardware until that acknowledged path is implemented.
+has TX-only radio links. Its normal application implements the USB local
+HID/power gateway, while factory recovery only reports status. Host automatic
+roaming remains unavailable because no BLE-status return path exists. See the
+[USB gateway protocol and operating profile](../../docs/usb-gateway.md).

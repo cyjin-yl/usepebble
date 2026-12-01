@@ -12,21 +12,23 @@ from .client import endpoint_url
 LOG = logging.getLogger("pebble.cast")
 
 
-async def send_video(offer_url: str, source: str, *, source_format: str | None = None,
-                     options: dict[str, str] | None = None, token: str = "",
-                     duration: float = 3600, stopped: asyncio.Event | None = None,
-                     loop_file: bool = False) -> None:
-    # The resident supervisor never imports these optional/heavy modules.
+async def send_track(offer_url: str, track, *, token: str = "", duration: float = 3600,
+                     stopped: asyncio.Event | None = None) -> None:
+    """Send one owned video track; always stop it when the session ends."""
     import aiohttp
     from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription
-    from aiortc.contrib.media import MediaPlayer
 
     stopped = stopped or asyncio.Event()
     peer = RTCPeerConnection(RTCConfiguration(iceServers=[]))
-    player = None
     deadline = None
     failure = None
     connected = asyncio.Event()
+
+    @track.on("ended")
+    def capture_ended():
+        nonlocal failure
+        failure = "Capture stream ended"
+        stopped.set()
 
     @peer.on("connectionstatechange")
     async def connection_state():
@@ -39,13 +41,7 @@ async def send_video(offer_url: str, source: str, *, source_format: str | None =
             stopped.set()
 
     try:
-        # Only this configured local source is opened; the control server supplies no media URL.
-        player = MediaPlayer(source, format=source_format, options=options or {}, timeout=10, loop=loop_file)
-        if player.video is None:
-            raise ValueError("configured source has no video track")
-        if player.audio is not None:
-            player.audio.stop()
-        peer.addTrack(player.video)
+        peer.addTrack(track)
         async with asyncio.timeout(20):
             await peer.setLocalDescription(await peer.createOffer())
             offer = {"type": peer.localDescription.type, "sdp": peer.localDescription.sdp}
@@ -77,12 +73,29 @@ async def send_video(offer_url: str, source: str, *, source_format: str | None =
         if deadline is not None:
             deadline.cancel()
             await asyncio.gather(deadline, return_exceptions=True)
-        if player is not None:
-            if player.video is not None:
-                player.video.stop()
-            if player.audio is not None:
-                player.audio.stop()
+        track.stop()
         await peer.close()
+
+
+async def send_video(offer_url: str, source: str, *, source_format: str | None = None,
+                     options: dict[str, str] | None = None, token: str = "",
+                     duration: float = 3600, stopped: asyncio.Event | None = None,
+                     loop_file: bool = False) -> None:
+    # The resident supervisor never imports these optional/heavy modules.
+    from aiortc.contrib.media import MediaPlayer
+
+    # Only this configured local source is opened; the control server supplies no media URL.
+    player = MediaPlayer(source, format=source_format, options=options or {}, timeout=10, loop=loop_file)
+    try:
+        if player.video is None:
+            raise ValueError("configured source has no video track")
+        if player.audio is not None:
+            player.audio.stop()
+        await send_track(offer_url, player.video, token=token, duration=duration, stopped=stopped)
+    finally:
+        for track in (player.video, player.audio):
+            if track is not None:
+                track.stop()
 
 
 def main():

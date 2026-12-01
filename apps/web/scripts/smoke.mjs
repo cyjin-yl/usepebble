@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { gatewaySmoke } from './gateway-smoke.mjs'
 
 const project = new URL('../', import.meta.url)
 const entries = Object.entries(JSON.parse(await readFile(new URL('package-lock.json', project), 'utf8')).packages)
@@ -152,6 +153,7 @@ try {
     assert.deepEqual(errors, [])
     console.log('Host bridge smoke passed: HTTP channel selection, WebSocket PNG, HID, remembered device CRUD, pinned connection, 2/4 capacity, roaming control, search and mobile layout; browser errors: 0.')
   }
+  await gatewaySmoke(browser, base)
   console.log(`Screenshot: ${screenshot}`)
 } finally {
   await browser?.close()

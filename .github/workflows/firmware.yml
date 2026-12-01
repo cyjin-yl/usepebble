@@ -1,0 +1,52 @@
+name: ESP32 firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  esp32s3:
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.4.4
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [safe-defaults, qualification-fixture]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile bootloader, recovery and USB radio gateway
+        shell: bash
+        working-directory: firmware/pebble-s3
+        env:
+          BUILD_PROFILE: ${{ matrix.profile }}
+        run: |
+          . /opt/esp/idf/export.sh
+          if [ "$BUILD_PROFILE" = qualification-fixture ]; then
+            # Exercise the compiled GPIO/UART path. These fixture values are
+            # not evidence of a qualified supply or measured startup timing.
+            cat > /tmp/pebble-ci.defaults <<'EOF'
+          CONFIG_PEBBLE_QUALIFIED_CHANNELS=2
+          CONFIG_PEBBLE_RADIO_STARTUP_GUARD_MS=1000
+          EOF
+            idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;/tmp/pebble-ci.defaults" build
+          else
+            idf.py build
+          fi
+          idf.py size
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: esp32s3-${{ matrix.profile }}
+          path: |
+            firmware/pebble-s3/build/pebble_factory.bin
+            firmware/pebble-s3/build/pebble_factory.elf
+            firmware/pebble-s3/build/bootloader/bootloader.bin
+            firmware/pebble-s3/build/partition_table/partition-table.bin
+            firmware/pebble-s3/sdkconfig

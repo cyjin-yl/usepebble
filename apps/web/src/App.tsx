@@ -8,7 +8,7 @@ import {
   ShadcnDialogRoot, ShadcnDialogTrigger, ShadcnDialogContent, ShadcnDialogTitle, ShadcnDialogDescription, ShadcnDialogMask,
   ShadcnLabelRoot, ShadcnInputRoot, ShadcnTextareaRoot, ShadcnTooltipRoot, ShadcnTooltipTrigger, ShadcnTooltipContent,
 } from '../proto-ui/components/react'
-import { connectionLabel, demoChannels, demoDevices, demoOperator, request, targetName, timeLabel, type Channel, type Channels, type Devices, type Hid, type Method, type Operator, type Trace } from './model'
+import { connectionLabel, demoChannels, demoDevices, demoOperator, effectMessage, request, targetName, timeLabel, type Channel, type Channels, type Devices, type Hid, type Method, type Operator, type Trace } from './model'
 import { DeviceManager } from './Devices'
 
 type Mode = 'checking' | 'bridge' | 'demo' | 'lost'
@@ -213,11 +213,11 @@ export function App() {
       } else {
         const result = await request<{ effect: string }>(`/api/channels/${id}/${action}`, action === 'power' ? { enabled } : {}, undefined, undefined, targetHeader(active))
         const state = await request<Channels>('/api/channels')
-        setData(state); setMessage(result.effect === 'uart_submitted' ? 'UART write completed. Device response is not available.' : 'Request accepted by bridge.')
+        setData(state); setMessage(effectMessage(result.effect))
       }
     })
   }
-  const hidEnabled = !!active?.capabilities.hid && usable && !running && (!simulated || active.power_enabled !== false)
+  const hidEnabled = !!active?.capabilities.hid && usable && !running && active.power_enabled !== false
   function input(action: Hid, onSuccess?: () => void) {
     if (!active || !hidEnabled) return
     const id = active.id
@@ -225,7 +225,10 @@ export function App() {
       if (demo) {
         const label = action.action === 'press_key' ? `Pressed ${action.key}` : action.action === 'type_text' ? `Typed ${action.text.length} characters` : action.action === 'tap_absolute' ? 'Tapped the viewport' : 'Moved the pointer'
         append(id, 'hid', label)
-      } else await request(`/api/channels/${id}/actions`, action, undefined, undefined, targetHeader(active))
+      } else {
+        const result = await request<{ effect: string }>(`/api/channels/${id}/actions`, action, undefined, undefined, targetHeader(active))
+        setMessage(effectMessage(result.effect))
+      }
       onSuccess?.()
     })
   }
@@ -300,6 +303,7 @@ export function App() {
             <div className="relay-buttons"><Button {...rhea} size="sm" variant="outline" disabled={!usable || pending || running || !active?.capabilities.pair} onClick={() => relay('pair')}><Bluetooth size={14} aria-hidden="true" /> Pair</Button>
               <Button {...rhea} size="sm" variant="outline" disabled={!usable || pending || running || !active?.capabilities.disconnect || active.connected === false} onClick={() => relay('disconnect')}>Disconnect</Button></div>
             {!simulated && active && !active.capabilities.power && <p className="control-note">{active.reasons.power ?? 'Rail control is unavailable.'}</p>}
+            {!simulated && active?.gateway?.local_only && <p className="control-note">{!active.gateway.available ? active.gateway.error : active.gateway.faulted ? 'The gateway stopped forwarding after a hardware error.' : !active.gateway.power_qualified ? 'Radio power is disabled until the supply has been qualified.' : 'Power state reports the local switch. Bluetooth connection and delivery remain unverified.'}</p>}
             <ShadcnTabsRoot {...rhea} defaultValue="input" className="inspector-tabs">
               <ShadcnTabsList {...rhea} variant="line" a11yLabel="Control tools"><ShadcnTabsTrigger {...rhea} value="input">Input</ShadcnTabsTrigger><ShadcnTabsTrigger {...rhea} value="agent">Agent</ShadcnTabsTrigger></ShadcnTabsList>
               <ShadcnTabsContent {...rhea} value="input" className="tool-body">

@@ -18,6 +18,7 @@ from .actions import Action, HIDAction, Input, Slot, StartPairing
 from .frames import FileFrame, FrameUnavailable, MockScreen
 from .errors import BridgeError
 from .devices import DeviceRecord, DeviceRegistry, DeviceUpdate, ProductUpdate, RoamingPolicy
+from .gateway import GatewayChannel, USBController
 
 log = logging.getLogger(__name__)
 
@@ -40,7 +41,7 @@ TARGETS = (
 
 
 ChannelID = Annotated[int, Field(strict=True, ge=1, le=4)]
-NO_POWER = "Pebble A0 has no shipped host gateway for its radio load switches."
+NO_POWER = "No Pebble USB gateway is configured for this physical channel."
 NO_DISCONNECT = "Pebble A0 has no host gateway acknowledging BLE disconnection."
 NO_PAIR = "Pairing is UART-wide and requires an explicitly configured dedicated direct CH58x UART."
 
@@ -56,6 +57,7 @@ class SerialConfig(Input):
     height: int | None = Field(default=None, gt=0, le=8192)
     channel: ChannelID | None = None
     direct_ch58x: bool = False
+    transport: Literal["ch58x", "pebble_usb"] = "ch58x"
 
 
 class SerialChannel:
@@ -120,11 +122,11 @@ def _reports(action: dict) -> list[bytes]:
 class Target:
     info: TargetInfo
     frame_source: FileFrame | MockScreen | None = None
-    channel: SerialChannel | None = None
+    channel: SerialChannel | GatewayChannel | None = None
     slot: int | None = None
     direct_ch58x: bool = False
 
-    def serial_channel(self) -> SerialChannel:
+    def serial_channel(self) -> SerialChannel | GatewayChannel:
         if self.channel is None:
             raise BridgeError(503, f"UART input for {self.info.id} is not configured")
         return self.channel
@@ -136,7 +138,7 @@ class TargetService:
             raise ValueError("PEBBLE_MODE must be auto, mock, or serial")
         self.mode = mode
         self._targets: dict[str, Target] = {}
-        self._channels: dict[str, SerialChannel] = {}
+        self._channels: dict[str, SerialChannel | USBController] = {}
         self._active_lock = Lock()
         self._command_lock = RLock()
         self._operator: object | None = None
@@ -174,6 +176,8 @@ class TargetService:
                 self._channel_targets[settings.channel] = info.id
             if settings.direct_ch58x and (settings.channel is None or not settings.serial_port):
                 raise ValueError(f"{info.id}: direct_ch58x requires an explicit channel and serial_port")
+            if settings.transport == "pebble_usb" and (settings.channel is None or not settings.serial_port or settings.direct_ch58x):
+                raise ValueError(f"{info.id}: pebble_usb requires channel and serial_port, without direct_ch58x")
             frame = FileFrame(config_dir / settings.frame_png, (info.width, info.height)) if settings.frame_png else None
             channel = None
             if settings.slot is not None and not settings.serial_port:
@@ -182,10 +186,15 @@ class TargetService:
                 port = settings.serial_port
                 channel = self._channels.get(port)
                 if channel is None:
-                    channel = self._channels[port] = SerialChannel(port, settings.baudrate)
+                    channel = self._channels[port] = (USBController if settings.transport == "pebble_usb" else SerialChannel)(port, settings.baudrate)
                 elif channel.baudrate != settings.baudrate:
                     raise ValueError(f"Shared UART {port} requires one baudrate")
-                channel_slots.setdefault(port, []).append(settings.slot)
+                if isinstance(channel, USBController) != (settings.transport == "pebble_usb"):
+                    raise ValueError(f"Shared port {port} cannot mix CH UART and Pebble USB protocols")
+                if isinstance(channel, USBController):
+                    channel = GatewayChannel(channel, settings.channel)
+                else:
+                    channel_slots.setdefault(port, []).append(settings.slot)
             self._targets[info.id] = Target(info, frame, channel, settings.slot, settings.direct_ch58x)
         for port, slots in channel_slots.items():
             if len(slots) > 1 and (None in slots or len(set(slots)) != len(slots)):
@@ -379,7 +388,7 @@ class TargetService:
         if self.mode == "serial" and (legacy or target.slot is not None):
             target.serial_channel().send([], target.slot)
             if target.slot is not None:
-                effect = "uart_submitted"
+                effect = "uart_drained" if isinstance(target.channel, GatewayChannel) else "uart_submitted"
         with self._active_lock:
             self._active = target.info.id
         self.devices.active_device = target.info.id
@@ -430,10 +439,19 @@ class TargetService:
 
     def list_channels(self) -> dict:
         with self._command_lock:
+            gateways = {}
+            for port, transport in self._channels.items():
+                if isinstance(transport, USBController):
+                    try:
+                        gateways[port] = transport.status()
+                    except BridgeError as exc:
+                        gateways[port] = {"version": 1, "available": False, "local_only": True,
+                            "source": "esp_gpio_latch", "ble_ack": False, "error": str(exc)}
             def describe(number: int) -> dict:
                 target = self._channel(number)
                 info = target.info if target is not None else None
                 reasons = {"power": NO_POWER, "disconnect": NO_DISCONNECT}
+                gateway, power = None, None
                 if target is None:
                     for control in ("switch", "frame", "hid", "pair"):
                         reasons[control] = "No target is configured for this physical channel."
@@ -442,16 +460,33 @@ class TargetService:
                         reasons["frame"] = "No display capture path is configured."
                     if self.mode == "serial" and target.channel is None:
                         reasons["hid"] = "No HID v1 UART is configured."
-                    if not target.direct_ch58x:
+                    if not target.direct_ch58x and not isinstance(target.channel, GatewayChannel):
                         reasons["pair"] = NO_PAIR
-                return {
+                    if isinstance(target.channel, GatewayChannel):
+                        gateway = gateways[target.channel.port]
+                        if not gateway["available"]:
+                            reasons.update({key: gateway["error"] for key in ("hid", "pair", "power")})
+                        elif gateway["faulted"]:
+                            reasons.update({key: "ESP UART/GPIO fault is latched." for key in ("hid", "pair", "power")})
+                        elif number > gateway["qualified_channels"] or number > gateway["active_limit"]:
+                            reasons.update({key: "Channel is disabled by the local board/power profile." for key in ("hid", "pair", "power")})
+                            power = bool(gateway["powered_mask"] & (1 << (number - 1)))
+                        else:
+                            reasons.pop("power", None)
+                            power = bool(gateway["powered_mask"] & (1 << (number - 1)))
+                            if not gateway["ready_mask"] & (1 << (number - 1)):
+                                reasons.update({key: "Radio is off or its startup guard has not elapsed." for key in ("hid", "pair")})
+                result = {
                     "id": number, "label": f"CH{number}", "target_id": info.id if info else None,
                     "target_name": info.name if info else None, "enabled": number <= self.devices.active_limit,
                     "width": info.width if info else None, "height": info.height if info else None,
-                    "power_enabled": None, "connected": None,
+                    "power_enabled": power, "connected": None,
                     "capabilities": {key: key not in reasons for key in ("switch", "frame", "hid", "power", "pair", "disconnect")},
                     "reasons": reasons,
                 }
+                if gateway is not None:
+                    result["gateway"] = gateway
+                return result
 
             with self._active_lock:
                 active = self.channel_for_target(self._active)
@@ -469,10 +504,21 @@ class TargetService:
             self._check_operator(None)
             self.check_channel_target(number, expected_target_id)
             target = self._channel(number)
-            if target is None or not target.direct_ch58x:
+            if target is None or not (target.direct_ch58x or isinstance(target.channel, GatewayChannel)):
                 raise BridgeError(501, NO_PAIR)
             self._apply(target, StartPairing(action="start_pairing"))
-        return {"ok": True, "channel_id": number, "effect": "uart_submitted"}
+        return {"ok": True, "channel_id": number, "effect": "uart_drained" if isinstance(target.channel, GatewayChannel) else "uart_submitted"}
+
+    def power_channel(self, number: int, enabled: bool, *, expected_target_id: str | None = None) -> dict:
+        with self._command_lock:
+            self._check_operator(None)
+            self.check_channel_target(number, expected_target_id)
+            target = self._channel(number)
+            if target is None or not isinstance(target.channel, GatewayChannel):
+                raise BridgeError(501, NO_POWER)
+            state = target.channel.controller.power(target.channel.number, enabled)
+            return {"ok": True, "channel_id": number, "power_enabled": bool(state["powered_mask"] & (1 << (number - 1))),
+                "connected": None, "gateway": state, "effect": "local_power_changed"}
 
     def reject_control(self, number: int, control: str):
         self._channel(number)
@@ -497,7 +543,8 @@ class TargetService:
             result = self._apply(self._target(device_id), action)
             self.devices.touch(device_id)
         result.pop("target_id")
-        return result | {"channel_id": number, "effect": "simulated" if self.mode == "mock" else "uart_submitted"}
+        effect = "simulated" if self.mode == "mock" else "uart_drained" if isinstance(self._target(device_id).channel, GatewayChannel) else "uart_submitted"
+        return result | {"channel_id": number, "effect": effect}
 
     def frame(self, target_id: str) -> bytes:
         frame = self._target(target_id).frame_source

@@ -2,8 +2,14 @@ export type Capability = 'switch' | 'frame' | 'hid' | 'power' | 'pair' | 'discon
 export type Channel = {
   id: number; label: string; target_id: string | null; target_name?: string | null; width: number | null; height: number | null;
   power_enabled: boolean | null; connected: boolean | null;
-  capabilities: Record<Capability, boolean>; reasons: Partial<Record<Capability, string>>;
+  capabilities: Record<Capability, boolean>; reasons: Partial<Record<Capability, string>>; gateway?: Gateway;
 }
+export type Gateway = {
+  version: 1; local_only: true; source: 'esp_gpio_latch'; ble_ack: false;
+} & ({
+  available: true; fitted_channels: number; active_limit: number; qualified_channels: number;
+  powered_mask: number; ready_mask: number; faulted: boolean; power_qualified: boolean;
+} | { available: false; error: string })
 export type Channels = { mode: 'mock' | 'serial'; active_channel: number | null; channels: Channel[] }
 export type Trace = { id: string | number; at: number | string; source: string; kind: string; message: string; channel_id?: number | null }
 export type Run = { id: string; title: string; status: string; detail: string }
@@ -47,6 +53,17 @@ export const targetName = (channel: Channel) => channel.target_name ?? channel.t
 export const connectionLabel = (channel: Channel) => channel.connected === true ? 'Connected' :
   channel.connected === null && channel.target_id ? 'Connection unknown' :
     channel.power_enabled === false ? 'Rail off' : channel.target_id ? 'Disconnected' : 'Unconfigured'
+
+export function effectMessage(effect: string) {
+  switch (effect) {
+    case 'uart_drained': return 'Pebble finished forwarding the input. Bluetooth delivery is unverified.'
+    case 'local_power_changed': return 'Local power switch updated. Bluetooth connection is unverified.'
+    case 'uart_submitted': return 'UART write completed. Device response is not available.'
+    case 'simulated': return 'Simulation completed.'
+    case 'host_selection': return 'Input channel selected.'
+    default: return 'Request accepted by bridge.'
+  }
+}
 
 export function timeLabel(at: Trace['at']) {
   if (typeof at === 'string' && /^\d\d:\d\d:\d\d$/.test(at)) return at

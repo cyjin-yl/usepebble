@@ -11,10 +11,12 @@ dependencies = []
 
 [project.optional-dependencies]
 webrtc = ["aiohttp>=3.12,<4", "aiortc>=1.14,<2"]
+wayland = ["aiohttp>=3.12,<4", "aiortc>=1.14,<2", "dbus-next==0.2.3"]
 
 [project.scripts]
 pebble-companion = "pebble_companion.client:main"
 pebble-cast-webrtc = "pebble_companion.webrtc_sender:main"
+pebble-cast-wayland = "pebble_companion.wayland:main"
 
 [tool.setuptools]
 packages = ["pebble_companion"]

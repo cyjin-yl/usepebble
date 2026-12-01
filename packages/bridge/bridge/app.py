@@ -226,8 +226,8 @@ def create_app(service: TargetService | None = None, web_dist: Path | None = Non
         return await manual(request, channel_id, "switch", "Selected channel", service.switch_channel)
 
     @api.post("/api/channels/{channel_id}/power")
-    def change_power(channel_id: int, command: PowerChange):
-        service.reject_control(channel_id, "power")
+    async def change_power(request: Request, channel_id: int, command: PowerChange):
+        return await manual(request, channel_id, "power", "Updated local power switch", service.power_channel, command.enabled)
 
     @api.post("/api/channels/{channel_id}/pair")
     async def pair_channel(request: Request, channel_id: int):

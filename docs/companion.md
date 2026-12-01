@@ -94,7 +94,7 @@ A valid local file can also be sent with `--source /absolute/path/demo.mkv --loo
 | Platform | Resident startup | Capture behavior |
 | --- | --- | --- |
 | Linux X11 | [systemd user unit](../packages/companion/autostart/pebble-companion.service), in the signed-in graphical session | Optional X11 sender when the local PyAV build supports it; the user service needs the same `DISPLAY`/`XAUTHORITY` environment as the desktop. |
-| Linux Wayland | Same resident client and user unit | Use a locally approved foreground sender implementing the desktop portal/PipeWire flow. No portal consent bypass or unimplemented automatic portal adapter is claimed. |
+| Linux Wayland | Same resident client and user unit | Bundled ScreenCast portal/PipeWire sender, with desktop source selection and consent; see below. Actual compositor/driver compatibility still needs a graphical-session check. |
 | macOS | [LaunchAgent template](../packages/companion/autostart/dev.usepebble.companion.plist) | Set up an OS-approved screen sender and grant Screen Recording permission. Source selection and permission prompts are local. |
 | Windows | [interactive logon scheduled task](../packages/companion/autostart/install-windows.ps1) | Configure a foreground sender in the logged-in user's session. Session 0 services, a locked desktop and protected content are not assumed capturable. |
 | Android / Termux | Run the same Python client in Termux; optional Termux:Boot foreground startup below | The polling client is usable, but no native Android screen sender is bundled. A configured sender must obey the platform's screen-capture permission and foreground-service requirements. |
@@ -108,6 +108,53 @@ cp packages/companion/autostart/pebble-companion.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now pebble-companion.service
 ```
+
+### Wayland portal sender
+
+Install `./packages/companion[wayland]` plus your distribution's GStreamer
+tools, PipeWire source plugin and the base video conversion/scaling/rate
+plugins. The graphical session must run PipeWire and an xdg-desktop-portal
+backend for its compositor. Configure this foreground sender in `cast_argv`:
+
+```sh
+~/.local/share/pebble/venv/bin/python -m pebble_companion.wayland \
+  --offer-url https://PEBBLE-HOST:8040/offer \
+  --token-file ~/.config/pebble/receiver-token.txt \
+  --width 1280 --height 720 --fps 10 \
+  --restore-token-file ~/.config/pebble/wayland-restore-token
+```
+
+The desktop presents its own monitor/window selection and permission dialog.
+An optional restore-token file requests persistent permission; the compositor
+can refuse or revoke it. Each successful restoration atomically replaces the
+single-use token with the new one at mode `0600`. Omit the option to avoid
+requesting persistence. Remote commands cannot select a monitor, inject a
+pipeline, or suppress desktop consent.
+
+The sender subscribes to portal responses before sending requests, obtains a
+Unix descriptor for the granted PipeWire connection, and passes only that
+descriptor to GStreamer. Portal v6 object serials take precedence over reusable
+node IDs. Output uses a fixed frame size/rate and the existing authenticated
+WebRTC offer path; stopping the sender closes the portal session, descriptor
+and capture process. Denial, timeout, compositor closure and capture EOF stop
+the session. The resident polling process still imports none of the video or
+D-Bus dependencies.
+
+The selected output dimensions should have the same aspect ratio as the screen
+and the bridge target configuration. GStreamer adds borders if the aspect
+ratios differ; absolute HID pointer coordinates then need a matching viewport
+mapping. Choose matching dimensions for input-control sessions.
+
+Protocol sources: the official [ScreenCast interface](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.ScreenCast.html),
+[request lifecycle](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Request.html),
+[D-Bus descriptor transport](https://python-dbus-next.readthedocs.io/en/latest/low-level-interface/message.html)
+and [PipeWire GStreamer source](https://github.com/PipeWire/pipewire/blob/master/src/gst/gstpipewiresrc.c).
+
+Linux CI exercises the actual D-Bus wire protocol on a private daemon, including
+response-before-method-return ordering, descriptor transfer, token rotation,
+denial, timeout and closure. A real child-process fixture exercises raw frame
+assembly and cleanup. These tests do not claim to capture a real compositor or
+verify desktop permissions on the user's machine.
 
 The unit ties lifetime to the graphical session and uses `KillMode=control-group` for capture-child cleanup. It does not enable lingering or start a capture service before login. See the official [systemd service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) and [kill policy](https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html) documentation.
 
@@ -132,4 +179,4 @@ python -m pip install -r requirements-dev.txt -e 'packages/companion[webrtc]'
 python -m pytest tests/test_companion.py -q
 ```
 
-The tests cover literal argument execution, duplicate and lost-ACK delivery, restart handling, single-instance locking, local token permissions, redirect rejection, rate and runtime limits, actual bridge-to-client start/stop of a child, and optional real WebRTC negotiation into the existing receiver with changing PNG output. The WebRTC fixture fixes address discovery to loopback to remain independent of host interface permissions; ICE, DTLS, RTP, video decoding and PNG publication still run. It uses a generated video file, so desktop capture, wireless performance, Wayland portals, Windows/macOS autostart and physical Android/iOS behavior remain unverified.
+The tests cover literal argument execution, duplicate and lost-ACK delivery, restart handling, single-instance locking, local token permissions, redirect rejection, rate and runtime limits, actual bridge-to-client start/stop of a child, and optional real WebRTC negotiation into the existing receiver with changing PNG output. The WebRTC fixture fixes address discovery to loopback to remain independent of host interface permissions; ICE, DTLS, RTP, video decoding and PNG publication still run. It uses a generated video file. Wayland portal protocol tests are separate from graphical-session capture; real compositor behavior, wireless performance, Windows/macOS autostart and physical Android/iOS behavior remain unverified.

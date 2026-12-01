@@ -9,4 +9,23 @@ config PEBBLE_FITTED_CHANNELS
         CH4. A runtime host setting must never raise this hardware ceiling.
         The recovery application keeps all radio rails off regardless.
 
+config PEBBLE_QUALIFIED_CHANNELS
+    int "Maximum channels in the bench-qualified power profile (0 disables radio control)"
+    range 0 4
+    default 0
+    help
+        A0 has no per-radio power-good or source-current negotiation. Set this
+        only for a measured board/power operating profile, never from USB VBUS
+        presence alone. Batteryless USB100/USB500 stress cases are not qualified.
+        The host cannot raise this local ceiling. Factory always keeps rails off.
+
+config PEBBLE_RADIO_STARTUP_GUARD_MS
+    int "Measured worst-case radio startup guard in milliseconds (0 disables radio control)"
+    range 0 30000
+    default 0
+    help
+        Set from startup and brownout measurements for the qualified profile.
+        The elapsed guard is a local routing policy, not a measured rail-PG or
+        confirmation that a CH radio started or connected over BLE.
+
 endmenu
