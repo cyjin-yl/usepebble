@@ -2,14 +2,14 @@
 
 from collections import Counter
 from itertools import combinations, product
-from math import dist, hypot
+from math import dist, hypot, tau
 from pathlib import Path
 from struct import Struct, unpack_from
 
 import cadquery as cq
 import pytest
 
-from hardware.enclosure.generate import HERE, Enclosure, box, centered, disc, grow, print_orientation
+from hardware.enclosure.generate import HERE, Enclosure, box, centered, disc, grow, print_orientation, rounded
 
 
 @pytest.fixture(scope="module")
@@ -43,6 +43,23 @@ def test_board_source_datums(design):
     assert [xy[0] for xy, _, _ in b.pogo] == pytest.approx([37.92, 40.46, 43, 45.54, 48.08])
     assert all(xy[1] == 44.3 and size == 1.65 for xy, size, _ in b.pogo)
     assert [net for _, _, net in b.pogo] == ["GND", "/DOCK_5V", "/I2C_SDA", "/I2C_SCL", "/DOCK_GPIO"]
+
+
+def test_pebble_envelope(design, parts):
+    top, bottom = parts["top-shell"], parts["bottom-shell"]
+    b = cq.Compound.makeCompound([top, bottom]).BoundingBox()
+    assert (b.xlen, b.ylen, b.zlen) == pytest.approx((70, 60, 23), abs=.30)
+    assert (b.zmin, b.zmax) == pytest.approx((0, 23), abs=1e-5)
+
+    # The actual shells roll in toward both ends, not just at a small fillet.
+    def span(shape, z):
+        b = cq.Workplane("XY").add(shape).section(z).val().BoundingBox()
+        return b.xlen, b.ylen
+
+    for (a, c, d) in zip(span(bottom, 1), span(bottom, 4), span(bottom, 11)):
+        assert a+3 < c < d-3
+    for (a, c, d) in zip(span(top, 22.9), span(top, 22), span(top, 16)):
+        assert a+8 < c < d-3
 
 
 def test_printable_and_no_assembled_interference(design, parts):
@@ -80,6 +97,18 @@ def test_assembly_motion_and_reverse_key(design, parts):
     assert wrong_carrier.intersect(parts["dock-cradle"]).Volume() > 1
 
 
+def test_dock_tracks_curved_underside(design, parts):
+    lower, dock = parts["bottom-shell"], parts["dock-cradle"]
+    # Sample the flanks and rear shoulders at three heights, clear of the
+    # open front, finger scoop, service scallop and vertical carrier relief.
+    for z, turn in product((.75, 2.5, 3.5), (0, .5, .625, .8125, .875)):
+        v = design.loft.parameter_at(z)
+        p = design.loft.surface.Value(tau*turn, v)
+        vertex = cq.Vertex.makeVertex(p.X(), p.Y(), p.Z())
+        assert vertex.distance(lower) < 1e-5
+        assert .15 < vertex.distance(dock) < design.p.dock_fit+.03
+
+
 def test_usb_insertion_and_screw_access(design, parts):
     p = design.p
     x0, y0, x1, mouth = design.usb
@@ -87,15 +116,19 @@ def test_usb_insertion_and_screw_access(design, parts):
     # Tolerance on body width/height; 3.46 top-mounted height from GCT drawing.
     clear(shell, box((x0-.16, y0-.15, x1+.16, mouth+.15), design.top_z-.15,
                      design.top_z+p.usb_body_h+.15), "USB receptacle tolerance")
-    clear(shell, box((21.2, mouth-.11, 34.8, design.outer[3]+12),
+    clear(shell, box((21.2, mouth-.11, 34.8, design.tool_xy[3]),
                      design.usb_center-3.30, design.usb_center+3.30), "plug overmold sweep")
     for xy, diameter in design.board.holes:
         assert diameter >= p.screw_major+.15
-        clear(parts["top-shell"], disc(xy, 4.8, design.screw_seat+.03, p.shell_top+6), "head/tool")
+        engagement = p.screw_length-(p.screw_seat-p.board_bottom)
+        clear(parts["top-shell"], disc(xy, 4.8, p.screw_seat+.03, p.shell_top+6), "head/tool")
         clear(parts["top-shell"], disc(xy, p.screw_major+.12, design.top_z-.25, p.shell_top), "shank")
-        clear(parts["bottom-shell"], disc(xy, p.screw_pilot-.04, p.board_bottom-4.2,
+        clear(parts["bottom-shell"], disc(xy, p.screw_pilot-.04, p.board_bottom-engagement,
                                           p.board_bottom+.2), "pilot open")
-        assert 3.5 < 14 - (design.screw_seat-p.board_bottom) < p.pilot_depth
+        assert 3.5 < engagement < p.pilot_depth
+        # A low head is fully recessed even on the lid's sloped shoulder.
+        head = disc(xy, 4.8, p.screw_seat, p.screw_seat+2.2)
+        contains(design.loft.solid(p.seam, p.shell_top), head)
 
 
 def test_pair_stroke_and_recess(design, parts):
@@ -145,6 +178,11 @@ def test_oled_battery_wire_and_coax_service(design, parts):
     clear(parts["top-shell"], design.j2_plug(), "JST plug and local roof pocket")
     top = parts["top-shell"]
     bottom = parts["bottom-shell"]
+    # Verify the flat lens stays below the doubly curved crown on all sides.
+    pocket = rounded(grow(centered(design.oled_active, *p.oled_lens[:2]), .17), 1.1,
+                     p.lens_seat, p.lens_seat+p.oled_lens[2]+.05)
+    contains(design.loft.solid(p.seam, p.shell_top), pocket)
+    clear(top, pocket, "lens pocket")
     x, y = p.oled_aperture
     clear(top, box(centered(design.oled_active, x-1, y-1), p.ceiling-.1,
                    p.shell_top+.1), "OLED viewing path (without lens)")
@@ -177,19 +215,20 @@ def test_antenna_and_magnet_clearance(design, parts):
         clear(metal, m, "magnet outside RF exclusion")
         clear(design.battery(), m, "magnet to cell")
     for xy, _ in design.board.holes:
-        clear(metal, disc(xy, 4.8, design.screw_seat, p.shell_top), "screw head")
-        clear(metal, disc(xy, p.screw_major, p.board_bottom-4.5, design.screw_seat), "screw shaft")
+        clear(metal, disc(xy, 4.8, p.screw_seat, p.shell_top), "screw head")
+        clear(metal, disc(xy, p.screw_major, p.board_bottom-4.5, p.screw_seat), "screw shaft")
     for xy in (design.wire_edge_xy, design.wire_floor_xy, *design.coax_paths()):
         clear(metal, box(xy, 2.65, 17.7), "cable outside RF exclusion")
 
 
 def test_structural_15mm_walls(design, parts):
     p = design.p
-    assert p.side_wall-p.chamfer >= 1.5
-    assert p.side_wall-p.lip_wall-.07-p.lip_gap >= 1.5
     assert p.lip_wall >= 1.5
-    assert p.shell_top - p.oled_lens[2]-.13-p.ceiling >= 1.5
-    assert p.shell_top - design.j2_relief().BoundingBox().zmax >= 1.5
+    assert p.lens_seat - p.ceiling >= 1.5
+    j2 = design.j2_relief()
+    roof_z = j2.BoundingBox().zmax
+    contains(parts["top-shell"], j2.intersect(box(design.tool_xy, roof_z-1.50, roof_z))
+             .translate((0, 0, 1.50)))
     assert (p.boss_od - p.screw_clear)/2 >= 1.5
     assert (8.55-p.pair_recess_d)/2 >= 1.5
     assert p.floor >= 1.5
@@ -198,11 +237,14 @@ def test_structural_15mm_walls(design, parts):
         assert dist(a, b)-p.pin_bore >= 1.5
     # Material witnesses after all booleans, including the thin regions where
     # the larger cutters (tongue, H2 relief, magnet and key) approach walls.
-    outer = design.outer[0]
-    contains(parts["bottom-shell"], box((outer+.01, 14.7, outer+1.51, 15.3), 12.6, 13.8))
+    for _, pocket in design.lip_features():
+        b = pocket.BoundingBox()
+        x = b.xmin-1.51 if b.xmin < design.center[0] else b.xmax+.01
+        contains(parts["bottom-shell"], box((x, -b.ymax+.2, x+1.50, -b.ymin-.2), 12.6, 13.8))
     contains(parts["bottom-shell"], box((50.245, 43.98, 51.745, 44.02), 7.5, 8.3))
-    contains(parts["top-shell"], box((39, 32.15, 40.50, 32.7), 19.82, 21.92))
+    contains(parts["top-shell"], box((39, 32.15, 40.50, 32.7), p.lens_seat-1.50, p.lens_seat))
     contains(parts["dock-cradle"], box((39.5, 43.2, 41.5, 44), -10.48, -8.98))
+    contains(parts["bottom-shell"], box((.09, 29.35, 1.59, 29.65), .01, 2.20))  # outboard magnet wall
     for xy in p.magnets:
         contains(parts["bottom-shell"], disc(xy, p.magnet_pocket_d-.03,
                                             p.magnet_pocket_z+.025, p.magnet_pocket_z+1.525))
@@ -236,8 +278,11 @@ def test_checked_exports_match_source(design, parts):
     for name, expected in parts.items():
         step = cq.importers.importStep(str(folder / f"{name}.step")).val()
         assert step.isValid() and len(step.Solids()) == 1
-        assert step.Volume() == pytest.approx(expected.Volume(), abs=1e-4)
-        assert step.intersect(expected).Volume() == pytest.approx(expected.Volume(), abs=1e-4)
+        # STEP can split/retrim the spline faces, changing OCCT's numerical
+        # integration slightly even when the two volumes coincide geometrically.
+        volume = pytest.approx(expected.Volume(), rel=1e-5, abs=1e-4)
+        assert step.Volume() == volume, name
+        assert step.intersect(expected).Volume() == volume, name
         stl_volume, bounds = mesh_volume(folder / f"{name}.stl")
         assert stl_volume == pytest.approx(expected.Volume(), rel=.025)
         b = print_orientation(name, expected).BoundingBox()
