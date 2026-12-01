@@ -28,12 +28,12 @@ The [Pebble WebUI API](API.md) adds CH1–CH4 discovery, explicit transport capa
 
 ## Device configuration
 
-`PEBBLE_MODE=auto` (default) uses mock mode if there is no `PEBBLE_TARGETS_FILE`, `PEBBLE_SERIAL_PORT`, or `PEBBLE_FRAME_PNG`; otherwise it uses serial mode. `PEBBLE_MODE=mock` uses simulated displays and never opens a serial port; it starts with four named targets and supports additional remembered devices. `PEBBLE_MODE=serial` forces real mode even if no hardware is configured. Set `PEBBLE_TARGETS_FILE` to a JSON file mapping target IDs to device settings. For example:
+`PEBBLE_MODE=auto` (default) uses mock mode if there is no `PEBBLE_TARGETS_FILE`, `PEBBLE_SERIAL_PORT`, or `PEBBLE_FRAME_PNG`; otherwise it uses serial mode. `PEBBLE_MODE=mock` uses simulated displays and never opens a serial port; it starts with four named targets and supports additional remembered devices. `PEBBLE_MODE=serial` forces real mode even if no hardware is configured. Set `PEBBLE_TARGETS_FILE` to a JSON file mapping target IDs to device settings. This legacy/raw UART example assumes a separately verified adapter with at least two persistent slots:
 
 ```json
 {
-  "ios": {"serial_port": "/dev/ttyACM0", "slot": 0, "frame_png": "/captures/ios.png", "width": 390, "height": 844},
-  "android": {"serial_port": "/dev/ttyACM0", "slot": 1, "frame_png": "/captures/android.png", "width": 412, "height": 915}
+  "ios": {"serial_port": "/dev/ttyACM0", "bond_capacity": 2, "slot": 0, "frame_png": "/captures/ios.png", "width": 390, "height": 844},
+  "android": {"serial_port": "/dev/ttyACM0", "bond_capacity": 2, "slot": 1, "frame_png": "/captures/android.png", "width": 412, "height": 915}
 }
 ```
 
@@ -41,7 +41,7 @@ Each target may set `transport` (`ch58x` by default, or `pebble_usb` with an exp
 
 The UART only carries input; it does not capture or carry display data. Run an external capture pipeline for each real target (e.g. platform screen mirroring or an HDMI capture device), writing a complete PNG and atomically renaming it over `frame_png` within the same filesystem. Configure `width` and `height` to match the PNG. Unconfigured or unavailable real displays fail explicitly (`503` for HTTP; `1013` on WebSocket), rather than showing simulated frames. Input routes without a serial mapping also return `503`. UART writes are not device acknowledgements; successful responses report that the bridge sent the complete request, not that the target applied it.
 
-For shared UARTs, use the provisioned BLE slot numbers (`0`–`255`, within the radio's configured 128/256 capacity), and keep the adapter's USB HID host disconnected: firmware prioritizes USB HID over BLE. Confirm pairing and reconnection before sending input. The current firmware clears the previous BLE selection when asked to use an unbonded slot. The UART does not acknowledge that decision or BLE reconnection; check the actual target before typing. `start_pairing` opens the firmware pairing window for its first free slot, and `clear_pairings` clears every bond on that UART. Neither operation is limited to one target.
+For shared UARTs, use only the adapter's provisioned BLE slot numbers and keep the adapter's USB HID host disconnected: firmware prioritizes USB HID over BLE. `bond_capacity` accepts an integer from 1 to 256 and rejects unsupported selections before writing; raw legacy transports retain their existing 0–255 range when this field is omitted. The flashable CH582 target initially stores **one bond, slot 0**. A `pebble_usb` target therefore defaults to `bond_capacity:1`; use `transport:"pebble_usb",channel:1,slot:0` for its first radio, following the [USB configuration example](../../docs/usb-gateway.md). Set a larger capacity only for another radio firmware whose storage you have verified. Confirm pairing and reconnection before sending input. The firmware blocks input after an unoccupied selection; an explicit pairing request can recover only after its old-peer release/disconnect checks pass. Neither a host UART write nor the ESP's local drain ACK confirms radio selection or BLE reconnection. `start_pairing` opens the firmware pairing window for its first free slot, and `clear_pairings` clears every bond on that UART. Neither operation is limited to one target.
 
 In serial mode, `type_text` maps printable US-layout ASCII, tab, and newline to USB HID key reports; make sure your controlled device uses a matching keyboard layout. `press_key` supports named keys such as `Enter` and chords like `Ctrl+Shift+A`. `move_relative` sends mouse movement only (no buttons or wheel); `tap_absolute` is a separate digitizer press/release.
 
@@ -106,8 +106,10 @@ suppresses automatic reconnection until a new manual connect or restart.
 Registry, capacity, pinning and all mock transitions are executable. In serial
 mode the same registry exposes `bond_state:unverified` and refuses physical
 connection/roaming with `501` because A0 lacks an acknowledged BLE gateway.
-The CH core can manage a 128/256-entry bond occupancy bitmap, but real key
-persistence and radio integration remain board-HAL work.
+The portable CH core can manage a 128/256-entry bond occupancy bitmap. The
+initial flashable CH582 integration persists one bond per radio; expanding its
+key storage requires separate target work. Host registry capacity does not
+change either limit.
 
 ## Lightweight casting companions
 

@@ -27,6 +27,15 @@ match `[A-Za-z0-9][A-Za-z0-9_.-]{0,63}` and survive channel reassignment. The
 `bond_state` field is `simulated` in mock mode and `unverified` in serial mode;
 no API reads a radio's keys or fabricates a verified bond count.
 
+Local target configuration can set `bond_capacity` (integer 1–256). The
+`pebble_usb` default is **1**, matching the initial CH582 target's sole slot 0;
+the legacy raw `ch58x` default retains its previous 0–255 range. A supplied
+`slot` must fit that local profile, and an unsupported runtime `select_slot`
+returns `422` before writing the UART. Explicit larger capacities describe a
+separately verified radio firmware; an ESP drain ACK never verifies that the
+radio accepted a slot or persisted its keys. This limit is independent of
+`PEBBLE_PAIRED_LIMIT`, which counts host records.
+
 | Route | Request / result |
 | --- | --- |
 | `GET /api/devices` | `{mode, active_device, devices, capacity, roaming, capabilities, events}`. Each device contains `id`, `name`, `kind`, `width`, `height`, `pinned`, `auto_connect`, `auto_cast`, `bond_state`, `source: "host_registry"`, `connected` (`boolean` in mock, `null` without telemetry), `channel` and `companion`. |

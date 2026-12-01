@@ -110,8 +110,12 @@ class USBController:
     def power(self, channel: int, enabled: bool) -> dict:
         return self._request(ENABLE if enabled else DISABLE, channel)
 
-    def send(self, channel: int, reports: list[bytes], slot: int | None = None):
+    def send(self, channel: int, reports: list[bytes], slot: int | None = None, *, bond_capacity: int = 256):
+        if type(bond_capacity) is not int or not 1 <= bond_capacity <= 256:
+            raise ValueError("invalid configured radio bond capacity")
         if slot is not None:
+            if type(slot) is not int or not 0 <= slot < bond_capacity:
+                raise ValueError(f"slot {slot} exceeds configured radio bond capacity {bond_capacity}")
             reports = [hid.packet(hid.SELECT_SLOT, bytes([slot])), *reports]
         payloads = []
         # Validate the complete batch before any report can reach hardware.
@@ -124,6 +128,8 @@ class USBController:
                 op == 3 and (data[0] & 0xFC or data[2] & 0x80 or data[4] & 0x80)
             ):
                 raise ValueError("invalid CH HID operation or payload")
+            if op in {0x12, 0x14} and data[0] >= bond_capacity:
+                raise ValueError(f"slot {data[0]} exceeds configured radio bond capacity {bond_capacity}")
             payloads.append(report[3:4] + report[6:-2])
         with self._lock:
             for payload in payloads:
@@ -133,9 +139,10 @@ class USBController:
 class GatewayChannel:
     """One physical radio behind the shared USB controller."""
 
-    def __init__(self, controller: USBController, channel: int):
+    def __init__(self, controller: USBController, channel: int, *, bond_capacity: int = 1):
         self.controller, self.number = controller, channel
         self.port, self.baudrate = controller.port, controller.baudrate
+        self.bond_capacity = bond_capacity
 
     def send(self, reports: list[bytes], slot: int | None = None):
-        self.controller.send(self.number, reports, slot)
+        self.controller.send(self.number, reports, slot, bond_capacity=self.bond_capacity)

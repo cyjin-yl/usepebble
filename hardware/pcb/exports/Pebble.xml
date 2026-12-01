@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/workspace/scratch/1097ac3057da/usepebble/hardware/pcb/Pebble.kicad_sch</source>
-    <date>2026-11-30T09:36:56+0000</date>
+    <source>/workspace/scratch/a20680856078/usepebble/hardware/pcb/Pebble.kicad_sch</source>
+    <date>2026-12-01T10:58:26+0000</date>
     <tool>Eeschema 9.0.2+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -837,16 +837,16 @@
       <tstamps>d8a20ca4-bb36-5c9f-a200-ce5ecbbbf83d</tstamps>
     </comp>
     <comp ref="R20">
-      <value>312k 1%</value>
+      <value>316k 1%</value>
       <footprint>PebbleVendor:Resistor_SMD__R_0402_1005Metric</footprint>
       <fields>
-        <field name="MPN"/>
+        <field name="MPN">YAGEO RC0402FR-07316KL</field>
         <field name="Footprint">PebbleVendor:Resistor_SMD__R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Pebble" part="R" description="Pebble symbol"/>
-      <property name="MPN" value=""/>
+      <property name="MPN" value="YAGEO RC0402FR-07316KL"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Pebble.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -1094,6 +1094,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 1"/>
       <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
       <tstamps>8c63f3ac-37eb-54ff-bc0a-b9235387361a</tstamps>
     </comp>
@@ -1110,6 +1111,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 1"/>
       <property name="Sheetfile" value="Channel-1.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
       <tstamps>9714d66b-ffe6-5915-adf3-f58d043d67a5</tstamps>
     </comp>
@@ -1376,13 +1378,13 @@
       <value>32MHz CL=9pF</value>
       <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
       <fields>
-        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="MPN">LIMING 3225-32-9-10-10/A</field>
         <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
-      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="MPN" value="LIMING 3225-32-9-10-10/A"/>
       <property name="Sheetname" value="Channel 1"/>
       <property name="Sheetfile" value="Channel-1.kicad_sch"/>
       <sheetpath names="/Channel 1/" tstamps="/ebbd8bfe-851e-5783-9b51-7e6bf085cf3b/"/>
@@ -1449,6 +1451,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 2"/>
       <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
       <tstamps>4e0004c7-c158-5333-9caf-f7cf05e3db94</tstamps>
     </comp>
@@ -1465,6 +1468,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 2"/>
       <property name="Sheetfile" value="Channel-2.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
       <tstamps>5192caad-4fd7-5b2f-8087-6c4e76b93ef5</tstamps>
     </comp>
@@ -1731,13 +1735,13 @@
       <value>32MHz CL=9pF</value>
       <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
       <fields>
-        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="MPN">LIMING 3225-32-9-10-10/A</field>
         <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
-      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="MPN" value="LIMING 3225-32-9-10-10/A"/>
       <property name="Sheetname" value="Channel 2"/>
       <property name="Sheetfile" value="Channel-2.kicad_sch"/>
       <sheetpath names="/Channel 2/" tstamps="/e1769f0b-9a5e-5c67-8e1c-945eab0b12c4/"/>
@@ -1804,6 +1808,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 3"/>
       <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
       <tstamps>f5943000-cf3c-535d-9939-e1e0dda033f3</tstamps>
     </comp>
@@ -1820,6 +1825,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 3"/>
       <property name="Sheetfile" value="Channel-3.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
       <tstamps>76d28980-b1db-5a76-a2bf-a7c573812b9b</tstamps>
     </comp>
@@ -2086,13 +2092,13 @@
       <value>32MHz CL=9pF</value>
       <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
       <fields>
-        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="MPN">LIMING 3225-32-9-10-10/A</field>
         <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
-      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="MPN" value="LIMING 3225-32-9-10-10/A"/>
       <property name="Sheetname" value="Channel 3"/>
       <property name="Sheetfile" value="Channel-3.kicad_sch"/>
       <sheetpath names="/Channel 3/" tstamps="/ef7475da-894a-5012-a6a5-680a6a6c2e15/"/>
@@ -2159,6 +2165,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 4"/>
       <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
       <tstamps>17e7b127-5217-51e6-8e1c-c8640f726839</tstamps>
     </comp>
@@ -2175,6 +2182,7 @@
       <property name="MPN" value=""/>
       <property name="Sheetname" value="Channel 4"/>
       <property name="Sheetfile" value="Channel-4.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
       <tstamps>17cfa43f-50ba-56b6-bd48-84f0df2632a0</tstamps>
     </comp>
@@ -2441,13 +2449,13 @@
       <value>32MHz CL=9pF</value>
       <footprint>PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
       <fields>
-        <field name="MPN">32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code</field>
+        <field name="MPN">LIMING 3225-32-9-10-10/A</field>
         <field name="Footprint">PebbleVendor:Crystal__Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Pebble" part="Crystal" description="Pebble symbol"/>
-      <property name="MPN" value="32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code"/>
+      <property name="MPN" value="LIMING 3225-32-9-10-10/A"/>
       <property name="Sheetname" value="Channel 4"/>
       <property name="Sheetfile" value="Channel-4.kicad_sch"/>
       <sheetpath names="/Channel 4/" tstamps="/cf9341ac-c38e-5214-8a6b-f4f6c9aa768b/"/>
@@ -2959,7 +2967,7 @@
   </libparts>
   <libraries>
     <library logical="Pebble">
-      <uri>/workspace/scratch/1097ac3057da/usepebble/hardware/pcb/lib/Pebble.kicad_sym</uri>
+      <uri>/workspace/scratch/a20680856078/usepebble/hardware/pcb/lib/Pebble.kicad_sym</uri>
     </library>
   </libraries>
   <nets>

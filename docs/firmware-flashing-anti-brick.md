@@ -56,7 +56,18 @@ With stable power (do not rely on weak USB100 batteryless boot), connect a known
 
 This route assumes ROM download has not been disabled or restricted by eFuses and a functioning USB/flash/regulator. The open developer profile deliberately does not burn irreversible lockdown bits. A production secure-boot/flash-encryption profile requires a separate signed recovery and provisioning policy (e.g. developer-owned signing keys), including checking available ROM download/JTAG capabilities. Open arbitrary raw flash and a permanently immutable ESP recovery image are not simultaneous guarantees on A0. Do not burn eFuses to solve this update problem on an unqualified board.
 
-### Four CH582F chips: one-way recovery with honest limits
+### CH582F image selection
+
+The repository now cross-builds a [standalone CH582F UART/BLE application](../firmware/ch58x-hid/target/ch582f/README.md). Its linked entry/vector address is **`0x00000000`**. It uses a two-bank bond journal at physical DataFlash `0x00077000..0x000773ff`, supports one persistent bond at slot 0, and emits ELF/HEX/BIN plus a hash and memory-map manifest. It has not been programmed onto or qualified on an A0 board.
+
+| Artifact | Installation and recovery contract |
+| --- | --- |
+| `pebble-ch582f-standalone.hex` / `.bin` | Address-zero application for an independently qualified physical WCH ISP/debug fixture. It does not contain or run behind the portable resident updater. Preserve vendor BootLoader, InfoFlash and boot/debug options. |
+| `libpebble-boot.a` and `pack_update.py` | Portable resident-loader core and offline framed-update packer. A board-specific resident build, measured flash layout and verified authorization/flash adapter are still required before installation. |
+
+Do not relocate the standalone binary to a guessed resident-app offset or send it through `pack_update.py` as if a resident loader were installed. The target build performs no flashing or option-byte writes. Its journal fault tests cover updates after an existing committed snapshot; an interrupted very first initialization can leave no valid snapshot and intentionally stops before UART startup. Recovery from that state needs a physical service operation on the journal region, as documented in the target guide.
+
+### Four CH582F chips: resident-loader integration path
 
 Provision a minimal resident reset/vector entry with a separate application slot and metadata erase block; keep BLE bonds, board calibration and vendor/factory regions outside its writable aperture. The WCH v1.9 datasheet §2.3.1 maps user CodeFlash at `0x00000–0x6FFFF` (448 KiB), DataFlash at `0x70000–0x77FFF`, the vendor BootLoader at `0x78000–0x7DFFF`, and InfoFlash at `0x7E000–0x7FFFF`. The vendor loader is not a slot for our updater. WCH's [resident](https://github.com/openwch/ch583/blob/bd508ad7ceed48377619837051412a651952857f/EVT/EXAM/IAP/UART_IAP/Ld/Link.ld#L7-L10) and [app](https://github.com/openwch/ch583/blob/bd508ad7ceed48377619837051412a651952857f/EVT/EXAM/IAP/APP/Ld/Link.ld#L7-L10) examples show the address-0 / relocated-app pattern, not that their 4 KiB loader region fits our build or includes separate metadata. Set usable addresses only after measuring the linked image and verifying the erase geometry.
 

@@ -1,0 +1,49 @@
+name: CH582F target
+
+on:
+  push:
+    paths:
+      - 'firmware/ch58x-hid/**'
+      - '.github/workflows/ch582.yml'
+  pull_request:
+    paths:
+      - 'firmware/ch58x-hid/**'
+      - '.github/workflows/ch582.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Host contracts and power-cut recovery
+        run: make -C firmware/ch58x-hid test
+      - uses: actions/cache@v4
+        with:
+          path: firmware/ch58x-hid/.deps
+          key: ch582-linux-x86_64-${{ hashFiles('firmware/ch58x-hid/target/ch582f/dependencies.json') }}
+      - name: Fetch locked WCH dependencies
+        run: make -C firmware/ch58x-hid target-deps
+      - name: Compile and link CH582F standalone image
+        run: make -C firmware/ch58x-hid target-ch582f
+      - name: GATT lifecycle with pinned SDK API types
+        run: make -C firmware/ch58x-hid test-target
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pebble-ch582f-standalone
+          path: |
+            firmware/ch58x-hid/build/ch582f/*.elf
+            firmware/ch58x-hid/build/ch582f/*.hex
+            firmware/ch58x-hid/build/ch582f/*.bin
+            firmware/ch58x-hid/build/ch582f/*.map
+            firmware/ch58x-hid/build/ch582f/build-manifest.json
+            firmware/ch58x-hid/build/ch582f/WCH-LICENSE.txt
+            firmware/ch58x-hid/build/ch582f/NOTICE.md
+            firmware/ch58x-hid/build/ch582f/runtime-licenses/
+          if-no-files-found: error

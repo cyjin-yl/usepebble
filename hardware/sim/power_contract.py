@@ -18,7 +18,7 @@ def check_model_inputs(netlist=HERE.parent / "pcb/exports/Pebble.xml"):
         "U3": "BQ24074", "U4": "TPS63070", "U1": "ESP32-S3-MINI-1-N8",
         "D1": "SS14FL", "D2": "SS14FL", "F1": "0.5A PTC", "F2": "0.5A PTC",
         "L1": "1.5uH 4.6A Isat", "R13": "2.7k 1%", "R14": "4.42k 1% (~200mA)",
-        "R20": "312k 1%", "R21": "100k 1%", "R18": "330k 1%", "R19": "220k 1%",
+        "R20": "316k 1%", "R21": "100k 1%", "R18": "330k 1%", "R19": "220k 1%",
         "C3": "10uF 10V X7R", "C4": "100nF", "C5": "1uF 16V X7R",
         "C6": "10uF 10V X7R", "C7": "10uF 10V X7R", "C10": "10uF 16V X5R",
         "C11": "10uF 25V X7S", "C12": "10uF 16V X5R",

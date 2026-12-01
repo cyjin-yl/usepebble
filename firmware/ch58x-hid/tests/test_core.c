@@ -304,6 +304,41 @@ static void test_large_bond_store_and_disconnect_ack(void)
     assert(c.selected == 255);
 }
 
+static void test_explicit_pair_recovers_rejected_selection(void)
+{
+    struct fake_hal f = { .ready_ble_slot = 0 };
+    struct ph_core c;
+    const uint8_t empty[] = {0};
+    assert(ph_core_init_registry(&c, &hal, &f, empty, sizeof(empty), 1, PH_NO_SLOT));
+    assert(!ph_core_select_bond(&c, 0) && c.blocked && c.selected == PH_NO_SLOT);
+    FEED(&c, keyboard);
+    assert(f.sent == 0);
+    FEED(&c, pair);
+    assert(!c.blocked && c.pair_slot == 0 && c.pairing_ms && f.mode == PH_BLE_PAIRING);
+    assert(ph_core_bond_saved(&c, 0));
+    FEED(&c, keyboard);
+    assert(f.sent == 1);
+
+    /* Recovery is not permission to abandon an old host with held input. */
+    const uint8_t occupied[] = {1};
+    f.release_fails = true;
+    assert(ph_core_init_registry(&c, &hal, &f, occupied, sizeof(occupied), 2, 0));
+    assert(!ph_core_select_bond(&c, 1) && c.blocked && c.selected == 0);
+    const unsigned changes = f.mode_changes;
+    FEED(&c, pair);
+    assert(c.blocked && !c.pairing_ms && f.mode_changes == changes);
+    f.release_fails = false;
+    FEED(&c, pair);
+    assert(!c.blocked && c.pairing_ms && c.pair_slot == 1 && f.mode == PH_BLE_PAIRING);
+
+    struct ph_hal missing = hal;
+    missing.ble_release_disconnect = NULL;
+    assert(ph_core_init_registry(&c, &missing, &f, occupied, sizeof(occupied), 2, 0));
+    assert(!ph_core_select_bond(&c, 1));
+    FEED(&c, pair);
+    assert(c.blocked && !c.pairing_ms);
+}
+
 static void test_descriptors(void)
 {
     size_t bits[4] = { 0 };
@@ -350,6 +385,7 @@ int main(void)
     test_pairing();
     test_descriptors();
     test_large_bond_store_and_disconnect_ack();
+    test_explicit_pair_recovers_rejected_selection();
     puts("firmware: UART parser, HID reports/descriptors, and pairing tests passed");
     return 0;
 }

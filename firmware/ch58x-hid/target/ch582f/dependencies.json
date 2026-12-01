@@ -1,0 +1,17 @@
+{
+  "sdk_repository": "https://github.com/openwch/ch583.git",
+  "sdk_commit": "bd508ad7ceed48377619837051412a651952857f",
+  "ble_library_version": "CH58x_BLE_LIB_V2.1",
+  "toolchain_version": "8.2.0",
+  "toolchain_triplet": "riscv-none-embed",
+  "toolchain_index_source": "https://github.com/openwch/board_manager_files/blob/main/package_ch32v_index.json",
+  "toolchain_url": "https://codeload.github.com/TianpeiLee/wch_gcc_8_linux/tar.gz/refs/tags/8.2.0",
+  "toolchain_archive": "wch_gcc_8_linux-8.2.0.tar.gz",
+  "toolchain_directory": "wch_gcc_8_linux-8.2.0",
+  "toolchain_sha256": "967fb021e5689ff79a06a71c7e54fb7face418d5e9b27ec64f5e56687557a282",
+  "compiler_sha256": "f07cc0010658d8c6e8766e3d1ff72d0d928c69436eb1e21655c7b3351d4c5ab1",
+  "target": "CH582F",
+  "architecture": "rv32imac",
+  "abi": "ilp32",
+  "persistent_bond_capacity": 1
+}

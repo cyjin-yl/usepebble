@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "status": "engineering-screening-only",
+  "fabricator_stackup_approved": false,
+  "impedance_coupon_verified": false,
+  "board_sha256": "6b304cec3e2868dabe1bed16736b0e59d8487ab2a215f41e579ea7816d59ddc0",
+  "public_stackup_snapshot_sha256": "9d7def6237dd597a62aafb5dc6e5f9f3aa22637f7bb3de2773d5c9d7c5d46d00",
+  "actual_board": {
+    "nominal_finished_thickness_mm": 1.2,
+    "stackup": [
+      {
+        "layer": "F.Mask",
+        "type": "Top Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "layer": "F.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "layer": "dielectric 1",
+        "type": "prepreg",
+        "thickness_mm": 0.17,
+        "relative_permittivity": 4.2
+      },
+      {
+        "layer": "In1.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "layer": "dielectric 2",
+        "type": "core",
+        "thickness_mm": 0.7,
+        "relative_permittivity": 4.2
+      },
+      {
+        "layer": "In2.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "layer": "dielectric 3",
+        "type": "prepreg",
+        "thickness_mm": 0.17,
+        "relative_permittivity": 4.2
+      },
+      {
+        "layer": "B.Cu",
+        "type": "copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "layer": "B.Mask",
+        "type": "Bottom Solder Mask",
+        "thickness_mm": 0.01
+      }
+    ],
+    "controlled_net_segments": [
+      {
+        "net": "/CONN_DM",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 7.221411,
+        "segment_count": 12
+      },
+      {
+        "net": "/CONN_DM",
+        "layer": "F.Cu",
+        "width_mm": 0.28,
+        "total_segment_length_mm": 16.795936,
+        "segment_count": 5
+      },
+      {
+        "net": "/CONN_DP",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 4.593081,
+        "segment_count": 9
+      },
+      {
+        "net": "/CONN_DP",
+        "layer": "F.Cu",
+        "width_mm": 0.28,
+        "total_segment_length_mm": 18.789161,
+        "segment_count": 11
+      },
+      {
+        "net": "/Channel 1/C1_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 3.173501,
+        "segment_count": 4
+      },
+      {
+        "net": "/Channel 1/C1_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.448406,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 1/C1_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 1.69,
+        "segment_count": 1
+      },
+      {
+        "net": "/Channel 1/C1_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.674853,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 2/C2_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 3.173501,
+        "segment_count": 4
+      },
+      {
+        "net": "/Channel 2/C2_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.448406,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 2/C2_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 1.69,
+        "segment_count": 1
+      },
+      {
+        "net": "/Channel 2/C2_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.674853,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 3/C3_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 3.173501,
+        "segment_count": 4
+      },
+      {
+        "net": "/Channel 3/C3_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.448406,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 3/C3_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 1.69,
+        "segment_count": 1
+      },
+      {
+        "net": "/Channel 3/C3_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.674853,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 4/C4_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 3.173501,
+        "segment_count": 4
+      },
+      {
+        "net": "/Channel 4/C4_RF_IN",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.448406,
+        "segment_count": 2
+      },
+      {
+        "net": "/Channel 4/C4_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "total_segment_length_mm": 1.69,
+        "segment_count": 1
+      },
+      {
+        "net": "/Channel 4/C4_RF_OUT",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.674853,
+        "segment_count": 2
+      },
+      {
+        "net": "/USB_DM",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.54,
+        "segment_count": 1
+      },
+      {
+        "net": "/USB_DP",
+        "layer": "F.Cu",
+        "width_mm": 0.18,
+        "total_segment_length_mm": 1.705685,
+        "segment_count": 2
+      }
+    ],
+    "unhandled_arc_nets": [],
+    "solved_impedances_ohm": null,
+    "differential_gap_measurement": null
+  },
+  "public_candidate_screening": [
+    {
+      "template": "JLC04121H-7628",
+      "top_dielectric_mm": 0.2104,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1212,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.4,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.342782,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.252751
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.273003
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC04121H-3313",
+      "top_dielectric_mm": 0.0994,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1642,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.1,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.142003,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.138304
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.146491
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC04121H-1080A",
+      "top_dielectric_mm": 0.2944,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1892,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    },
+    {
+      "template": "JLC04121H-1080",
+      "top_dielectric_mm": 0.0764,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1182,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 3.91,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.100909,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.106905
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.111872
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC04121H-7628A",
+      "top_dielectric_mm": 0.4284,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1572,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.4,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.750582,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.429327
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.460184
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC04121H-2116A",
+      "top_dielectric_mm": 0.2404,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1812,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.16,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.412094,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.291592
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.314378
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC04121H-2116B",
+      "top_dielectric_mm": 0.2004,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.2012,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    },
+    {
+      "template": "JLC04121H-1080B",
+      "top_dielectric_mm": 0.1604,
+      "inner_copper_mm": 0.0152,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.1212,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 3.91,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.26771,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.221288
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.237246
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-7628",
+      "top_dielectric_mm": 0.203,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.236,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.4,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.32894,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.245861
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.265505
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-3313",
+      "top_dielectric_mm": 0.092,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.144,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.1,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.12765,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.127559
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.134704
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-1080A",
+      "top_dielectric_mm": 0.153,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.136,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 3.91,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.253015,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.212702
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.227832
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-1080",
+      "top_dielectric_mm": 0.069,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.098,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 3.91,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.086215,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.094254
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.098198
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-7628A",
+      "top_dielectric_mm": 0.327,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.134,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    },
+    {
+      "template": "JLC041211-7628C",
+      "top_dielectric_mm": 0.528,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.261,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    },
+    {
+      "template": "JLC041211-2116A",
+      "top_dielectric_mm": 0.109,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.178,
+      "screening": {
+        "model": "TI SNLA187 uncoated rectangular microstrip approximation",
+        "relative_permittivity": 4.16,
+        "rectangular_copper_mm": 0.04064,
+        "rf_50_ohm_width_mm": 0.159081,
+        "usb_90_ohm_candidates": [
+          {
+            "assumed_edge_gap_mm": 0.15,
+            "width_mm": 0.150109
+          },
+          {
+            "assumed_edge_gap_mm": 0.18,
+            "width_mm": 0.159605
+          }
+        ]
+      }
+    },
+    {
+      "template": "JLC041211-2116",
+      "top_dielectric_mm": 0.193,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.216,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    },
+    {
+      "template": "JLC041211-7628B",
+      "top_dielectric_mm": 0.287,
+      "inner_copper_mm": 0.03,
+      "nominal_finished_thickness_mm": 1.2,
+      "listed_compression_thickness_mm": 1.204,
+      "screening": null,
+      "reason": "Mixed prepreg dielectric constants require a multilayer field solver."
+    }
+  ],
+  "limitations": [
+    "Public templates are available design options, not a fabrication order acceptance.",
+    "Candidate pair gaps are design inputs, not measurements of this PCB.",
+    "Formulas omit mask, trapezoidal etching, coplanar ground, launches, bends and via fields.",
+    "TI AN-905 notes empirical differential-model errors may reach +/-10%; this cannot certify a +/-10% target.",
+    "Changing copper weights requires reviewing current capacity and final nominal thickness separately."
+  ],
+  "required_external_evidence": [
+    "Fabricator-approved order-specific stackup and finished copper/mask dimensions.",
+    "Field-solved USB 90 ohm and RF 50 ohm geometry with actual coplanar gaps and reference planes.",
+    "Final CAM width/spacing approval and same-panel impedance coupon TDR results tied to the board revision."
+  ],
+  "sources": [
+    "https://jlcpcb.com/impedance",
+    "https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator",
+    "https://www.ti.com/lit/ug/snla187/snla187.pdf",
+    "https://www.ti.com/lit/an/snla035/snla035.pdf"
+  ]
+}

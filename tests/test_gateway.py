@@ -97,8 +97,8 @@ def test_uart_fault_does_not_cut_power_or_report_delivery(c_gateway):
 def test_host_api_uses_local_ack_and_preserves_ble_unknown(c_gateway):
     with board_process(c_gateway) as port:
         service = TargetService("serial", {
-            "ios": SerialConfig(serial_port=port, transport="pebble_usb", channel=1, slot=255),
-            "android": SerialConfig(serial_port=port, transport="pebble_usb", channel=2, slot=255),
+            "ios": SerialConfig(serial_port=port, transport="pebble_usb", channel=1, slot=255, bond_capacity=256),
+            "android": SerialConfig(serial_port=port, transport="pebble_usb", channel=2, slot=255, bond_capacity=256),
         }, hardware_channels=2)
         with TestClient(create_app(service), base_url="http://127.0.0.1") as client:
             channels = client.get("/api/channels").json()["channels"]
@@ -190,3 +190,30 @@ def test_protocol_request_known_crc_and_size():
     data = bytes.fromhex(encoded[5:].decode())
     assert data[:12] == b"\x0112345678\x01\x02\x00" and len(data) == 14
     assert int.from_bytes(data[-2:], "little") == crc_hqx(data[:-2], 0xFFFF)
+
+
+def test_usb_default_one_bond_rejects_unsupported_slots_before_io(monkeypatch):
+    def forbidden(*args, **kwargs): pytest.fail("Unsupported slot reached the UART")
+    monkeypatch.setattr(gateway.serial, "Serial", forbidden)
+    with pytest.raises(ValueError, match="capacity 1"):
+        SerialConfig(serial_port="/fixture", transport="pebble_usb", channel=1, slot=255)
+    service = TargetService("serial", {
+        "ios": SerialConfig(serial_port="/fixture", transport="pebble_usb", channel=1, slot=0),
+    })
+    with TestClient(create_app(service), base_url="http://127.0.0.1") as client:
+        result = client.post("/api/targets/ios/actions", json={"action": "select_slot", "slot": 1})
+        assert result.status_code == 422 and "capacity 1" in result.json()["detail"]
+    channel = gateway.GatewayChannel(USBController("/fixture"), 1)
+    for reports, slot in (([hid.keyboard_report()], 255),
+                          ([hid.keyboard_report(), hid.packet(hid.SELECT_SLOT, b"\xff")], None),
+                          ([hid.packet(0x14, b"\x01")], None)):
+        with pytest.raises(ValueError, match="capacity 1"):
+            channel.send(reports, slot)
+    assert SerialConfig(slot=255).effective_bond_capacity == 256  # Legacy raw transport is unchanged.
+    assert SerialConfig(transport="pebble_usb", slot=255, bond_capacity=256).effective_bond_capacity == 256
+
+
+@pytest.mark.parametrize("capacity", [0, 257, True, "256"])
+def test_explicit_bond_capacity_requires_supported_integer(capacity):
+    with pytest.raises(ValueError):
+        SerialConfig(transport="pebble_usb", bond_capacity=capacity)

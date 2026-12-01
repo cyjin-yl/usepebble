@@ -1,15 +1,61 @@
 {
   "schema_version": 1,
   "units": "mm",
-  "board": {"width": 56.0, "height": 47.0, "radius": 5.0, "thickness": 1.2, "dimension_tolerance": 0.01},
-  "copper_layers": ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"],
+  "board": {
+    "width": 56.0,
+    "height": 47.0,
+    "radius": 5.0,
+    "thickness": 1.2,
+    "dimension_tolerance": 0.01
+  },
+  "copper_layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu"
+  ],
   "reference_plane": "In1.Cu",
-  "usb": {"nets": ["/USB_DP", "/USB_DM", "/CONN_DP", "/CONN_DM"], "allowed_layers": ["F.Cu"], "maximum_vias": 0, "maximum_skew": 0.5, "target_impedance_ohm": 90, "impedance_tolerance_fraction": 0.1},
-  "power": {"main_nets": ["3V3", "/VSYS", "/VBAT", "/USB_VBUS", "/USB_FUSED", "/DOCK_5V", "/DOCK_FUSED", "/CHARGER_IN"], "main_minimum_width": 0.4, "radio_minimum_width": 0.25, "maximum_neckdown_length": 1.0},
-  "assembly": {"profile": "low-cost-through-via", "allow_via_in_solder_pad": false, "fabricator_stackup_approved": false, "impedance_coupon_verified": false, "component_order_codes_released": false},
+  "usb": {
+    "nets": [
+      "/USB_DP",
+      "/USB_DM",
+      "/CONN_DP",
+      "/CONN_DM"
+    ],
+    "allowed_layers": [
+      "F.Cu"
+    ],
+    "maximum_vias": 0,
+    "maximum_skew": 0.5,
+    "target_impedance_ohm": 90,
+    "impedance_tolerance_fraction": 0.1
+  },
+  "power": {
+    "main_nets": [
+      "3V3",
+      "/VSYS",
+      "/VBAT",
+      "/USB_VBUS",
+      "/USB_FUSED",
+      "/DOCK_5V",
+      "/DOCK_FUSED",
+      "/CHARGER_IN"
+    ],
+    "main_minimum_width": 0.4,
+    "radio_minimum_width": 0.25,
+    "maximum_neckdown_length": 1.0
+  },
+  "assembly": {
+    "profile": "low-cost-through-via",
+    "allow_via_in_solder_pad": false,
+    "fabricator_stackup_approved": false,
+    "impedance_coupon_verified": false,
+    "component_order_codes_released": true
+  },
   "sources": {
     "usb_and_return_plane": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#usb",
-    "kicad_rules": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#custom-design-rules"
+    "kicad_rules": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#custom-design-rules",
+    "component_order_codes": "docs/component-selection.md"
   },
   "engineering_choices": "The 0.5 mm skew, 0.4/0.25 mm power widths and 1 mm local neckdown limit are conservative project routing targets, not claimed USB specification limits or an ampacity qualification. Approved stackup, copper temperature and measured load determine final routing."
 }

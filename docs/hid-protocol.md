@@ -32,7 +32,7 @@ Keyboard, mouse button and digitizer flags represent current state, not deltas. 
 
 The UART payload has **no** report ID prefix. USB interrupt IN carries `[ID][payload]` on a single report-only HID interface; BLE HOGP notifies only `[payload]` using the input characteristic with Report Reference `[ID, 01]`. USB wins when both transports are ready; otherwise the core sends to the ready BLE peer for the selected slot, except while pairing. If no matching transport is ready, reports are not queued by the core or replayed.
 
-Slots are local to each MCU and its Bluetooth identity. A radio selects one BLE peer at a time; one-to-four independently fitted radios provide the product's concurrency. Product firmware initializes a 128- or 256-entry store with `ph_core_init_registry`. The 32-byte occupancy bitmap tracks allocated indices; the SDK HAL must restore and persist the actual keys separately. `PH_NO_SLOT` is the internal 16-bit value `0xffff`, so wire slot `255` is usable. The small-mask initializer remains only as a host-fixture helper.
+Slots are local to each MCU and its Bluetooth identity. A radio selects one BLE peer at a time; one-to-four independently fitted radios provide the product's concurrency. The current CH582F target initializes `ph_core_init_registry` with capacity **1**, so only **slot 0** is supported. The portable core also accepts 128/256-slot configurations when the board HAL independently implements and verifies that physical key store. Its occupancy bitmap uses at most 32 bytes and contains no keys; the SDK HAL must restore and persist the keys separately. `PH_NO_SLOT` is the internal 16-bit value `0xffff`, leaving wire slot `255` available for a configured 256-slot implementation. The small-mask initializer remains only as a host-fixture helper.
 
 `10` opens a 60-second window in the lowest free slot, or refreshes an open window. A full store refuses a new pairing without evicting an existing bond. A bond becomes occupied only after the HAL confirms it was persisted. `12` selects an existing bond and ends any pairing window. Before leaving a selected peer, the HAL must finish neutral keyboard/mouse/digitizer reports, drain them and observe its disconnect event. A missing hook, a failed transition or an invalid slot blocks subsequent BLE HID; the previous peer must not receive input intended for a new peer. A valid newly selected peer may take time to become ready, and input while unavailable is dropped rather than replayed.
 
@@ -48,7 +48,7 @@ A5 5A 01 02 04 00 05 80 7F FF 27 91              # Buttons 1/3, dx=-128, dy=127,
 A5 5A 01 03 05 00 03 FF 7F 00 00 CB 13           # Tip and in range, x=32767, y=0
 A5 5A 01 10 00 00 17 B1                          # Enter pairing
 A5 5A 01 11 00 00 27 86                          # Clear bonds
-A5 5A 01 12 01 00 02 E0 5A                       # Select slot 2
+A5 5A 01 12 01 00 00 A2 7A                       # Select slot 0
 ```
 
 See [`firmware/ch58x-hid/README.md`](../firmware/ch58x-hid/README.md) for the CH58x board integration boundary. This UART carries input only, not video.

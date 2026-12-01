@@ -38,6 +38,7 @@ class Offer:
     moq: int | None
     multiple: int | None
     tiers: tuple[tuple[int, Decimal], ...]
+    as_of: str = AS_OF
 
     @property
     def lcsc_url(self) -> str:
@@ -59,7 +60,7 @@ class Offer:
 CATALOG: dict[str, Offer] = {}
 
 
-def offer(code, manufacturer, mpn, package, jlc, stock, moq, tiers, *, multiple=None):
+def offer(code, manufacturer, mpn, package, jlc, stock, moq, tiers, *, multiple=None, as_of=AS_OF):
     ladder = tuple((int(n), Decimal(price)) for n, price in (tier.split(":") for tier in tiers.split()))
     if any(n <= 0 or price <= 0 for n, price in ladder) or [n for n, _ in ladder] != sorted({n for n, _ in ladder}):
         raise ValueError(f"Invalid pricing snapshot for {code}")
@@ -68,7 +69,7 @@ def offer(code, manufacturer, mpn, package, jlc, stock, moq, tiers, *, multiple=
     multiple = moq if multiple is None else multiple
     if multiple is not None and (multiple <= 0 or moq is None or moq % multiple):
         raise ValueError(f"Invalid ordering multiple for {code}")
-    CATALOG[code] = Offer(manufacturer, mpn, package, code, jlc, stock, moq, multiple, ladder)
+    CATALOG[code] = Offer(manufacturer, mpn, package, code, jlc, stock, moq, multiple, ladder, as_of)
 
 
 offer("C3001175", "WCH", "CH582F", "QFN-28-EP 4x4 mm P0.40", True, 24, 1, "1:1.1355 10:0.9583 30:0.8615 100:0.7516")
@@ -115,6 +116,10 @@ offer("C25741", "UNI-ROYAL", "0402WGF1003TCE", "0402 / 1005 metric", True, 25437
 offer("C26083", "UNI-ROYAL", "0402WGF1004TCE", "0402 / 1005 metric", True, 1041000, 100, "100:0.0010 1000:0.0008")
 offer("C25900", "UNI-ROYAL", "0402WGF4701TCE", "0402 / 1005 metric", True, 3148500, 100, "100:0.0016 1000:0.0012")
 offer("C2981707", "LIMING", "3225-32-9-10-10/A", "3225 4-pad SMD", True, 2180, 5, "5:0.1047 50:0.0839 150:0.0735")
+# The part identity/package is verified, but no current LCSC purchasing ladder
+# was retrieved. Do not invent a price, available quantity, MOQ or order multiple.
+offer("C185427", "YAGEO", "RC0402FR-07316KL", "0402 / 1005 metric", True,
+      None, None, "", as_of="2026-12-01")
 
 def normalized(value: str) -> str:
     return " ".join(value.casefold().replace("µ", "u").replace("μ", "u").replace("ω", "r").split())
@@ -204,6 +209,7 @@ rule("C23901509", ("R_0402",), "2.7 kΩ ±0.1%, 62.5 mW; meets ±1% design requi
 rule("C52269", ("R_0402",), "4.42 kΩ ±1%, 62.5 mW; charger ISET resistor.", values=("4.42k 1%", "4.42k 1% (~200mA)"))
 rule("C517715", ("R_0402",), "330 kΩ ±0.5%, 62.5 mW; meets ±1% design requirement.", values=("330k 1%",))
 rule("C25767", ("R_0402",), "220 kΩ ±1%, 62.5 mW.", values=("220k 1%",))
+rule("C185427", ("R_0402",), "316 kΩ ±1%, 62.5 mW, ±100 ppm/°C; R20 feedback selection sets 3.328 V nominal. See component-selection.md for static tolerance limits; no current price/stock quote.")
 rule("C2981707", ("Crystal_SMD_3225-4Pin_3.2x2.5mm",), "32 MHz fundamental, CL 9 pF, 50 Ω max ESR, pads 1/3 active 2/4 case GND. Verify oscillator startup and loading on the prototype.", aliases=("Suzhou Liming 3225-32-9-10-10/A", "Liming 3225-32-9-10-10/A"))
 
 
@@ -323,7 +329,7 @@ def engineering_csv(rows: list[Row], writer):
         p, o = row.design, row.offer
         core = (p.ref, int(row.disposition == "FIT"), p.value, p.footprint, row.disposition, p.mpn, row.status)
         catalog = ((o.manufacturer, o.mpn, o.package, o.code, o.code if o.jlc else "", o.lcsc_url,
-                    o.jlc_url, AS_OF, o.stock, o.moq, o.multiple, decimal_text(o.price(o.moq)) if o.moq else "",
+                    o.jlc_url, o.as_of, o.stock, o.moq, o.multiple, decimal_text(o.price(o.moq)) if o.moq else "",
                     *(decimal_text(o.price(count)) for count in BANDS), row.selected.alternate) if o else ("",) * 16)
         writer.writerow((*core, *catalog, row.notes))
 

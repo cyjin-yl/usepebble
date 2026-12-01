@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "engineering component selection; no fabrication or physical qualification",
+  "component_order_codes_selected": true,
+  "fitted_references": 116,
+  "unmapped_fitted_references": [],
+  "unpriced_fitted_references": [
+    "R20"
+  ],
+  "feedback": {
+    "r20_ohm": 316000,
+    "r21_ohm": 100000,
+    "at_25c": {
+      "nominal_v": 3.3280000000000003,
+      "minimum_v": 3.213245188118812,
+      "maximum_v": 3.5123588282828284,
+      "nominal_divider_ua": 8.0,
+      "max_temperature_delta_from_25_c": 0
+    },
+    "minus_40_to_85c": {
+      "nominal_v": 3.3280000000000003,
+      "minimum_v": 3.1813525920964127,
+      "maximum_v": 3.5473259770665995,
+      "nominal_divider_ua": 8.0,
+      "max_temperature_delta_from_25_c": 65
+    },
+    "conditions": "TI PFM accuracy at VIN >= 3 V; independent resistor tolerance/drift and 100 nA leakage; excludes transients"
+  },
+  "crystal": {
+    "references": [
+      "Y100",
+      "Y200",
+      "Y300",
+      "Y400"
+    ],
+    "mpn": "LIMING 3225-32-9-10-10/A",
+    "catalog_code": "C2981707",
+    "frequency_hz": 32000000,
+    "load_pf": 9,
+    "esr_max_ohm": 50,
+    "drive_typ_uw": 10,
+    "drive_max_uw": 200,
+    "external_load_dnp": [
+      "C104",
+      "C105",
+      "C204",
+      "C205",
+      "C304",
+      "C305",
+      "C404",
+      "C405"
+    ],
+    "initial_internal_each_pf": 12,
+    "initial_register_code": 1,
+    "assumed_stray_pf": 3,
+    "estimated_initial_load_pf": 9.0,
+    "measured_tuning_code": null,
+    "requires_bench": [
+      "cold/hot startup",
+      "frequency error",
+      "crystal drive",
+      "BLE carrier offset"
+    ]
+  },
+  "sources": {
+    "regulator": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+    "r20": "https://jlcpcb.com/partdetail/YAGEO-RC0402FR07316KL/C185427",
+    "r21": "https://datasheet.lcsc.com/lcsc/1810111814_UNI-ROYAL-Uniroyal-Elec-0402WGF1003TCE_C25741.pdf",
+    "crystal": "https://jlcpcb.com/partdetail/C2981707",
+    "wch_datasheet": "https://file.wch.cn/download/file?id=353",
+    "wch_reference_schematic": "https://github.com/openwch/ch583/blob/bd508ad7ceed48377619837051412a651952857f/EVT/PUB/CH583SCH.PDF",
+    "wch_clock_driver": "https://github.com/openwch/ch583/blob/bd508ad7ceed48377619837051412a651952857f/EVT/EXAM/SRC/StdPeriphDriver/CH58x_clk.c"
+  }
+}

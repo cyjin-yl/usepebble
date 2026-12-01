@@ -18,12 +18,38 @@ sys.path.insert(0, str(ROOT.parent / "sim"))
 from si_geometry import Board, floats, items, one, pad_xy, point_in_pad
 
 
-def narrow_components(narrow_edges, maximum_length):
-    adjacency = {}
+def narrow_components(narrow_edges, maximum_length, vias=(),
+                      copper_layers=("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")):
+    """Sum connected narrow copper, including connections through via barrels.
+
+    A change of drawing segment or copper layer does not end a neckdown. Via
+    copper can touch a segment away from its endpoint, so test the actual
+    circular via land against the whole segment, not just matching XY values.
+    """
+    nodes, adjacency = {}, [set() for _ in narrow_edges]
     for index, edge in enumerate(narrow_edges):
         for point in (edge["start_mm"], edge["end_mm"]):
             node = (edge["net"], edge["layer"], *point)
-            adjacency.setdefault(node, []).append(index)
+            nodes.setdefault(node, []).append(index)
+    connections = list(nodes.values())
+    for via in vias:
+        lo, hi = sorted(copper_layers.index(layer) for layer in via["layers"])
+        layers = copper_layers[lo:hi + 1]
+        joined = []
+        for index, edge in enumerate(narrow_edges):
+            if edge["net"] != via["net"] or edge["layer"] not in layers:
+                continue
+            a, b, point = edge["start_mm"], edge["end_mm"], via["at_mm"]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            square = dx * dx + dy * dy
+            position = max(0, min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / square)) if square else 0
+            nearest = (a[0] + position * dx, a[1] + position * dy)
+            if math.dist(point, nearest) <= (via["diameter_mm"] + edge["width_mm"]) / 2 + 1e-6:
+                joined.append(index)
+        connections.append(joined)
+    for joined in connections:
+        for index in joined:
+            adjacency[index].update(joined)
     pending, skinny = set(range(len(narrow_edges))), []
     while pending:
         queue, component = [pending.pop()], set()
@@ -32,14 +58,14 @@ def narrow_components(narrow_edges, maximum_length):
             if index in component:
                 continue
             component.add(index)
-            edge = narrow_edges[index]
-            for point in (edge["start_mm"], edge["end_mm"]):
-                queue.extend(i for i in adjacency[(edge["net"], edge["layer"], *point)] if i not in component)
+            queue.extend(adjacency[index] - component)
         pending -= component
         edges = [narrow_edges[i] for i in sorted(component)]
-        length = sum(edge["length_mm"] for edge in edges)
+        # Display lengths may be rounded; decide the gate from source geometry.
+        length = sum(math.dist(edge["start_mm"], edge["end_mm"]) for edge in edges)
         if length > maximum_length:
-            skinny.append({"net": edges[0]["net"], "layer": edges[0]["layer"],
+            layers = [layer for layer in copper_layers if any(edge["layer"] == layer for edge in edges)]
+            skinny.append({"net": edges[0]["net"], "layer": ", ".join(layers), "layers": layers,
                            "total_connected_length_mm": round(length, 4), "segments": edges})
     return skinny
 
@@ -135,12 +161,16 @@ def audit(board_path=ROOT / "Pebble.kicad_pcb", netlist_path=ROOT / "exports/Peb
         problem("reference_plane", f"{len(plane_tracks)} non-ground tracks interrupt the L2 return plane")
     # Aggregate continuous narrow copper, not individual drawing segments: a
     # 5 mm neckdown split into ten short segments must not pass a 1 mm limit.
-    skinny = narrow_components(narrow_edges, contract["power"]["maximum_neckdown_length"])
+    vias = list(items(raw, "via"))
+    power_vias = [{"net": board.net_names[one(via, "net")[1]],
+                   "at_mm": floats(via, "at"), "diameter_mm": floats(via, "size")[0],
+                   "layers": one(via, "layers")[1:]} for via in vias]
+    skinny = narrow_components(narrow_edges, contract["power"]["maximum_neckdown_length"],
+                               power_vias, contract["copper_layers"])
     metrics["power_neckdowns"] = skinny
     if skinny:
         problem("power_width", f"{len(skinny)} long power spans remain below project width targets")
 
-    vias = list(items(raw, "via"))
     usb_vias = {}
     for via in vias:
         net = board.net_names[one(via, "net")[1]]

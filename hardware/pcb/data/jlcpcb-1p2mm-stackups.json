@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-12-01",
+  "status": "public-template-candidates-not-order-approval",
+  "source_url": "https://jlcpcb.com/impedance",
+  "public_api_url": "https://jlcpcb.com/api/overseas-core-platform/shoppingCart/getImpedanceTemplateSettings",
+  "responses": [
+    {
+      "request": {
+        "stencilLayer": 4,
+        "stencilPly": 1.2,
+        "cuprumThickness": 1,
+        "insideCuprumThickness": 0.5
+      },
+      "response_sha256": "8796a2b88ea0395a94b690ce378c5dfa6c0d5210e50d5ecdcc73ac0cc4a8bb0f"
+    },
+    {
+      "request": {
+        "stencilLayer": 4,
+        "stencilPly": 1.2,
+        "cuprumThickness": 1,
+        "insideCuprumThickness": 1
+      },
+      "response_sha256": "00e5c592a1dca61347f802e6ac000307fc44658b118145658ed6394e5a20865e"
+    }
+  ],
+  "nominal_finished_thickness_mm": 1.2,
+  "copper_layers": 4,
+  "outer_copper_oz": 1,
+  "calculator_parameters_source_url": "https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator",
+  "calculator_parameters": {
+    "outer_finished_copper_mm": 0.04064,
+    "inner_half_oz_copper_mm": 0.01524,
+    "inner_one_oz_copper_mm": 0.03048,
+    "trace_top_width_less_than_base_mm": 0.01778,
+    "mask_above_substrate_mm": 0.03048,
+    "mask_above_trace_mm": 0.01524,
+    "mask_between_traces_mm": 0.03048,
+    "mask_relative_permittivity": 3.8,
+    "core_material": "Nan Ya Plastics NP-155F"
+  },
+  "templates": [
+    {
+      "template": "JLC04121H-7628",
+      "template_code": "20211110053019",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "core_dielectric_mm": 0.6,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1212
+    },
+    {
+      "template": "JLC04121H-3313",
+      "template_code": "20211110053141",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "3313",
+          "thickness_mm": 0.0994,
+          "relative_permittivity": 4.1
+        }
+      ],
+      "core_dielectric_mm": 0.865,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "3313",
+          "thickness_mm": 0.0994,
+          "relative_permittivity": 4.1
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1642
+    },
+    {
+      "template": "JLC04121H-1080A",
+      "template_code": "20221125095828892",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "core_dielectric_mm": 0.5,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1892
+    },
+    {
+      "template": "JLC04121H-1080",
+      "template_code": "20220413055449",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.865,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1182
+    },
+    {
+      "template": "JLC04121H-7628A",
+      "template_code": "20221221081056973",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "core_dielectric_mm": 0.2,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.2104,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1572
+    },
+    {
+      "template": "JLC04121H-2116A",
+      "template_code": "20221230091610983",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        },
+        {
+          "material": "2116",
+          "thickness_mm": 0.1164,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "core_dielectric_mm": 0.6,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.1164,
+          "relative_permittivity": 4.16
+        },
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1812
+    },
+    {
+      "template": "JLC04121H-2116B",
+      "template_code": "202304171148241112",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.7,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "listed_compression_thickness_mm": 1.2012
+    },
+    {
+      "template": "JLC04121H-1080B",
+      "template_code": "202401080150311682",
+      "inner_copper_oz": 0.5,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.0152,
+      "top_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.7,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.0764,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "listed_compression_thickness_mm": 1.1212
+    },
+    {
+      "template": "JLC041211-7628",
+      "template_code": "20211110035845",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.203,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "core_dielectric_mm": 0.7,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.203,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.236
+    },
+    {
+      "template": "JLC041211-3313",
+      "template_code": "20220413060241",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "3313",
+          "thickness_mm": 0.092,
+          "relative_permittivity": 4.1
+        }
+      ],
+      "core_dielectric_mm": 0.83,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "3313",
+          "thickness_mm": 0.092,
+          "relative_permittivity": 4.1
+        }
+      ],
+      "listed_compression_thickness_mm": 1.144
+    },
+    {
+      "template": "JLC041211-1080A",
+      "template_code": "20221202103156922",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.7,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.084,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "listed_compression_thickness_mm": 1.136
+    },
+    {
+      "template": "JLC041211-1080",
+      "template_code": "20220413060344",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.83,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "listed_compression_thickness_mm": 1.098
+    },
+    {
+      "template": "JLC041211-7628A",
+      "template_code": "202302150640201033",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "2116",
+          "thickness_mm": 0.109,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "core_dielectric_mm": 0.35,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.109,
+          "relative_permittivity": 4.16
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.134
+    },
+    {
+      "template": "JLC041211-7628C",
+      "template_code": "202407260318362033",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "3313",
+          "thickness_mm": 0.092,
+          "relative_permittivity": 4.1
+        }
+      ],
+      "core_dielectric_mm": 0.075,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "3313",
+          "thickness_mm": 0.092,
+          "relative_permittivity": 4.1
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.261
+    },
+    {
+      "template": "JLC041211-2116A",
+      "template_code": "202407030518171972",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.109,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "core_dielectric_mm": 0.83,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.109,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "listed_compression_thickness_mm": 1.178
+    },
+    {
+      "template": "JLC041211-2116",
+      "template_code": "202303240140021094",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.7,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "2116",
+          "thickness_mm": 0.124,
+          "relative_permittivity": 4.16
+        }
+      ],
+      "listed_compression_thickness_mm": 1.216
+    },
+    {
+      "template": "JLC041211-7628B",
+      "template_code": "202311030527461555",
+      "inner_copper_oz": 1,
+      "outer_copper_mm": 0.035,
+      "inner_copper_mm": 0.03,
+      "top_dielectrics": [
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        },
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        }
+      ],
+      "core_dielectric_mm": 0.5,
+      "core_relative_permittivity": 4.6,
+      "bottom_dielectrics": [
+        {
+          "material": "1080",
+          "thickness_mm": 0.069,
+          "relative_permittivity": 3.91
+        },
+        {
+          "material": "7628",
+          "thickness_mm": 0.218,
+          "relative_permittivity": 4.4
+        }
+      ],
+      "listed_compression_thickness_mm": 1.204
+    }
+  ]
+}

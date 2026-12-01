@@ -37,7 +37,9 @@ source/rail supervision; do not simply mark all profiles qualified.
 
 Use an explicit `transport: "pebble_usb"` per target. `channel` selects a
 physical CH1…CH4 output on that board. `slot`, if present, remains the bond slot
-inside that radio; different physical radios can each use slot 255.
+inside that radio. The initial flashable CH582 target persists **one bond per
+radio**, so the USB configuration defaults to `bond_capacity: 1` and only
+**slot 0** is valid. Each physical radio has its own slot 0.
 
 ```json
 {
@@ -46,7 +48,8 @@ inside that radio; different physical radios can each use slot 255.
     "serial_port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit-REPLACE_ME-if00",
     "transport": "pebble_usb",
     "channel": 1,
-    "slot": 255,
+    "bond_capacity": 1,
+    "slot": 0,
     "frame_png": "/captures/phone.png",
     "width": 390,
     "height": 844
@@ -55,10 +58,20 @@ inside that radio; different physical radios can each use slot 255.
     "serial_port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit-REPLACE_ME-if00",
     "transport": "pebble_usb",
     "channel": 2,
-    "slot": 255
+    "bond_capacity": 1,
+    "slot": 0
   }
 }
 ```
+
+`bond_capacity` is a local firmware-profile constraint, an integer from 1 to
+256. A different radio firmware with independently verified multi-bond storage
+can explicitly declare a larger value; it is not discovered or confirmed by
+the TX-only ESP link. The host rejects an out-of-range configured slot at
+startup and rejects unsupported select/forget commands before any UART write.
+The portable-core and PTY tests cover slot 255 with an explicit 256-slot
+fixture profile; that does not increase the flashable CH582 target's capacity.
+The host's default 256 remembered device records are separate from radio keys.
 
 All targets sharing a USB board share one exclusive serial handle and one
 lock. A port cannot mix this protocol with raw CH HID frames. The host never

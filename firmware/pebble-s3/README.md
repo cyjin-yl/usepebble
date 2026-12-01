@@ -51,7 +51,7 @@ J4 pogo order: **1 GND / 2 `DOCK_5V` / 3 SDA / 4 SCL / 5 `DOCK_GPIO`**. `DOCK_5V
 
 ## Power and UART sequence
 
-Four TX-only lines feed per-radio partial-power-down (`Ioff`) buffers powered by their respective switched rails. A 47 kΩ resistor per channel (R102/R202/R302/R402) pulls the **ESP-side buffer input** to main 3.3 V, even when that radio's rail is off, as long as main 3.3 V is present. The pull-up is not on the radio-side RX net. Each buffer output goes to CH582F UART1 PA8 (RX); PA9 is not wired to the ESP32-S3 as an RX path. The GPIO matrix can connect one hardware UART TX to one of the four pads at a time. Use 115200 baud, 8N1, no flow control, with the shared [HID v1 protocol](../../docs/hid-protocol.md). Channels are physical **1–4**; bond IDs **0–255** are internal to each radio, not mux selectors.
+Four TX-only lines feed per-radio partial-power-down (`Ioff`) buffers powered by their respective switched rails. A 47 kΩ resistor per channel (R102/R202/R302/R402) pulls the **ESP-side buffer input** to main 3.3 V, even when that radio's rail is off, as long as main 3.3 V is present. The pull-up is not on the radio-side RX net. Each buffer output goes to CH582F UART1 PA8 (RX); PA9 is not wired to the ESP32-S3 as an RX path. The GPIO matrix can connect one hardware UART TX to one of the four pads at a time. Use 115200 baud, 8N1, no flow control, with the shared [HID v1 protocol](../../docs/hid-protocol.md). Channels are physical **1–4**. The bond-index wire field spans **0–255**, independently of the mux selector; the current CH582F firmware implements only **slot 0**.
 
 1. **Reset/park:** detach UART output before changing GPIO mux or changing any rail. The HAL parks all **ESP TX pads** high-impedance with internal pulls disabled, including any pad about to lose radio power. The **board nets remain pulled high**, not floating, and powered radios keep their UART idle. Verify buffer behavior and no back-power through UART; `Ioff` is a hardware safeguard, not permission to drive an off branch. Scope the transition to check for false start bits.
 2. **Enable:** assert only the chosen load switch. Do not route TX until the branch rail and its buffer are power-good and the CH UART startup guard has elapsed. If there is no wired PG signal, validate worst-case startup and brownout behavior on the board before choosing a measured guard/monitoring policy. A delay or VBAT reading alone does not prove an individual rail is good. The portable core has no guessed delay and requires the HAL to indicate readiness explicitly.
@@ -97,8 +97,10 @@ remain off. An I/O fault latches the controller until local recovery. This is
 local electrical sequencing and makes no claim that the BLE host received a
 release. Tests exercise all four fitted counts and failure before power-off.
 
-The CH core now supports 128/256 persistent bond identities through the board
-HAL; that capacity is independent of the number of fitted radios. A0 still
+The portable CH core indexes 128/256 bond slots when a board HAL independently
+implements that key capacity. The current CH582F target persists one bond at
+slot 0, and the host USB profile enforces that limit by default. Host registry
+capacity is independent of radio key storage and the number of fitted radios. A0 still
 has TX-only radio links. Its normal application implements the USB local
 HID/power gateway, while factory recovery only reports status. Host automatic
 roaming remains unavailable because no BLE-status return path exists. See the

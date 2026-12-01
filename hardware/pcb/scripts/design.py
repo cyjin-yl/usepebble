@@ -142,7 +142,7 @@ r('R19','220k 1%','VBAT_ADC',G,372,197)
 c('C8','C','100nF','VBAT_ADC',325,197)
 part(0,'TPS63070','U4','TPS63070',{12:SYS,13:SYS,14:SYS,1:SYS,15:G,3:'BUCK_VAUX',4:G,10:G,11:'BUCK_L1',9:'BUCK_L2',7:V,8:V,5:'BUCK_FB'},(331,243),mpn='TI TPS63070RNMR')
 passives(0,'L1','L','1.5uH 4.6A Isat','BUCK_L1','BUCK_L2',(330,219),(),'Coilcraft XFL4020-152MEC')
-r('R20','312k 1%',V,'BUCK_FB',326,263)
+r('R20','316k 1%',V,'BUCK_FB',326,263,mpn='YAGEO RC0402FR-07316KL')
 r('R21','100k 1%','BUCK_FB',G,375,263)
 c('C9','C','100nF','BUCK_VAUX',263,239)
 c('C10','C0603','10uF 16V X5R',SYS,269,253,'Taiyo Yuden EMK107BBJ106MA-T')
@@ -166,9 +166,12 @@ for i in range(1,5):
     part(i,'TPS22918',f'U{i*100+1}','TPS22918',{1:V,2:G,3:en,4:n('SW_CT'),5:v,6:v},(59,40),mpn='TI TPS22918DBVR')
     part(i,'LVC1G125',f'U{i*100+2}','SN74LVC1G125',{1:G,2:tx,3:G,4:n('RXD1'),5:v},(204,40),mpn='TI SN74LVC1G125DBVR')
     part(i,'CH582F',f'U{i*100}','CH582F',{3:n('VDCI'),4:n('VDCI'),5:v,6:n('RXD1'),8:n('TCK'),9:n('TIO'),12:n('USB_DP'),13:n('USB_DM'),16:n('RST'),17:n('BOOT'),18:n('XMO'),19:n('XMI'),20:n('VINTA'),21:n('RF_IN'),22:n('VDCI'),29:G},(79,113),mpn='WCH CH582F')
-    part(i,'Crystal',f'Y{i*100}','32MHz CL=9pF',{1:n('XMI'),2:G,3:n('XMO'),4:G},(187,114),mpn='32 MHz 9pF 3225 pin 1/3 signal 2/4 GND; confirm ESR and order code')
+    part(i,'Crystal',f'Y{i*100}','32MHz CL=9pF',{1:n('XMI'),2:G,3:n('XMO'),4:G},(187,114),mpn='LIMING 3225-32-9-10-10/A')
     for j,(value,a,pos) in enumerate([('100nF X7R',v,(44,163)),('1uF X7R',n('VDCI'),(95,163)),('1uF X7R',n('VINTA'),(144,163)),('12pF C0G',n('XMI'),(167,138)),('12pF C0G',n('XMO'),(211,138)),('100nF X7R',n('VDCI'),(44,175))],1):
-        pas(f'C{j}','C',value,a,G,pos)
+        # CH582 has programmable internal crystal load capacitors. The external
+        # pads are tuning options only; populating 12 pF on both sides would
+        # overload the selected 9 pF crystal even at the smallest internal code.
+        pas(f'C{j}','C',value,a,G,pos,dnp=j in (4,5))
     pas('C12','C','1uF X7R',v,G,(95,175))
     pas('R3','R','10k',v,n('BOOT'),(143,175))
     pas('R4','R','0R',n('RF_IN'),n('RF_OUT'),(48,193))

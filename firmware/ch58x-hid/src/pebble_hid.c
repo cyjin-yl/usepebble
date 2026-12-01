@@ -163,9 +163,12 @@ static void start_pairing(struct ph_core *c)
         c->pairing_ms = PH_PAIRING_MS;
         return;
     }
-    if (!c->hal || !c->capacity || c->blocked || !c->hal->ble_configure) {
+    if (!c->hal || !c->capacity || !c->hal->ble_configure) {
         return;
     }
+    /* An explicit pairing request can recover a rejected/unoccupied slot.
+     * HID remains blocked until quiesce below confirms the previous peer is
+     * released and disconnected; a failed/missing hook cannot start pairing. */
     for (uint16_t slot = 0; slot < c->capacity; ++slot) {
         if (!has_bond(c, slot)) {
             if (!quiesce(c)) return;

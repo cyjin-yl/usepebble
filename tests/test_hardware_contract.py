@@ -80,6 +80,41 @@ def test_connected_neckdown_cannot_hide_by_splitting_into_short_segments():
     assert len(spans[0]["segments"]) == 4
 
 
+def test_connected_neckdown_cannot_hide_by_changing_layers_at_a_via():
+    segments = [{"net": "/VSYS", "layer": layer, "width_mm": 0.18,
+                 "length_mm": 0.8, "start_mm": a, "end_mm": b}
+                for layer, a, b in (("F.Cu", (0, 0), (0.8, 0)),
+                                    ("B.Cu", (0.8, 0), (1.6, 0)))]
+    via = {"net": "/VSYS", "at_mm": (0.8, 0), "diameter_mm": 0.6,
+           "layers": ("F.Cu", "B.Cu")}
+    assert design.narrow_components(segments, 1.0) == []
+    spans = design.narrow_components(segments, 1.0, [via])
+    assert len(spans) == 1
+    assert spans[0]["layers"] == ["F.Cu", "B.Cu"]
+    assert spans[0]["total_connected_length_mm"] == pytest.approx(1.6)
+    # A same-coordinate crossing on a different net or an unconnected layer
+    # must not be treated as a barrel connection.
+    assert design.narrow_components(segments, 1.0, [via | {"net": "GND"}]) == []
+    assert design.narrow_components(segments, 1.0, [via | {"layers": ("F.Cu", "In1.Cu")}]) == []
+
+
+def test_neckdown_limit_uses_unrounded_geometry():
+    segments = [{"net": "/VSYS", "layer": "F.Cu", "width_mm": 0.18,
+                 "length_mm": 0.5, "start_mm": (index * 0.50002, 0),
+                 "end_mm": ((index + 1) * 0.50002, 0)} for index in range(2)]
+    assert len(design.narrow_components(segments, 1.0)) == 1
+
+
+def test_via_connection_uses_actual_copper_contact_not_only_identical_endpoints():
+    segments = [{"net": "/VSYS", "layer": layer, "width_mm": 0.18,
+                 "length_mm": 0.8, "start_mm": (0, y), "end_mm": (0.8, y)}
+                for layer, y in (("F.Cu", 0.1), ("In2.Cu", -0.1))]
+    via = {"net": "/VSYS", "at_mm": (0.4, 0), "diameter_mm": 0.6,
+           "layers": ("F.Cu", "B.Cu")}
+    assert len(design.narrow_components(segments, 1.0, [via])) == 1
+    assert design.narrow_components(segments, 1.0, [via | {"at_mm": (0.4, 1)}]) == []
+
+
 
 def test_variants_depopulate_whole_radios_and_retain_all_default_off_resistors(tmp_path):
     counts = []
@@ -147,7 +182,7 @@ def test_enclosure_rejects_boolean_dimensions(tmp_path):
 def test_power_model_rejects_stale_feedback_value(tmp_path):
     import power_contract
     source = tmp_path / "model.xml"
-    source.write_text((PCB / "exports/Pebble.xml").read_text().replace("312k 1%", "100k 1%"))
+    source.write_text((PCB / "exports/Pebble.xml").read_text().replace("316k 1%", "100k 1%"))
     with pytest.raises(ValueError, match="R20"):
         power_contract.check_model_inputs(source)
 

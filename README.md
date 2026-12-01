@@ -30,6 +30,12 @@ For the standalone simulation, append `?demo=1` to the WebUI URL; it does not ne
 
 The device library defaults to **256 remembered devices**, independently of the number of radio channels. It can be configured for 128 or another explicit capacity up to 4096. A one-channel product still keeps its whole device library. Reducing the active connection limit never deletes remembered devices; removing a record is an explicit operation.
 
+These counts describe **host registry records**. The initial flashable CH582
+application persists **one BLE bond per radio, slot 0**; the USB target profile
+defaults to that limit. The portable core's 128/256-slot tests do not establish
+256 persisted keys on a physical CH582. A larger radio profile must be explicitly
+configured after its target firmware and storage are verified.
+
 | Setting | Meaning |
 | --- | --- |
 | `PEBBLE_HARDWARE_CHANNELS=1..4` | Fitted radio count for the product SKU; firmware and assembly variants use the same one-to-four model. |
@@ -58,7 +64,7 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | [`hardware/sim/`](hardware/sim/) | ngspice power/interface models and host firmware fault fixtures |
 | [`hardware/enclosure/`](hardware/enclosure/README.md) | Double-curved A0 shell and magnetic dock in CadQuery (STEP/STL), plus an OpenSCAD service fit tray and PCB fit checks |
 | [`firmware/pebble-s3/`](firmware/pebble-s3/) | Forwarding core, ESP-IDF GPIO/UART adapter, USB gateway, factory recovery and native/host builds |
-| [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID and resident loader cores and host tests, not a flashable radio app |
+| [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID/loader cores plus a real CH582F UART/BLE application, durable slot 0 and locked WCH cross-build |
 | [`docs/`](docs/) | [HID UART protocol](docs/hid-protocol.md) and [flashing/recovery guide](docs/firmware-flashing-anti-brick.md) |
 
 The A0 board is 56 × 47 mm with four layers, a single-cell power path, provision for an OLED, and bottom pogo contacts. The [layout and electrical notes](hardware/pcb/) explain the routing constraints, one-to-four-radio assembly variants and pre-fabrication checks. **Do not order or power a board based on the demo, simulations, or CAD previews.** The reports do not qualify assembly, battery charging, RF, USB, BLE pairing, physical recovery, or enclosure fit.
@@ -79,7 +85,7 @@ sh hardware/sim/run-ch-packer.sh
 python scripts/check_branding.py
 ```
 
-The [software CI](.github/workflows/verify.yml) runs the host and firmware tests, fault campaigns, private D-Bus portal checks, branding check and browser smoke tests. The [ESP firmware CI](.github/workflows/firmware.yml) compiles and exports real Xtensa bootloader/application images for safe-default and qualification-fixture profiles using ESP-IDF v5.4.4. The [hardware CI](.github/workflows/hardware.yml) reruns native KiCad ERC/DRC and schematic parity, PCB and enclosure contracts, OpenSCAD rendering and circuit models. Native CAD success is not a fabrication release: the [PCB verification and export guide](hardware/pcb/#verification-and-exports) explains the separate manufacturing gate and review-only outputs.
+The [software CI](.github/workflows/verify.yml) runs the host and firmware tests, fault campaigns, private D-Bus portal checks, branding check and browser smoke tests. The [ESP firmware CI](.github/workflows/firmware.yml) compiles and exports real Xtensa bootloader/application images for safe-default and qualification-fixture profiles using ESP-IDF v5.4.4. The [CH582 firmware CI](.github/workflows/ch582.yml) verifies journal/GATT behavior and cross-links the real RISC-V ELF/HEX/BIN with the pinned WCH SDK and compiler. The [hardware CI](.github/workflows/hardware.yml) reruns native KiCad ERC/DRC and schematic parity, PCB and enclosure contracts, component/impedance evidence, OpenSCAD rendering and circuit models. Native CAD success is not a fabrication release: the [PCB verification and export guide](hardware/pcb/#verification-and-exports) explains the separate manufacturing gate and review-only outputs.
 
 See the [simulation guide](hardware/sim/) for the ngspice and fault campaigns and their limits. Run `make -C hardware/enclosure test` with the [CadQuery dependencies](hardware/enclosure/) to verify shell and dock fit and the checked-in STEP/STL exports. See the same guide for the independent OpenSCAD tray. For the WebUI build and smoke commands, see the [browser verification guide](apps/web/README.md#browser-verification).
 

@@ -27,7 +27,9 @@ jobs:
         run: sh hardware/pcb/scripts/verify-export.sh --check
       - name: Contract regression checks and service tray
         run: |
-          /usr/bin/python3 -m pytest -q -c /dev/null tests/test_pebble_tools.py tests/test_hardware_contract.py
+          /usr/bin/python3 -m pytest -q -c /dev/null tests/test_pebble_tools.py tests/test_hardware_contract.py tests/test_component_selection.py tests/test_impedance_review.py
+          /usr/bin/python3 hardware/pcb/scripts/component_selection.py --out /tmp/pebble-component-selection.json
+          /usr/bin/python3 hardware/pcb/scripts/impedance_review.py --out /tmp/pebble-impedance-review.json
           /usr/bin/python3 hardware/enclosure/service_tray.py
           openscad -o /tmp/pebble-service-tray.stl hardware/enclosure/pebble.scad
           for channels in 1 2 3 4; do
@@ -68,6 +70,8 @@ jobs:
             hardware/pcb/exports/DRC.*
             hardware/pcb/exports/verification.txt
             hardware/pcb/exports/design-review.json
+            /tmp/pebble-component-selection.json
+            /tmp/pebble-impedance-review.json
             /tmp/pebble-service-tray.stl
             /tmp/pebble-variants
             /tmp/pebble-power

@@ -1,7 +1,7 @@
 {
   "ngspice": "ngspice-44.2 : Circuit level simulation program",
-  "pcb_sha256": "ec1397cc465ee0e713a2f55dc182de564806fcbb41d21216482014e4aba07e06",
-  "xml_sha256": "cc3c7689aeea79638dc3b764d1d6eac5ab8342474971775033f0cbb2b8f2c0fd",
+  "pcb_sha256": "6b304cec3e2868dabe1bed16736b0e59d8487ab2a215f41e579ea7816d59ddc0",
+  "xml_sha256": "aabc3dbfaeb63609349a4183ca9a383777f6e752719049768fa2acadd5c5c516",
   "geometry": {
     "usb": {
       "dp": {
@@ -14,7 +14,7 @@
             0.18
           ],
           "via_transitions": 0,
-          "top_over_l2_gnd_mm": 1.090434782608693
+          "top_over_l2_gnd_mm": 1.705685424949236
         },
         "J1:B6": {
           "mm": 19.940529573173848,
@@ -63,7 +63,7 @@
             0.18
           ],
           "via_transitions": 0,
-          "top_over_l2_gnd_mm": 0.794838709677419
+          "top_over_l2_gnd_mm": 1.5399999999999985
         },
         "U2:2": {
           "mm": 19.006397048622176,
@@ -106,149 +106,154 @@
     "uart": {
       "1": {
         "U102:2": {
-          "mm": 14.510084361510144,
+          "mm": 15.610084361510145,
           "layers_mm": {
-            "F.Cu": 5.190559469829116,
-            "In2.Cu": 9.319524891681027
+            "F.Cu": 5.740559469829117,
+            "In2.Cu": 9.869524891681028
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 3.461873421768749
+          "top_over_l2_gnd_mm": 4.894922748201956
         },
         "R102:1": {
-          "mm": 14.635821034250176,
+          "mm": 15.735821034250177,
           "layers_mm": {
-            "F.Cu": 5.316296142569149,
-            "In2.Cu": 9.319524891681027
+            "F.Cu": 5.8662961425691496,
+            "In2.Cu": 9.869524891681028
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 4.7889558595095405
+          "top_over_l2_gnd_mm": 5.025910428283429
         },
         "rx": {
-          "mm": 7.413054655583801,
+          "mm": 8.3130546555838,
           "layers_mm": {
-            "F.Cu": 2.7434360092339642,
-            "In2.Cu": 4.6696186463498375
+            "F.Cu": 3.1934360092339635,
+            "In2.Cu": 5.119618646349837
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 1.9594931520911083
+          "top_over_l2_gnd_mm": 2.3024681520911083
         }
       },
       "2": {
         "U202:2": {
-          "mm": 27.780156005735233,
+          "mm": 31.09985401998437,
           "layers_mm": {
-            "F.Cu": 0.6417000000000002,
+            "F.Cu": 3.961398014249138,
             "In2.Cu": 27.138456005735232
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.19744615384615388
+          "top_over_l2_gnd_mm": 3.070616943281396
         },
         "R202:1": {
-          "mm": 32.90941357530883,
+          "mm": 33.909396655165686,
           "layers_mm": {
-            "F.Cu": 0.6417000000000002,
-            "In1.Cu": 5.1292575695736,
+            "B.Cu": 5.629249109502026,
+            "F.Cu": 1.141691539928426,
             "In2.Cu": 27.138456005735232
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 3,
-          "top_over_l2_gnd_mm": 0.19744615384615388
+          "top_over_l2_gnd_mm": 0.24744530783899646
         },
         "rx": {
-          "mm": 6.051805675695312,
+          "mm": 10.065862353134666,
           "layers_mm": {
-            "F.Cu": 1.7827805476257135,
-            "In1.Cu": 4.2690251280695986
+            "B.Cu": 4.719025128069601,
+            "F.Cu": 5.346837225065064
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.7913016076005461
+          "top_over_l2_gnd_mm": 4.477641905091028
         }
       },
       "3": {
         "U302:2": {
-          "mm": 24.123662909470706,
+          "mm": 28.635089667918837,
           "layers_mm": {
-            "In1.Cu": 24.123662909470706
+            "B.Cu": 25.988193775158923,
+            "F.Cu": 2.6468958927599155
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.0
+          "top_over_l2_gnd_mm": 1.766224376668662
         },
         "R302:1": {
-          "mm": 29.25292047904431,
+          "mm": 31.521912261458795,
           "layers_mm": {
-            "In1.Cu": 29.25292047904431
+            "B.Cu": 30.571994258380457,
+            "F.Cu": 0.9499180030783394
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.0
+          "top_over_l2_gnd_mm": 0.09999312373052673
         },
         "rx": {
-          "mm": 7.687039431894661,
+          "mm": 8.201852257466058,
           "layers_mm": {
-            "F.Cu": 7.687039431894661
+            "F.Cu": 8.201852257466058
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 0,
-          "top_over_l2_gnd_mm": 5.2959538081341115
+          "top_over_l2_gnd_mm": 8.201852257466056
         }
       },
       "4": {
         "R402:1": {
-          "mm": 38.49406490764158,
+          "mm": 40.39406490764159,
           "layers_mm": {
-            "In2.Cu": 38.49406490764158
+            "F.Cu": 0.9500000000000064,
+            "In2.Cu": 39.44406490764159
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.0
+          "top_over_l2_gnd_mm": 0.13750000000000018
         },
         "U402:2": {
-          "mm": 43.62332247721518,
+          "mm": 48.77057490170797,
           "layers_mm": {
-            "In2.Cu": 43.62332247721518
+            "F.Cu": 2.5972940399257434,
+            "In2.Cu": 46.173280861782224
           },
           "widths_mm": [
             0.18
           ],
           "via_transitions": 2,
-          "top_over_l2_gnd_mm": 0.0
+          "top_over_l2_gnd_mm": 1.7548560849810309
         },
         "rx": {
-          "mm": 6.439027145772263,
+          "mm": 8.5543697190807,
           "layers_mm": {
-            "F.Cu": 6.439027145772263
+            "B.Cu": 2.2681944833532555,
+            "F.Cu": 6.286175235727445
           },
           "widths_mm": [
             0.18
           ],
-          "via_transitions": 0,
-          "top_over_l2_gnd_mm": 5.356305242419425
+          "via_transitions": 2,
+          "top_over_l2_gnd_mm": 5.22739620664377
         }
       }
     },
@@ -262,7 +267,7 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 3.237272638008684
+        "top_over_l2_gnd_mm": 3.285747638008684
       },
       "R19:1": {
         "mm": 5.10824547162924,
@@ -273,7 +278,7 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 4.564598730160786
+        "top_over_l2_gnd_mm": 5.108245471629229
       },
       "C8:1": {
         "mm": 6.620671878500432,
@@ -284,7 +289,7 @@
           0.18
         ],
         "via_transitions": 0,
-        "top_over_l2_gnd_mm": 5.146025137031984
+        "top_over_l2_gnd_mm": 6.620671878500434
       }
     }
   },
@@ -351,62 +356,62 @@
       "ch1": {
         "channel": 1,
         "baud": 115200,
-        "rx_fall_ns": 2.787799966258936,
-        "tx_to_rx_50pct_ns": 1.2603460072742831,
+        "rx_fall_ns": 2.779429129843754,
+        "tx_to_rx_50pct_ns": 1.254080563052704,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961026
       },
       "ch2": {
         "channel": 2,
         "baud": 115200,
-        "rx_fall_ns": 2.7871813784881527,
-        "tx_to_rx_50pct_ns": 1.3366379770885093,
+        "rx_fall_ns": 2.767431619937213,
+        "tx_to_rx_50pct_ns": 1.345106963930959,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961024
       },
       "ch3": {
         "channel": 3,
         "baud": 115200,
-        "rx_fall_ns": 2.803213189764021,
-        "tx_to_rx_50pct_ns": 1.3246594912120406,
+        "rx_fall_ns": 2.7988690640545113,
+        "tx_to_rx_50pct_ns": 1.3398409669659233,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961024
       },
       "ch4": {
         "channel": 4,
         "baud": 115200,
-        "rx_fall_ns": 2.8144907668349632,
-        "tx_to_rx_50pct_ns": 1.4497464600648797,
+        "rx_fall_ns": 2.7806957375755785,
+        "tx_to_rx_50pct_ns": 1.4743352595865442,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961021
       },
       "split": {
         "channel": 3,
         "baud": 1000000.0,
-        "rx_fall_ns": 2.803213189764021,
-        "tx_to_rx_50pct_ns": 1.3246594912120406,
+        "rx_fall_ns": 2.7988690640545113,
+        "tx_to_rx_50pct_ns": 1.3398409669659233,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961024
       },
       "plane": {
         "channel": 3,
         "baud": 1000000.0,
-        "rx_fall_ns": 2.8033822744498944,
-        "tx_to_rx_50pct_ns": 1.3233371198587467,
+        "rx_fall_ns": 2.798869064054842,
+        "tx_to_rx_50pct_ns": 1.3398409669659233,
         "bit_samples_ok": 10,
         "bit_center_min_logic_margin_V": 0.8999999999961024
       }
     },
     "coupling": {
       "split": {
-        "parked_input_droop_mV": 337.3677642909998,
-        "parked_rx_abs_bump_mV": 4.109996787349246e-07,
-        "ground_bounce_abs_mV": 114.9564938235
+        "parked_input_droop_mV": 321.2960002459999,
+        "parked_rx_abs_bump_mV": 3.1599967087458936e-07,
+        "ground_bounce_abs_mV": 106.836282826
       },
       "plane": {
-        "parked_input_droop_mV": 40.828886141,
+        "parked_input_droop_mV": 40.65724368499968,
         "parked_rx_abs_bump_mV": 6.999734125656687e-09,
-        "ground_bounce_abs_mV": 11.37496752955
+        "ground_bounce_abs_mV": 11.46427778624
       }
     },
     "off": {

@@ -11,7 +11,7 @@ from threading import Lock, RLock
 from typing import Annotated, Literal
 
 import serial
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from . import hid
 from .actions import Action, HIDAction, Input, Slot, StartPairing
@@ -58,6 +58,19 @@ class SerialConfig(Input):
     channel: ChannelID | None = None
     direct_ch58x: bool = False
     transport: Literal["ch58x", "pebble_usb"] = "ch58x"
+    bond_capacity: int | None = Field(default=None, strict=True, ge=1, le=256)
+
+    @property
+    def effective_bond_capacity(self) -> int:
+        # The shipped CH582 target persists one bond. Raw legacy adapters keep
+        # their prior range unless the installer explicitly supplies a limit.
+        return self.bond_capacity if self.bond_capacity is not None else 1 if self.transport == "pebble_usb" else 256
+
+    @model_validator(mode="after")
+    def validate_slot_capacity(self):
+        if self.slot is not None and self.slot >= self.effective_bond_capacity:
+            raise ValueError(f"slot {self.slot} exceeds configured radio bond capacity {self.effective_bond_capacity}")
+        return self
 
 
 class SerialChannel:
@@ -125,6 +138,7 @@ class Target:
     channel: SerialChannel | GatewayChannel | None = None
     slot: int | None = None
     direct_ch58x: bool = False
+    bond_capacity: int = 256
 
     def serial_channel(self) -> SerialChannel | GatewayChannel:
         if self.channel is None:
@@ -192,10 +206,10 @@ class TargetService:
                 if isinstance(channel, USBController) != (settings.transport == "pebble_usb"):
                     raise ValueError(f"Shared port {port} cannot mix CH UART and Pebble USB protocols")
                 if isinstance(channel, USBController):
-                    channel = GatewayChannel(channel, settings.channel)
+                    channel = GatewayChannel(channel, settings.channel, bond_capacity=settings.effective_bond_capacity)
                 else:
                     channel_slots.setdefault(port, []).append(settings.slot)
-            self._targets[info.id] = Target(info, frame, channel, settings.slot, settings.direct_ch58x)
+            self._targets[info.id] = Target(info, frame, channel, settings.slot, settings.direct_ch58x, settings.effective_bond_capacity)
         for port, slots in channel_slots.items():
             if len(slots) > 1 and (None in slots or len(set(slots)) != len(slots)):
                 raise ValueError(f"Shared UART {port} requires a different explicit slot for every target")
@@ -577,6 +591,8 @@ class TargetService:
                     hid.parse_key(body["key"])
                 result["state"] = target.frame_source.apply(body)
             else:
+                if name == "select_slot" and body["slot"] >= target.bond_capacity:
+                    raise ValueError(f"slot {body['slot']} exceeds configured radio bond capacity {target.bond_capacity}")
                 reports = _reports(body)
                 # Pairing commands are UART-wide. Never insert an implicit selection before them.
                 slot = None if name in {"start_pairing", "clear_pairings", "select_slot"} else target.slot
