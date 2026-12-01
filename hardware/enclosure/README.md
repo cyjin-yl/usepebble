@@ -1,30 +1,58 @@
-# Pebble A0 enclosure design brief
+# Pebble A0 外壳与磁吸底座
 
-**Requirements only.** There is no checked solid CAD, printable shell, dock model, or validated fit drawing. Use the [routed PCB](../pcb/AirKVM-Pebble.kicad_pcb) and the actual populated board plus selected accessories as sources of truth. The [bare-board renders](../pcb/exports/) do not establish an assembled height or a printable case envelope.
+这是以已布线的 [A0 PCB](../pcb/AirKVM-Pebble.kicad_pcb) 为基准的 **可打印工程样机**，不是量产或电气放行。CAD 已做标称装配、干涉及公差验证；尚未用已贴装的实物板、插头、屏幕、电池和弹簧针打样。不要仅凭 CAD 装电池、给底座上电或推断 RF、热性能与防护等级。
 
-## Shell and dock concept
+## 模型与再生成
 
-The nominal handheld form factor is **56 × 47 × 22 mm**, a rounded pebble with flat mating features at the USB-C opening and underside docking plane. The A0 PCB already occupies 56 × 47 mm, so a shell with side walls cannot achieve that exact exterior footprint around A0. Treat 56 × 47 mm as the XY design target: grow the A0 fit prototype by the wall thickness and assembly clearance on both sides, or shrink the PCB in a later revision. Treat 22 mm as a target, not a qualified enclosure height; check both component faces, battery, wiring, display and clearance stack before releasing CAD.
+[models/](models/) 内为毫米单位。单件 STEP 和总装 STEP 使用同一装配坐标；STL 以合适的打印方向落在 `Z=0`，不用于坐标重合装配。外壳约 **63.90 × 54.90 × 23.00 mm**，底座约 **68.90 × 45.05 × 14.50 mm**。A0 裸板已占满原定 56 × 47 mm XY 外形，不能再加墙而不增大尺寸。
 
-Use a removable lower shell oriented off the locating holes, with the upper half defining the display window and outer contour. The dock is a keyed cradle with a replaceable spring-pin carrier, a USB cable exit and a shallow locating recess. Design the recess off the *measured shell*, not the bare PCB outline. Keep the magnetic/retention parts away from the antenna keepouts; define electrical power and I²C support separately from the mechanical concept.
+| 模型 | 内容 |
+| --- | --- |
+| [top-shell](models/top-shell.step) · [STL](models/top-shell.stl) | OLED 通光孔、外侧镜片沉台、内侧定位轨、J2 局部抬高顶面、同轴出线缺口、倒角、四个止口定位舌及 H1/H2 压柱。 |
+| [bottom-shell](models/bottom-shell.step) · [STL](models/bottom-shell.stl) | 主支承及盲螺孔、J1 下半让位、PAIR 导向孔、J4 护套通道、电池仓、走线凹槽、底座防呆窝及磁铁槽。 |
+| [dock-cradle](models/dock-cradle.step) · [STL](models/dock-cradle.stl) | 前端开放的托盘、限位台面、两个不同直径的定位键、磁铁槽、可换载体座与后出线口；不包围 ESP 天线端。 |
+| [pogo-carrier](models/pogo-carrier.step) · [STL](models/pogo-carrier.stl) | 切角防反的绝缘针架，五孔 2.54 mm 节距；护套进入下壳开口，上端止于 PCB 下方。 |
+| [pair-plunger](models/pair-plunger.step) · [STL](models/pair-plunger.stl)；[pair-cap](models/pair-cap.step) · [STL](models/pair-cap.stl) | 从内向外装入的推杆和外端帽。端帽用胶固定并提供行程限位，非承力壳壁。 |
+| [pebble-a0-assembly.step](models/pebble-a0-assembly.step) | 闭合并落座的总装。含裸 PCB 基准、电池与镜片包络，不含已贴装 PCBA、五金或线束，不是 BOM 或打印件。 |
 
-## PCB datums and enclosure interfaces
+Python 3.11–3.13 环境，从仓库根目录执行：
 
-PCB drawing coordinates below are in millimetres, viewed from the top with the origin at the upper-left board datum. Do not mirror those coordinates when transferring them to a CAD assembly; use the correct bottom-side view when checking contact and switch alignment. Gerber/drill output uses a different origin; see [PCB layout notes](../pcb/PCB-LAYOUT.md).
+```sh
+python -m pip install -r hardware/enclosure/requirements.txt 'pytest>=8,<10'
+make -C hardware/enclosure PYTHON=python models test
+```
 
-| Interface | A0 PCB reference | Enclosure requirement |
+生成器读取原始 `.kicad_pcb`，核验 Edge.Cuts 圆角，提取孔、封装和焊盘、层面与禁布区。可修改 [`generate.py` 中的 `Params`](generate.py) 里的间隙和配件包络，再用 `python hardware/enclosure/generate.py --out /tmp/pebble-fit` 先生成试配版；测试里的 A0 数值是独立回归基准。NixOS 上使用 PyPI wheels 时可能要把 `gcc.cc.lib`、`libglvnd`、`libx11`、`expat`、`zlib` 加入 `LD_LIBRARY_PATH`。没有打印机尺寸补偿写死在 STEP 中。
+
+## PCB 基准与机械接口
+
+表中的 XY 都是 KiCad 俯视坐标（左上角为原点、Y 向下）。CAD 统一用 `(x, -y, z)`，不对底面件额外镜像；`Z=0` 是壳底落座面，PCB 底/顶面分别是 `Z=11.00 / 12.20`，壳缝 `Z=14.00`。Gerber/钻孔原点不同，见 [布局说明](../pcb/PCB-LAYOUT.md)。
+
+| 接口 | 板图事实 | 样机配合 |
 | --- | --- | --- |
-| Board outline | 56 × 47 mm, 5 mm corner radii; nominal 1.20 mm board thickness | Use the KiCad outline as the datum. Measure the actual thickness, component heights on both faces and assembly tolerances before defining shell dimensions. |
-| Locating holes | H1 `(3.5, 22.25)`, H2 `(52.8, 44.0)`; 2.7 mm non-plated | Locate support and retention at these points. Check fastener heads, boss diameters and underside clearances against assembly geometry; the holes are not ground terminals. |
-| USB-C | J1 near the `y=47` edge; footprint origin `(28.0, 44.4)` | Size the opening using the connector drawing and real plug overmolds, including insertion depth and strain relief. Keep the port accessible for service and intact across plug cycles. |
-| Pair / recovery switch | Bottom-side SW1 `(17.0, 42.5)` | Provide a protected, reachable actuator. It must release freely and allow a deliberate continuous five-second hold through reset/power-on. Verify actual travel and force against the assembled switch. |
-| OLED provision | Bottom-side J3 `(31.8, 29.2)`; provision for a 0.42-inch, 72 × 40 module | This is the footprint datum, not the active display center. Confirm the chosen module drawing and viewing side before locating the tinted window. Keep pressure off the panel and check contrast, light leakage and readability. |
-| Dock | Bottom-side J4 `(43.0, 44.3)` center; five copper lands at 2.54 mm pitch | Key the mating part against reversal, offset and shorts; inspect the underside for pin order. Provide controlled pogo travel and force, ground first/last and insulation from metal/magnets. Keep it electrically inert unless the accessory meets the [dock contract](../pcb/README.md#display-and-magnetic-expansion). |
+| PCB / H1、H2 | 56 × 47、R5、名义厚 1.20；H1 `(3.5,22.25)`、H2 `(52.8,44.0)`，均为 Ø2.70 NPTH | 周边名义单边 0.45；两根 M2.5 轴负责定位，止口导向，螺柱夹持。定位孔不是接地端。 |
+| J1 USB-C | 顶面中心 `(28,44.4)`；Fab 体宽 8.94、深 7.35；口沿 `y=48.075`，超出板边 1.075；[GCT 图纸](https://gct.co/files/drawings/usb4105.pdf) 高 3.31 | 跨缝喉口 9.84 × 4.21，外部插头让位 14 × 7。以 **13.6 × 6.6** 最大包胶截面起试，复核实际插深、卡位及应力释放，不保证所有 USB-C 线。 |
+| SW1 PAIR / Recovery | 底面 `(17,42.5)`；PTS645、6 × 6，标称高 4.30 | Ø2.80 导向 / Ø2.30 推杆；端帽低于底面 0.25；标称静止离按钮 0.20、总机械行程 0.60，其中约 0.40 可压动开关。逐件核对复位、不得预压和过压。 |
+| J3 OLED | 底面 `(31.8,29.2)` 为 1 脚，从大到小的 Y：29.20、26.66、24.12、21.58；GND、3V3、SCL、SDA | J3 是连接位置，不是玻璃中心。用低矮线束接远置上壳 OLED（**不要再装直插排针**）。MC042GW 标称 PCB 22 × 17；样机中心 `(33.0,32.4)`，通光孔 11.4 × 6.6，镜片 15.8 × 10.8 × 0.90，收到屏后量取有效区偏移和模块厚度，更新 `oled_active_offset`。 |
+| J4 底座 | 底面 `y=44.3`，x `37.92 / 40.46 / 43.00 / 45.54 / 48.08`，焊盘 1.65，节距 2.54 | 从 PCB 俯视按增 x：GND、5 V 输入、SDA、SCL、GPIO。针架五孔 Ø1.00，针尖 ≤Ø0.40；下壳从同一坐标穿入，先定位再接触，不依赖磁铁做定位。 |
+| ESP 天线 | U1 板内规则区 `x=20.3–35.7, y=0.3–5.5` | 壳件不得进入 `x=19.6–36.4, y=−0.4–6.2, z=7.5–19.35` 的本地净空（PCB 和 U1 本身例外）。另把 XY 向外扩 15 mm，作为新增电池、紧固件、磁铁和布线禁入的样机边界；外层介电壳并不等价于 15 mm 全空气，仍须做装机 RF 测试。 |
 
-## Clearances and service
+## 切片与五金
 
-- Reserve the ESP32-S3 module's [antenna clearance](../pcb/PCB-LAYOUT.md) in three dimensions. Keep the cell, magnets, fasteners, cables and metal outside it; a PCB copper keepout is not enough. Leave room for the four radio U.FL mate/unmate tools and pigtail bend radii, secure the external radiators, and characterize coexistence in the complete shell and dock rather than assuming four links can coexist.
-- Select a protected single-cell pack and compatible 10 kΩ NTC/harness before sizing a battery compartment. Allow supplier-specified clearance and tolerance; no pinch points, compression, screw penetrations or sharp edges against the cell. Isolate terminals, secure the harness away from the USB opening and switch, and make removal/service possible without levering against the cell. Verify charging temperature with the shell closed before relying on any thermal clearance.
-- Plan a removable service cover or a documented safe disassembly path that exposes ESP GPIO0/EN and the four CH ISP footprints. Do not assume these contacts are reachable in a closed enclosure. Prove factory and ROM access using the [recovery guide](../../docs/firmware-flashing-anti-brick.md); A0 cannot invoke CH ROM ISP through the ESP.
+- 首选 PETG，0.4 mm 喷嘴、0.16–0.20 mm 层高、线宽约 0.42 mm；**4–5 道外壁**，顶/底各至少 8 层（0.20 mm 时 1.6 mm），20–35% 填充。针架、端帽、推杆用 0.12–0.16 mm 层高并提高填充；先打孔/轴和止口小样，补偿象脚，清掉毛刺。壳承力截面按 ≥1.5 mm 检查，不把倒角尖端或小端帽当承力壁。
+- 可选耐冲击工程树脂，0.05 mm 层高，按树脂规定冲洗/后固化；别用脆性普通树脂做频繁维修夹持。注意尺寸收缩，树脂螺孔先用废件确认钻、攻牙和拧紧工艺，不直接把机牙强拧进脆树脂。
+- STL 默认上壳外顶朝床，检查镜片沉台顶与柱孔桥接；下壳底面朝床，清理磁槽、定位窝及按钮沉孔的桥接；底座平底朝床，检查电缆隧道与端子井；针架用法兰着床并按方向修孔。只在需要处加可拆支撑，避免在止口、针孔、镜片座和 USB 喉口留下支撑痕。校核各打印方向的实际尺寸，不能用填充率代替实测壁厚。
+- 2 枚 M2.5 × 14 mm 低头内六角，头 ≤Ø4.8 × 2.2 mm，实测轴/牙外径 ≥2.43 mm；样机 Ø2.10 盲孔允许攻牙，名义入柱约 4.2 mm，逐步手拧，不以压弯 PCBA 补偿公差。若要热熔铜螺母或频繁拆装，先重画扩大柱径并重新验证 H2/针架间隙。
+- 两个位置各需壳侧和底座侧各 1 枚 **Ø6 × 2 mm** 磁铁（共 4 枚，N35–N42 是试制选项，不承诺吸力）；CAD 槽 Ø6.35 × 2.25。先试极性配对、后粘接和绝缘；两侧均不得突出落座面。不得靠松装磁铁或裸露导电圆片定位。实测磁力高于弹簧合力与正常线缆载荷，并允许手动分离；验证 PCB 附近没有磁铁脱落或短路途径。
+- 选 5 枚独立弹簧针，针管约 Ø0.90–0.95，打印后用量针整修到可装且不松旷；针架孔不是特定供应商压配规范。从落座面量，自由针尖目标 `Z=11.65`，GND `Z=12.00`；对应标称压缩 0.65 / 1.00，要求器件工作行程覆盖实测值及 ±0.15 mm 误差且不触底。来料针尖不满足直径、行程或长度时，改载体或重新选针，不扩大 J4 焊盘公差。绝缘固定、焊点隔离及独立应力释放均由装配实现。
+- 镜片用薄烟色 PMMA/PC 片，倒圆角后非导电胶带固定；避免对 OLED 玻璃施压。电池仓试配包络 **17.0 × 15.5 × 4.5 mm**（需把保护板、封装、公差算在内），不是已选定电芯。只允许受保护单节电池和兼容 10 kΩ NTC 线束；找不到符合供应商膨胀/公差要求的包就先不装电池，不切除支架或压入大尺寸电芯。
 
-Release a shell only after a tolerance stack for the selected parts, a printed fit sample for both board faces, USB plug and button cycle checks, safe battery installation/removal, pogo alignment and continuity checks, and thermal, RF and service checks on a populated board. Material, wall thickness, final envelope, retention method, hardware sizes, window tint and dock magnet force remain to be designed and measured. Do not infer an ingress rating, production approval, or certified battery/radio behavior from this brief.
+## 装配分解与验收
+
+1. **空壳干装**：修孔、从内侧装 PAIR 推杆；从外侧用少量兼容胶固定端帽，勿让胶流入导向孔。端帽应低于底面且自由滑动。先不装电池、磁铁或带电底座。把 PCB 从上方垂直落在 H1/H2 支承上，J1 套入下壳缺口；检查凸焊点、螺钉及 J1 不顶壳，首件 USB 插拔不能推弯板。
+2. **安装配件**：电池平放在底仓绝缘、非压缩支撑上，留独立拉带和余量；用 J2 一侧走线凹槽把扁平线束绕过 PCB 边，不跨天线、按钮或 J4。J3 的四线从底面沿板背引到右侧同一凹槽，再沿顶面走向 OLED。只把薄泡棉或胶带贴在模块板边，校验字符不被窗口裁切；同轴线通过侧面缺口并在外侧独立固定，按线缆规格留弯曲半径。
+3. **封盖**：四个止口先对正，放上壳、轻拧两枚 M2.5。测试 PAIR 松手可复位、任意方向不误触，可完成上电/复位期间有意连续按足 5 秒。若有卡滞、静止误触或手感过硬，先修配端帽高度或换件，不靠拉紧螺钉改善。维护先断开 USB/底座和电池，拆壳后接触 ESP GPIO0/EN 与四个 CH ISP；参见 [防砖指南](../../docs/firmware-flashing-anti-brick.md)。
+4. **装底座**：确认针架切角和针位；由上落座，法兰用薄的可移除绝缘粘接或垫片消除松动，不得改变针高。端子引线经后口，防拉固定在 Dock 外部。两键同时进窝才算落座；尝试反放、偏放及手动摇动，应无法让异位针连通。**初次验收只做断电连通性**：逐针验证 GND 先接后断、不串线或短路；看重复落座留下的痕迹是否居中。底座机械样机没有电源板，满足 [dock 电气契约](../pcb/README.md#display-and-magnetic-expansion) 前不加电。
+5. **打印放行门槛**：用实际 PCBA、线束、电池和 USB 线做夹持/插拔/按键循环；检查 OLED 可读性、机械键防反、整组针行程和重复短路检查。装机后验证电池拆装/保护、充电温升、天线方向及四路 RF 共存，以及重新打开后每个 ROM/ISP 工位能接触。不把回归测试当成实物验收。
+
+几何测试会重读板图，检查开孔/配合件的公差包络、垂直装配路径、反向不能落座、J4 落点与行程、关键截面 ≥1.5 mm、天线禁入体不相交；也回读 STEP 并检查 STL 闭合、尺寸与体积。软件测试不测打印误差、弹簧或磁力、插拔寿命、实际玻璃与模块偏移、热或 RF。

@@ -38,7 +38,7 @@ The host receives PNG frames from simulated displays or an external receiver. HI
 | [`packages/bridge/`](packages/bridge/) | Host display/input bridge, API, MCP, receiver and slot integration |
 | [`hardware/pcb/`](hardware/pcb/) | Pebble A0 KiCad 9.0.6 PCB, schematic, libraries, verification scripts and exports |
 | [`hardware/sim/`](hardware/sim/) | ngspice power/interface models and host firmware fault fixtures |
-| [`hardware/enclosure/`](hardware/enclosure/README.md) | Enclosure requirements and datums, not printable CAD |
+| [`hardware/enclosure/`](hardware/enclosure/README.md) | Parametric A0 shell and dock, printable STEP/STL, and nominal fit checks |
 | [`firmware/pebble-s3/`](firmware/pebble-s3/) | Portable forwarding core, ESP-IDF factory recovery reference and host tests |
 | [`firmware/ch58x-hid/`](firmware/ch58x-hid/) | Portable HID and resident loader cores and host tests, not a flashable radio app |
 | [`docs/`](docs/) | [HID UART protocol](docs/hid-protocol.md) and [flashing/recovery guide](docs/firmware-flashing-anti-brick.md) |
@@ -60,7 +60,7 @@ sh hardware/sim/run-hid-faults.sh
 sh hardware/sim/run-ch-packer.sh
 ```
 
-See the [native KiCad verification instructions](hardware/pcb/#verification-and-exports) for ERC, DRC and schematic parity. The [simulation guide](hardware/sim/) explains how to rerun the ngspice and fault campaigns and what the results do not cover.
+See the [native KiCad verification instructions](hardware/pcb/#verification-and-exports) for ERC, DRC and schematic parity. The [simulation guide](hardware/sim/) explains how to rerun the ngspice and fault campaigns and what the results do not cover. Run `make -C hardware/enclosure test` with the [CAD dependencies](hardware/enclosure/) for enclosure fit and export checks.
 
 ## License and credits
 
